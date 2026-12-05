@@ -23,7 +23,7 @@ import java.io.FileOutputStream
  */
 object GuidePdfBuilder {
 
-    const val VERSION = 20261205_07
+    const val VERSION = 20261205_08
 
     private const val PAGE_W = 595
     private const val PAGE_H = 842
@@ -442,7 +442,7 @@ object GuidePdfBuilder {
         c.drawText("READING & USING THE GAUGE", gx, 514f, pSub)
 
         val pTag = cur.tp(10.4f, C_MINT_SUB)
-        val coverTag = "A complete colour field guide to the Home screen, the permanent STS RNGV12 engine, Signal % strength, Recovery Hold, Blue Train, Full-App Portrait PiP, Sound System, History Notes and JSON Auto-Backup."
+        val coverTag = "A complete colour field guide to the Home screen, Auto & Manual STS RNGV12 engine modes, Signal % strength, Recovery Hold, Blue Train, Full-App Portrait PiP, Sound System, History Notes and JSON Auto-Backup."
         val slTag = StaticLayout.Builder.obtain(
             coverTag,
             0, coverTag.length, pTag, 380
@@ -515,7 +515,7 @@ object GuidePdfBuilder {
             rows = listOf(
                 listOf("Page 3", "Home Screen", "Dynamic Wi-Fi/cell bars, gauge, NEXT & PREVIOUS, inputs 1–3, SHA-256"),
                 listOf("Page 4", "Reading the Gauge", "Phases, Signal % (Green/Amber/Red), T-10s countdown & spoken 10s–1s"),
-                listOf("Page 5", "Step by Step", "Minute-step S = SUM(DIGITS(FLOOR(M))), T(n) = T(0) + (S×n); seeded category seconds"),
+                listOf("Page 5", "Step by Step", "Auto (+2..+10m) & Manual (S = SUM(DIGITS(FLOOR(M))), T(0)+S×n); seeded seconds"),
                 listOf("Page 6", "Target Tiers", "Standard 10–20x, Purple 2.00x–9.00x, Boost A/B, Animation (3.5s/7s/12s)"),
                 listOf("Page 7", "Hold & Blue Train", "Recovery patterns (~4x/.xx/.01/mirror) & :01/:03/:06/:08"),
                 listOf("Pages 8–9", "Settings & Tools", "Locks, Portrait PiP, 20 Fonts, Cosmic Audio, Notes & Backup"),
@@ -561,8 +561,8 @@ object GuidePdfBuilder {
 
         cur.calloutBox(
             C_EM_LIGHT, C_EM, C_EM_DARK,
-            "STS RNGV12 · minute-step engine",
-            "The engine computes minute step S = SUM(DIGITS(FLOOR(M))) and schedules 1–6 signals (Settings) at T(n) = T(0) + (S × n) minutes (+S, +2S…), discarding past times and sorting chronologically. Recorded seconds pick category 01–20, 21–40 or 41–59 for seeded LCG seconds (Page 11)."
+            "STS RNGV12 · Auto & Manual modes",
+            "Switch between Auto Engine (+2, +4, +5, +7, +9, +10m) and Manual Engine (S = SUM(DIGITS(FLOOR(M))), T(n) = T(0) + (S × n)) in Settings for 1–6 signals. Past times are discarded, remaining sorted chronologically, and original seconds pick category 01–20, 21–40 or 41–59 (Page 11)."
         )
 
         cur.twoBoxes(
@@ -648,7 +648,7 @@ object GuidePdfBuilder {
         cur.table(
             headers = listOf("#", "Step", "What to do"),
             rows = listOf(
-                listOf("1", "Set limits", "Decide your budget and stop-time before opening the game. STS RNGV12 is permanent; choose the number of signals (1–6) in Settings."),
+                listOf("1", "Set limits", "Decide your budget and stop-time before opening the game. In Settings, switch STS RNGV12 between Auto or Manual Engine and pick signal count (1–6)."),
                 listOf("2", "Note a crash", "Record the exact clock time (HH:MM:SS) and final crash multiplier of a completed round."),
                 listOf("3", "Enter quickly", "Type time into Input 1 and multiplier into Input 2 soon after the round ends."),
                 listOf("4", "Recovery (opt.)", "If you spotted a ~4x, .xx, .01/.10 or mirror crash, enter it in Input 3."),
@@ -661,15 +661,15 @@ object GuidePdfBuilder {
             fontSize = 8.6f
         )
 
-        cur.sectionHeading("★", C_BLUE, "STS RNGV12 · minute-step intervals")
+        cur.sectionHeading("★", C_BLUE, "STS RNGV12 · Auto & Manual intervals")
         cur.calloutBox(
             C_BLUE_LIGHT, C_BLUE, C_BLUE_DARK,
-            "S = SUM(DIGITS(FLOOR(M)))",
-            "Example: 9.39x -> S=9m (+9, +18, +27, +36, +45, +54m); 1809.00x -> 1+8+0+9=18m (+18, +36, +54, +72, +90, +108m). Generates 1–6 signals at T(n) = T(0) + (S × n), discards past timestamps, sorts chronologically, and assigns a seeded second in category 01–20, 21–40 or 41–59."
+            "Auto fixed vs Manual pre-decimal digit sum",
+            "Auto uses +2, +4, +5, +7, +9, +10m. Manual calculates S = SUM(DIGITS(FLOOR(M))) (e.g. 9.39x -> S=9m; 1809.00x -> 1+8+0+9=18m) for T(n) = T(0) + (S × n). Both discard past timestamps, sort chronologically, and pick a seeded second in 01–20, 21–40 or 41–59."
         )
 
         // Visual timeline strip
-        val labels = listOf("Crash" to "T(0)", "+S, +2S" to "sig 1–2", "+3S, +4S" to "sig 3–4", "+5S, +6S" to "sig 5–6")
+        val labels = listOf("Crash" to "T(0)", "Auto +2/+4m" to "Man +S/+2S", "Auto +5/+7m" to "Man +3S/+4S", "Auto +9/+10m" to "Man +5S/+6S")
         val colors = intArrayOf(C_NAVY, C_BLUE, C_AMBER, C_EM)
         val lp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(MARGIN_X, 0f, PAGE_W - MARGIN_X, 0f, C_RED, C_EM, Shader.TileMode.CLAMP)
@@ -740,7 +740,7 @@ object GuidePdfBuilder {
             QuadColorText(
                 C_EM_LIGHT, C_EM, C_EM_DARK,
                 "Worked Boost A & B example",
-                "14.00x -> S=5m: Signal 1 (+5m) & Signal 2 (+10m) match Boost A (30x–70x). 11.00x -> S=2m: Signal 5 (+10m) matches Boost B (78x–151x)."
+                "Auto: 14.00x Boost A hits +5,+7,+9,+10m (30–70x); 11.00x Boost B hits +7,+9,+10m (78–151x). Manual: 14.00x -> S=5m hits +5/+10m; 11.00x -> S=2m hits +10m."
             )
         )
 
@@ -960,7 +960,7 @@ object GuidePdfBuilder {
         cur.bullets(
             listOf(
                 "Deterministic seed" to "Your crash time + multiplier always produce the exact same targets and SHA-256 fingerprint.",
-                "Minute-step timing engine" to "STS RNGV12 calculates S = SUM(DIGITS(FLOOR(M))) and schedules 1–6 signals at T(n) = T(0) + (S × n) minutes, discarding past times and sorting chronologically (Page 11).",
+                "Auto & Manual timing" to "In Settings, Auto Engine uses fixed +2/+4/+5/+7/+9/+10m steps; Manual Engine uses S = SUM(DIGITS(FLOOR(M))) with T(n) = T(0) + (S × n), discarding past times (Page 11).",
                 "Zero external game feed" to "No Aviator round outcomes are fetched from any server."
             ),
             size = 9.1f
@@ -995,20 +995,21 @@ object GuidePdfBuilder {
     private fun drawPage11EnginesAndSecurity(doc: PdfDocument) {
         val (page, cur) = startPage(doc, 11)
         cur.headerFooter("10 · STS RNGV12 ENGINE & SECURITY")
-        cur.titleBlock("STS_RNGV12", "Minute-step calculation engine · 1–6 signals")
-        cur.paragraph("STS_RNGV12 computes minute step S = SUM(DIGITS(FLOOR(M))) from the integer digits of multiplier M and schedules T(n) = T(0) + (S × n) minutes for n = 1..N (1–6 signals chosen in Settings). Past timestamps are discarded and remaining sorted chronologically.")
-        cur.sectionHeading("1", C_BLUE, "Minute-step intervals & animation")
+        cur.titleBlock("STS_RNGV12", "Auto & Manual calculation engine · 1–6 signals")
+        cur.paragraph("Switch STS_RNGV12 in Settings between Auto Engine (fixed +2, +4, +5, +7, +9, +10m) and Manual Engine (minute step S = SUM(DIGITS(FLOOR(M))) from pre-decimal digits, T(n) = T(0) + (S × n) for n = 1..6). Past timestamps are discarded and remaining sorted chronologically.")
+        cur.sectionHeading("1", C_BLUE, "Auto vs Manual intervals & animation")
         cur.table(
-            headers = listOf("Input / Tier", "Minute Step / Duration", "Signal Offsets / Scan"),
+            headers = listOf("Mode / Input", "Step Rule", "Signal Offsets / Scan"),
             rows = listOf(
-                listOf("9.39x", "S = 9m", "+9, +18, +27, +36, +45, +54m"),
-                listOf("1809.00x", "S = 1+8+0+9 = 18m", "+18, +36, +54, +72, +90, +108m"),
+                listOf("Auto Engine", "Fixed offsets", "+2, +4, +5, +7, +9, +10m (sliced 1–6)"),
+                listOf("Manual 9.39x", "S = 9m", "+9, +18, +27, +36, +45, +54m"),
+                listOf("Manual 1809.00x", "S = 1+8+0+9 = 18m", "+18, +36, +54, +72, +90, +108m"),
                 listOf("Animation", "<20x: 3.5s · 20–49.99x: 7s", ">=50x: 12s · GET PREDICTION: 1.9s")
             ),
-            weights = listOf(0.95f, 1.85f, 3.2f),
+            weights = listOf(1.1f, 1.7f, 3.2f),
             pillCol = 0,
             pillColors = listOf(C_BLUE, C_EM, C_AMBER, C_PUR, C_NAVY, C_RED),
-            fontSize = 8.0f
+            fontSize = 7.9f
         )
         cur.sectionHeading("2", C_PUR, "Deterministic seed & random generator")
         cur.bullets(listOf(
@@ -1132,7 +1133,7 @@ object GuidePdfBuilder {
         )
 
         val cells = listOf(
-            "STS RNGV12 step" to "S = SUM(DIGITS(FLOOR(M))), T(n) = T(0) + (S×n)m (1–6 sig)",
+            "STS RNGV12 modes" to "Auto: +2,+4,+5,+7,+9,+10m | Manual: S=SUM(DIGITS(FLOOR(M))), T(0)+S×n",
             "Seconds" to "Seeded random second within category 01–20 / 21–40 / 41–59",
             "Standard targets" to "<5.00x or >=10.00x non-boost -> 10x – 20x",
             "Purple path" to "5.00x to <10.00x -> 2.00x – 9.00x (excl. upper)",
@@ -1191,9 +1192,9 @@ object GuidePdfBuilder {
         ))
         cur.sectionHeading("2", C_BLUE, "Compact Settings and navigation")
         cur.bullets(listOf(
-            "Settings controls" to "Settings shows concise control names and switches. Detailed engine explanations and operating instructions are kept in this Field Guide.",
+            "Settings controls" to "Settings shows concise control names, switches and the Auto / Manual engine chips without clutter. Detailed engine explanations stay in this Field Guide.",
             "Bottom navigation" to "The Home, Settings and Guide navigation capsule is centred with balanced icon and label spacing.",
-            "Engine labels" to "Use STS RNGV12 as the sole engine reference throughout the app and guide."
+            "Engine labels" to "STS RNGV12 lets users toggle Auto or Manual mode directly in Settings."
         ))
         cur.calloutBox(C_AMBER_LIGHT, C_AMBER, C_AMBER_DARK, "If launch display looks misaligned", "Close and reopen the app. If the problem persists, update the app build and check Android display-size or font-size overrides. The app's launch progress does not confirm a live game connection or future result.")
         doc.finishPage(page)
@@ -1207,11 +1208,11 @@ object GuidePdfBuilder {
         val (page, cur) = startPage(doc, 15)
         cur.headerFooter("14 · APPLICATION-WIDE STRATEGY NOTES")
         cur.titleBlock("A · SHARED REFERENCES", "Application-wide strategy notes")
-        cur.paragraph("STS RNGV12 is the sole active calculation engine. Minute-step S = SUM(DIGITS(FLOOR(M))), seeded seconds, multiplier paths and deterministic LCG are documented on Page 11.", size = 9.2f)
+        cur.paragraph("STS RNGV12 supports Auto (+2..+10m) and Manual (S = SUM(DIGITS(FLOOR(M)))) modes. Seeded seconds, multiplier paths and deterministic LCG are documented on Page 11.", size = 9.2f)
         cur.table(
             headers = listOf("Reference", "Values"),
             rows = listOf(
-                listOf("Minute-step rule", "S = SUM(DIGITS(FLOOR(M))); T(n) = T(0) + (S×n) for 1–6 signals (e.g. 9.39x -> S=9m; 1809.00x -> S=18m). Boosts: 5, 7, 9, 10m."),
+                listOf("Auto / Manual", "Auto: +2, +4, +5, +7, +9, +10m. Manual: S = SUM(DIGITS(FLOOR(M))), T(n) = T(0) + (S×n) (e.g. 9.39x->9m; 1809.00x->18m). Boosts: 5, 7, 9, 10m."),
                 listOf("Power minutes", "3 and 8 - last or second-last digit of the minutes in the occurred crash time. Power minutes bring Jackpots and Recovery."),
                 listOf("Jackpot minutes", "4, 7 and 9 - last or second-last digit of the minutes in the occurred crash time. A generated multiplier of 20x or higher is a jackpot signal."),
                 listOf("Recovery numbers", "Same digits after the decimal point or on both sides: 3.44, 1.66, 2.00, 8.08, 9.09 and so forth. These result in the Blue Train.")
@@ -1232,11 +1233,11 @@ object GuidePdfBuilder {
             "Rule" to "Read the original recorded crash seconds once, identify its category, then generate a deterministic random second within that same category for each interval.",
             "Do not" to "Use the last digit of the seconds, switch categories, or treat generated target times as guaranteed Aviator outcomes."
         ))
-        cur.calloutBox(C_EM_LIGHT, C_EM, C_EM_DARK, "Example · 08:21:23 · 9.39x / 1809.00x", "Seconds 23 select Category 2 (21–40). With 9.39x (S=9m), slots fall at +9, +18, +27, +36, +45, +54m; with 1809.00x (S=18m), steps advance by +18m each with seeded 21–40s.")
+        cur.calloutBox(C_EM_LIGHT, C_EM, C_EM_DARK, "Example · 08:21:23 (Auto vs Manual)", "Seconds 23 select Category 2 (21–40). Auto: 08:23..08:31. Manual: 9.39x (S=9m) steps +9..+54m; 1809.00x (S=18m) steps +18m each with seeded 21–40s.")
         cur.sectionHeading("2", C_PUR, "How this guide is organised")
         cur.bullets(listOf(
-            "A · Application-wide notes" to "This page: Power, Jackpot, Recovery, seconds categories and minute-step rules.",
-            "B · Engine-specific calculations" to "Pages 10-11: input processing, interval formula, multiplier calculation, signal times, sequence and validation.",
+            "A · Application-wide notes" to "This page: Power, Jackpot, Recovery, seconds categories and Auto/Manual interval rules.",
+            "B · Engine-specific calculations" to "Pages 10-11: input processing, Auto vs Manual interval formulas, multiplier calculation, signal times, sequence and validation.",
             "C · Application features" to "Radar, Blue Train, countdown, history, Settings and Picture-in-Picture."
         ))
         doc.finishPage(page)

@@ -109,7 +109,7 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
   <div class="title">
     <h1>PREDICTOR</h1>
     <div class="sub">READING &amp; USING THE GAUGE</div>
-    <p class="tag">A complete colour field guide to the Home screen, the permanent STS · RNGV12 engine, Signal % strength, Recovery Hold, Blue Train, Full-App Portrait PiP, Sound System, 20 Fonts, History Notes &amp; 21 Languages.</p>
+    <p class="tag">A complete colour field guide to the Home screen, Auto &amp; Manual STS · RNGV12 engine modes, Signal % strength, Recovery Hold, Blue Train, Full-App Portrait PiP, Sound System, 20 Fonts, History Notes &amp; 21 Languages.</p>
   </div>
   <div class="badges"><span>HOME</span><span>SIGNAL %</span><span>STS RNGV12</span><span>RECOVERY</span><span>PORTRAIT PiP</span><span>BACKUP</span></div>
   <div class="bar"><i style="background:#00b868"></i><i style="background:#2f8bca"></i><i style="background:#f59e0b"></i><i style="background:#dc3c45"></i><i style="background:#7c4dff"></i></div>
@@ -130,7 +130,7 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
       <tr><th>Pages</th><th>Topic</th><th>Highlights</th></tr>
       <tr><td><span class="pill p-em">Page 3</span></td><td><b>Home Screen</b></td><td>Black-backed header icon, Wi-Fi/cell bars, gauge, NEXT &amp; PREVIOUS, inputs 1–3, SHA-256</td></tr>
       <tr><td><span class="pill p-bl">Page 4</span></td><td><b>Reading the Gauge</b></td><td>Phases, Signal % (Green/Amber/Red), T-10s countdown &amp; spoken 10s–1s</td></tr>
-      <tr><td><span class="pill p-am">Page 5</span></td><td><b>Step by Step</b></td><td>Minute-step <code>S = SUM(DIGITS(FLOOR(M)))</code>, <code>T(n) = T(0) + (S &times; n)</code> (1–6 signals)</td></tr>
+      <tr><td><span class="pill p-am">Page 5</span></td><td><b>Step by Step</b></td><td>Auto (+2..+10m) &amp; Manual (<code>S = SUM(DIGITS(FLOOR(M)))</code>, <code>T(0) + (S &times; n)</code>)</td></tr>
       <tr><td><span class="pill p-pu">Page 6</span></td><td><b>Target Tiers</b></td><td>Standard 10–20x, Purple 2.00x–9.00x, Boost A/B, Animation (3.5s/7s/12s)</td></tr>
       <tr><td><span class="pill p-rd">Page 7</span></td><td><b>Hold &amp; Blue Train</b></td><td>Recovery patterns (~4x/.xx/.01/mirror) &amp; :01/:03/:06/:08</td></tr>
       <tr><td><span class="pill p-nv">Pages 8–9</span></td><td><b>Settings &amp; Tools</b></td><td>Locks, Portrait PiP, 20 Fonts, Cosmic Audio, 21 Languages, Notes &amp; JSON Backup</td></tr>
@@ -158,7 +158,7 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
       <li><b>6 · History Chips &amp; Fingerprint:</b> Horizontally scrollable recent fired multipliers (tap any chip to inspect its time) above the full 64-character SHA-256 chain fingerprint.</li>
       <li><b>7 · GET PREDICTION &amp; Inputs 1–3:</b> GET PREDICTION plays one quick standalone scan (2.00x–9.00x) and adds it to History Chips without modifying your inputs or chain. Enter 1 · Crash Time (HH:MM:SS), 2 · Multiplier (1.00x–999,999.99x), and optional 3 · Recovery value, then tap GENERATE SIGNAL to build the timed chain or ARM RECOVERY to enable Hold.</li>
     </ul>
-    <div class="box b-em"><div class="t">STS_RNGV12 · MINUTE-STEP ENGINE</div><p>Calculates minute step <b>S = SUM(DIGITS(FLOOR(M)))</b> and schedules 1–6 signals at <b>T(n) = T(0) + (S &times; n)</b> minutes (+S, +2S…), discarding past timestamps and sorting chronologically. Original seconds select category 01–20, 21–40 or 41–59; seeded PRNG generates each second &amp; multiplier. Seed: <code>HH:MM:SS|M|RNGV12</code> (FNV-1a 32-bit + LCG). Paths: Purple 2.00x–9.00x, Boost A 30–70x, Boost B 78–151x, else 10–20x.</p></div>
+    <div class="box b-em"><div class="t">STS_RNGV12 · AUTO &amp; MANUAL MODES</div><p>Switch between <b>Auto Engine</b> (+2, +4, +5, +7, +9, +10m) and <b>Manual Engine</b> (<b>S = SUM(DIGITS(FLOOR(M)))</b>, <b>T(n) = T(0) + (S &times; n)</b>) in Settings for 1–6 signals. Past timestamps are discarded and remaining sorted chronologically. Seed: <code>HH:MM:SS|M|RNGV12</code> (FNV-1a 32-bit + LCG).</p></div>
     <div class="cols">
       <div class="box b-am" style="margin:0"><div class="t">Blue Train banner</div><p>During caution minutes (:01, :03, :06, :08 series), a pulsing banner warns: <i>BLUE TRAIN · :MM · be careful</i>.</p></div>
       <div class="box b-bl" style="margin:0"><div class="t">Edge-to-Edge &amp; Navigation</div><p>Transparent bottom bar switches between HOME, SETTINGS and GUIDE with tactile icon scale feedback.</p></div>
@@ -207,21 +207,21 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
     <h1>From crash to countdown in six steps</h1>
     <table>
       <tr><th style="width:12mm">#</th><th style="width:36mm">Step</th><th>What to do</th></tr>
-      <tr><td><span class="pill p-em">1</span></td><td><b>Set limits</b></td><td>Decide your budget and stop-time before opening the game. STS RNGV12 is the permanent engine. Choose the number of signals (1–6) in Settings.</td></tr>
+      <tr><td><span class="pill p-em">1</span></td><td><b>Set limits</b></td><td>Decide your budget and stop-time before opening the game. In Settings, switch STS RNGV12 between <b>Auto</b> or <b>Manual</b> Engine and pick signal count (1–6).</td></tr>
       <tr><td><span class="pill p-bl">2</span></td><td><b>Note a crash</b></td><td>Record the exact clock time (HH:MM:SS) and final crash multiplier of a completed round.</td></tr>
       <tr><td><span class="pill p-am">3</span></td><td><b>Enter quickly</b></td><td>Type time into Input 1 and multiplier into Input 2 soon after the round ends.</td></tr>
       <tr><td><span class="pill p-pu">4</span></td><td><b>Recovery (opt.)</b></td><td>If you spotted a ~4x, .xx, .01/.10 or mirror crash, enter it in Input 3.</td></tr>
       <tr><td><span class="pill p-em">5</span></td><td><b>Generate</b></td><td>Tap GENERATE SIGNAL to lock the selected STS RNGV12 intervals to absolute clock timestamps (separate from GET PREDICTION).</td></tr>
       <tr><td><span class="pill p-rd">6</span></td><td><b>Track &amp; Note</b></td><td>Follow NEXT, PREVIOUS, Signal % and T-10s alerts. Attach custom notes in Settings &rarr; Signal History Log.</td></tr>
     </table>
-    <h2><span class="n" style="background:var(--blue)">★</span>STS RNGV12 · MINUTE-STEP INTERVALS</h2>
-    <div class="box b-bl"><div class="t">S = SUM(DIGITS(FLOOR(M))) &middot; T(n) = T(0) + (S &times; n)</div><p>Example: <code>9.39x &rarr; S=9m</code> (+9, +18, +27, +36, +45, +54m); <code>1809.00x &rarr; 1+8+0+9=18m</code> (+18, +36, +54, +72, +90, +108m). Generates 1–6 signals (chosen in Settings), discards past timestamps, sorts chronologically, and assigns a seeded second in category 01–20, 21–40 or 41–59.</p></div>
+    <h2><span class="n" style="background:var(--blue)">★</span>STS RNGV12 · AUTO &amp; MANUAL INTERVALS</h2>
+    <div class="box b-bl"><div class="t">Auto fixed vs Manual S = SUM(DIGITS(FLOOR(M)))</div><p><b>Auto Engine:</b> +2, +4, +5, +7, +9, +10m. <b>Manual Engine:</b> computes <code>S = SUM(DIGITS(FLOOR(M)))</code> (e.g. <code>9.39x &rarr; S=9m</code>; <code>1809.00x &rarr; 1+8+0+9=18m</code>) for <code>T(n) = T(0) + (S &times; n)</code>. Both discard past times, sort chronologically, and assign a seeded second in 01–20, 21–40 or 41–59.</p></div>
     <div class="tl">
       <div class="ln"></div>
       <div class="pt" style="left:8%;color:var(--navy)"><i></i><b style="color:var(--navy)">Crash</b><span>T(0)</span></div>
-      <div class="pt" style="left:36%;color:var(--blue)"><i></i><b style="color:var(--blue)">+S, +2S</b><span>sig 1–2</span></div>
-      <div class="pt" style="left:64%;color:var(--amber)"><i></i><b style="color:#b36b00">+3S, +4S</b><span>sig 3–4</span></div>
-      <div class="pt" style="left:92%;color:var(--em)"><i></i><b style="color:var(--em-d)">+5S, +6S</b><span>sig 5–6</span></div>
+      <div class="pt" style="left:36%;color:var(--blue)"><i></i><b style="color:var(--blue)">Auto +2/+4m</b><span>Man +S/+2S</span></div>
+      <div class="pt" style="left:64%;color:var(--amber)"><i></i><b style="color:#b36b00">Auto +5/+7m</b><span>Man +3S/+4S</span></div>
+      <div class="pt" style="left:92%;color:var(--em)"><i></i><b style="color:var(--em-d)">Auto +9/+10m</b><span>Man +5S/+6S</span></div>
     </div>
     <div class="box b-rd"><div class="t">Avoid stale crash times</div><p>If you enter a crash time whose first target is already in the past, the run expires cleanly instead of rolling into tomorrow. Only crashes slightly ahead of midnight (&gt;2m ahead) are treated as yesterday.</p></div>
   </div>
@@ -246,7 +246,7 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
     <h2><span class="n" style="background:var(--pur)">★</span>Jackpot signals (20x or higher)</h2>
     <div class="cols">
       <div class="box b-pu" style="margin:0"><div class="t">Jackpot visual &amp; audio cues</div><p>Any target &ge; 20.00x lights the gauge halo, displays 10x+ Risk, and plays the 6-note Jackpot Fanfare + triple haptic pulse.</p></div>
-      <div class="box b-em" style="margin:0"><div class="t">Worked Boost A &amp; B examples</div><p><code>14.00x</code> &rarr; <code>S=5m</code>: Signal 1 (+5m) &amp; Signal 2 (+10m) match Boost A (30x–70x). <code>11.00x</code> &rarr; <code>S=2m</code>: Signal 5 (+10m) hits Boost B (78x–151x).</p></div>
+      <div class="box b-em" style="margin:0"><div class="t">Worked Boost A &amp; B examples</div><p><b>Auto:</b> <code>14.00x</code> hits +5,+7,+9,+10m (30–70x); <code>11.00x</code> hits +7,+9,+10m (78–151x). <b>Manual:</b> <code>14.00x</code> (S=5m) hits +5/+10m; <code>11.00x</code> (S=2m) hits +10m.</p></div>
     </div>
     <div class="box b-rd"><div class="t">Reading high targets responsibly</div><p>Targets like 35x or 110x are synthetic numbers drawn from the tier range above. Decide your personal cash-out point before the round begins.</p></div>
   </div>
@@ -354,7 +354,7 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
     </div>
     <ul>
       <li><b>Deterministic seed:</b> Your crash time + multiplier always produce the exact same targets and SHA-256 fingerprint.</li>
-      <li><b>Minute-step timing engine:</b> STS RNGV12 calculates <code>S = SUM(DIGITS(FLOOR(M)))</code> and schedules 1–6 signals at <code>T(n) = T(0) + (S &times; n)</code> minutes, discarding past times and sorting chronologically (Page 11).</li>
+      <li><b>Auto &amp; Manual timing:</b> In Settings, Auto Engine uses fixed <code>+2, +4, +5, +7, +9, +10m</code> intervals; Manual Engine calculates <code>S = SUM(DIGITS(FLOOR(M)))</code> with <code>T(n) = T(0) + (S &times; n)</code>, discarding past times and sorting chronologically (Page 11).</li>
       <li><b>Zero external game feed:</b> No Aviator round outcomes are fetched from any server.</li>
     </ul>
     <div class="box b-rd"><div class="t">Why patterns never predict future rounds</div><p>Each real Aviator round is cryptographically independent. A pink streak, a low run, a 4x recovery or a Blue Train minute does not increase the probability of the next round.</p></div>
@@ -372,13 +372,14 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
   <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>10 · STS RNGV12 ENGINE &amp; SECURITY</span></div>
   <div class="pad">
     <div class="kicker">STS · RNGV12 · STS_RNGV12</div>
-    <h1>Minute-step calculation engine &middot; 1–6 signals</h1>
-    <p>STS_RNGV12 calculates minute step <code>S = SUM(DIGITS(FLOOR(M)))</code> from the integer digits of multiplier <i>M</i> and schedules <code>T(n) = T(0) + (S &times; n)</code> minutes for <i>n</i> = 1..<i>N</i> (1–6 signals chosen in Settings). Past timestamps are discarded and remaining sorted chronologically.</p>
-    <h2><span class="n" style="background:var(--blue)">1</span>Minute-step intervals &amp; animation</h2>
+    <h1>Auto &amp; Manual calculation engine &middot; 1–6 signals</h1>
+    <p>Switch STS_RNGV12 in Settings between <b>Auto Engine</b> (fixed <code>+2, +4, +5, +7, +9, +10m</code>) and <b>Manual Engine</b> (minute step <code>S = SUM(DIGITS(FLOOR(M)))</code> from pre-decimal digits, <code>T(n) = T(0) + (S &times; n)</code> for <i>n</i> = 1..<i>N</i>). Past timestamps are discarded and remaining sorted chronologically.</p>
+    <h2><span class="n" style="background:var(--blue)">1</span>Auto vs Manual intervals &amp; animation</h2>
     <table class="tight">
-      <tr><th>Input / Tier</th><th>Minute Step / Duration</th><th>Offsets / Scan</th></tr>
-      <tr><td>9.39x</td><td>S = 9m</td><td>+9, +18, +27, +36, +45, +54m</td></tr>
-      <tr><td>1809.00x</td><td>S = 1+8+0+9 = 18m</td><td>+18, +36, +54, +72, +90, +108m</td></tr>
+      <tr><th>Mode / Input</th><th>Step Rule</th><th>Offsets / Scan</th></tr>
+      <tr><td>Auto Engine</td><td>Fixed offsets</td><td>+2, +4, +5, +7, +9, +10m (sliced to 1–6)</td></tr>
+      <tr><td>Manual 9.39x</td><td>S = 9m</td><td>+9, +18, +27, +36, +45, +54m</td></tr>
+      <tr><td>Manual 1809.00x</td><td>S = 1+8+0+9 = 18m</td><td>+18, +36, +54, +72, +90, +108m</td></tr>
       <tr><td>Animation</td><td>&lt;20x: 3.5s · 20–49.99x: 7s</td><td>&ge;50x: 12s · GET PREDICTION: 1.9s (2.00x–9.00x)</td></tr>
     </table>
     <h2><span class="n" style="background:var(--pur)">2</span>Seed and PRNG</h2>
@@ -454,7 +455,7 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
     <div class="cheat">
       <div class="ch">QUICK REFERENCE · CUT-OUT CARD</div>
       <div class="cb">
-        <div><b>STS RNGV12 step</b><br>S = SUM(DIGITS(FLOOR(M))), T(n) = T(0) + (S&times;n)m</div>
+        <div><b>STS RNGV12 modes</b><br>Auto: +2,+4,+5,+7,+9,+10m | Manual: S=SUM(DIGITS(FLOOR(M))), T(0)+S&times;n</div>
         <div><b>Seconds</b><br>Seeded random second within the original seconds category</div>
         <div><b>Standard targets</b><br>&lt;5.00x or &ge;10.00x non-boost &rarr; 10x – 20x</div>
         <div><b>Purple path</b><br>5.00x to &lt;10.00x &rarr; 2.00x – 9.00x (excl. upper)</div>
@@ -488,9 +489,9 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
     </ul>
     <h2><span class="n" style="background:var(--blue)">2</span>Compact Settings and navigation</h2>
     <ul>
-      <li><b>Settings controls:</b> Settings shows concise control names and switches. Detailed engine explanations and operating instructions are kept in this Field Guide.</li>
+      <li><b>Settings controls:</b> Settings shows concise control names, switches and the Auto / Manual engine chips without clutter. Detailed engine explanations are kept in this Field Guide.</li>
       <li><b>Bottom navigation:</b> The Home, Settings and Guide navigation capsule is centred with balanced icon and label spacing.</li>
-      <li><b>Engine labels:</b> Use <b>STS RNGV12</b> as the sole engine reference throughout the app and guide.</li>
+      <li><b>Engine labels:</b> <b>STS RNGV12</b> lets users toggle Auto or Manual mode directly in Settings.</li>
     </ul>
     <div class="box b-am"><div class="t">If launch display looks misaligned</div><p>Close and reopen the app. If the problem persists, update the app build and check Android display-size or font-size overrides. The app's launch progress does not confirm a live game connection or future result.</p></div>
   </div>
@@ -502,10 +503,10 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
   <div class="pad">
     <div class="kicker">A · SHARED REFERENCES</div>
     <h1>Application-wide strategy notes</h1>
-    <p>STS RNGV12 is the sole active engine. The minute-step formula <code>S = SUM(DIGITS(FLOOR(M)))</code>, seeded seconds, multiplier paths and PRNG are documented in the engine section.</p>
+    <p>STS RNGV12 supports <b>Auto</b> (<code>+2, +4, +5, +7, +9, +10m</code>) and <b>Manual</b> (<code>S = SUM(DIGITS(FLOOR(M)))</code>) modes. Seeded seconds, multiplier paths and PRNG are documented in the engine section.</p>
     <table class="tight">
       <tr><th style="width:38mm">Reference</th><th>Values</th></tr>
-      <tr><td><span class="pill p-bl">Minute-step rule</span></td><td><code>S = SUM(DIGITS(FLOOR(M)))</code>, <code>T(n) = T(0) + (S &times; n)</code> for 1–6 signals (e.g. 9.39x &rarr; S=9m; 1809.00x &rarr; S=18m). Boosts: 5, 7, 9, 10m.</td></tr>
+      <tr><td><span class="pill p-bl">Auto / Manual</span></td><td><b>Auto:</b> <code>+2, +4, +5, +7, +9, +10m</code>. <b>Manual:</b> <code>S = SUM(DIGITS(FLOOR(M)))</code>, <code>T(n) = T(0) + (S &times; n)</code> (9.39x &rarr; 9m; 1809.00x &rarr; 18m). Boosts: 5, 7, 9, 10m.</td></tr>
       <tr><td><span class="pill p-am">Power minutes</span></td><td>Power minute numbers are <code>3</code> and <code>8</code>: the minute of the occurred crash time ends in 3 or 8, or its tens digit is 3 (the last or second-last digit of the minutes). Power minutes bring <b>Jackpots</b> and <b>Recovery</b>.</td></tr>
       <tr><td><span class="pill p-em">Jackpot minutes</span></td><td>Jackpot minute numbers are <code>4</code>, <code>7</code> and <code>9</code>: the last or second-last digit of the minutes in the occurred crash time. A generated multiplier of <code>20x</code> or higher is classified as a jackpot signal.</td></tr>
       <tr><td><span class="pill p-pu">Recovery numbers</span></td><td>Multipliers with the same digits after the decimal point, or the same digits on both sides of it: <code>3.44</code> · <code>1.66</code> · <code>2.00</code> · <code>8.08</code> · <code>9.09</code> and so forth. These are the ones that result in the <b>Blue Train</b>.</td></tr>
@@ -523,11 +524,11 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
       <li>Select the category once, then draw a seeded random second from that category for each signal.</li>
     </ol>
     <p class="small">Do not use the last digit of the seconds or change the selected category between signals.</p>
-    <div class="box b-em"><div class="t">Example · 08:21:23 · 9.39x / 1809.00x</div><p>Seconds 23 select Category 2 (21–40). With 9.39x (S=9m), slots fall at +9, +18, +27, +36, +45, +54m; with 1809.00x (S=18m), steps advance by +18m each with seeded 21–40s.</p></div>
+    <div class="box b-em"><div class="t">Example · 08:21:23 (Auto vs Manual)</div><p>Seconds 23 select Category 2 (21–40). <b>Auto:</b> 08:23..08:31. <b>Manual:</b> 9.39x (S=9m) steps +9..+54m; 1809.00x (S=18m) steps +18m each with seeded 21–40s.</p></div>
     <h2><span class="n" style="background:var(--pur)">2</span>How this guide is organised</h2>
     <ul>
-      <li><b>A · Application-wide notes</b> (this page): Power minutes, Recovery numbers, seconds categories and minute-step rules for STS RNGV12.</li>
-      <li><b>B · Engine-specific calculations</b> (pages 10–11): input processing, interval formula, multiplier calculation, signal times, sequence and validation for STS RNGV12.</li>
+      <li><b>A · Application-wide notes</b> (this page): Power minutes, Recovery numbers, seconds categories and Auto/Manual interval rules for STS RNGV12.</li>
+      <li><b>B · Engine-specific calculations</b> (pages 10–11): input processing, Auto vs Manual interval formulas, multiplier calculation, signal times, sequence and validation for STS RNGV12.</li>
       <li><b>C · Application features</b>: Radar, Blue Train, countdown, history, Settings, Picture-in-Picture.</li>
     </ul>
   </div>
