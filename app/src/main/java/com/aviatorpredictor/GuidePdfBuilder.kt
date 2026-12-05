@@ -23,7 +23,7 @@ import java.io.FileOutputStream
  */
 object GuidePdfBuilder {
 
-    const val VERSION = 20261205_05
+    const val VERSION = 20261205_06
 
     private const val PAGE_W = 595
     private const val PAGE_H = 842
@@ -140,7 +140,7 @@ object GuidePdfBuilder {
             c.drawLine(MARGIN_X, 804f, PAGE_W - MARGIN_X, 804f, strokePaint)
             val pFtL = tp(8f, C_MUTE)
             val pFtR = tp(8f, C_MUTE, bold = true).apply { textAlign = Paint.Align.RIGHT }
-            c.drawText("AVIATOR PREDICTION ENGINE V12RNG · Field Guide", MARGIN_X, 820f, pFtL)
+            c.drawText("STS AVIATOR PREDICTOR · RNGV12 · Field Guide", MARGIN_X, 820f, pFtL)
             c.drawText("$pageNo / $TOTAL_PAGES", PAGE_W - MARGIN_X, 820f, pFtR)
 
             y = 50f
@@ -373,7 +373,7 @@ object GuidePdfBuilder {
             letterSpacing = 0.18f; textAlign = Paint.Align.RIGHT
         }
         c.drawText("FIELD GUIDE", 46f, 56f, pTopL)
-        c.drawText("VERSION V12RNG", PAGE_W - 46f, 56f, pTopR)
+        c.drawText("VERSION RNGV12", PAGE_W - 46f, 56f, pTopR)
 
         // Vector Orbital Gauge center (cx=297.5, cy=275)
         val gx = PAGE_W / 2f
@@ -518,7 +518,7 @@ object GuidePdfBuilder {
                 listOf("Page 5", "Step by Step", "Six fixed intervals +2, +4, +5, +7, +9, +10m; seeded seconds by category"),
                 listOf("Page 6", "Target Tiers", "Standard, Purple 2.00x–9.99x, Boost A/B, Tuning"),
                 listOf("Page 7", "Hold & Blue Train", "Recovery patterns (~4x/.xx/.01/mirror) & :01/:03/:06/:08"),
-                listOf("Pages 8–9", "Settings & Tools", "Locks, Portrait PiP, Sound System, Notes & JSON Backup"),
+                listOf("Pages 8–9", "Settings & Tools", "Locks, Portrait PiP, 20 Fonts, Cosmic Audio, Notes & Backup"),
                 listOf("Pages 10–14", "Engine & Security", "STS RNGV12 formula, HMAC, cut-out card & real-icon splash"),
                 listOf("Page 15", "Application-Wide Notes", "Shared intervals, Power / Jackpot minutes, Recovery numbers, seconds categories"),
                 listOf("Page 16", "Last Patterns Strategy", "Blue / Purple history watch and warning levels")
@@ -670,19 +670,19 @@ object GuidePdfBuilder {
 
         // Visual timeline strip
         val labels = listOf("Crash" to "input", "+2m, +4m" to "sig 1–2", "+5m, +7m" to "sig 3–4", "+9m, +10m" to "sig 5–6")
-        val colors = intArrayOf(C_NAVY, C_BLUE, C_BLUE, C_AMBER, C_AMBER, C_EM, C_EM)
+        val colors = intArrayOf(C_NAVY, C_BLUE, C_AMBER, C_EM)
         val lp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(MARGIN_X, 0f, PAGE_W - MARGIN_X, 0f, C_RED, C_EM, Shader.TileMode.CLAMP)
             strokeWidth = 3f
         }
         val ly = cur.y + 18f
-        cur.c.drawLine(MARGIN_X + 20f, ly, PAGE_W - MARGIN_X - 20f, ly, lp)
+        cur.c.drawLine(MARGIN_X + 26f, ly, PAGE_W - MARGIN_X - 26f, ly, lp)
         val fp = Paint(Paint.ANTI_ALIAS_FLAG)
         val pTop = cur.tp(8.5f, C_NAVY, bold = true).apply { textAlign = Paint.Align.CENTER }
         val pSub = cur.tp(7.5f, C_MUTE).apply { textAlign = Paint.Align.CENTER }
-        val stepW = (CONTENT_W - 40f) / 6f
+        val stepW = (CONTENT_W - 52f) / 3f
         for (i in labels.indices) {
-            val px = MARGIN_X + 20f + i * stepW
+            val px = MARGIN_X + 26f + i * stepW
             fp.color = Color.WHITE; cur.c.drawCircle(px, ly, 8.5f, fp)
             fp.color = colors[i]; cur.c.drawCircle(px, ly, 6.5f, fp)
             pTop.color = colors[i]
@@ -713,8 +713,8 @@ object GuidePdfBuilder {
         cur.table(
             headers = listOf("Tier", "Your multiplier", "Applies to", "Target range"),
             rows = listOf(
-                listOf("STANDARD", "Other values (<2.00x or >9.99x non-boost)", "All signals", "10x – 20x"),
-                listOf("PURPLE PATH", "2.00x to below 10.00x", "All signals", "2x – 9x"),
+                listOf("STANDARD", "Other values (<5.00x or >=10.00x non-boost)", "All signals", "10x – 20x"),
+                listOf("PURPLE PATH", "5.00x to below 10.00x", "All signals", "2x – 9x"),
                 listOf("BOOST A", "Within <0.4 of 10, 14, or 16", "+5, +7, +9, +10m", "30x – 70x"),
                 listOf("BOOST B", "Within <0.4 of 11, 17, or 23", "+7, +9, +10m", "78x – 151x")
             ),
@@ -810,12 +810,12 @@ object GuidePdfBuilder {
     }
 
     // =========================================================================
-    // PAGE 8 — 07 LOCKS, PORTRAIT PiP & 10 THEMES
+    // PAGE 8 — 07 LOCKS, PORTRAIT PiP, 20 FONTS & 10 THEMES
     // =========================================================================
     private fun drawPage8LocksPipThemes(doc: PdfDocument) {
         val (page, cur) = startPage(doc, 8)
-        cur.headerFooter("07 · LOCKS, PiP & THEMES")
-        cur.titleBlock("Make it yours", "Two independent locks, Portrait PiP & 10 themes")
+        cur.headerFooter("07 · LOCKS, PiP, FONTS & THEMES")
+        cur.titleBlock("Make it yours", "Locks, Portrait PiP, 20 fonts & 10 themes")
 
         cur.sectionHeading("1", C_NAVY, "Two separate security gates")
         cur.table(
@@ -836,7 +836,7 @@ object GuidePdfBuilder {
             QuadColorText(
                 C_BLUE_LIGHT, C_BLUE, C_BLUE_DARK,
                 "Full-App Portrait PiP",
-                "Tap ENTER PICTURE-IN-PICTURE (or enable Auto-Enter PiP on leave) to float the complete 9:16 portrait UI — live gauge, Signal %, NEXT/PREVIOUS, countdown and controls — steady and flicker-free inside the PiP window."
+                "Tap FLOAT IN PIP (or enable Auto-Enter PiP on leave) to float the complete 9:16 portrait UI — live gauge, Signal %, NEXT/PREVIOUS, countdown and controls — steady and flicker-free inside the PiP window."
             ),
             QuadColorText(
                 C_AMBER_LIGHT, C_AMBER, C_AMBER_DARK,
@@ -878,6 +878,12 @@ object GuidePdfBuilder {
         }
         cur.y += 66f
 
+        cur.calloutBox(
+            C_EM_LIGHT, C_EM, C_EM_DARK,
+            "20 Offline App Fonts & Always-On Screen",
+            "Select from 20 bundled fonts (Mono Console, Clean Sans, Tech Display, Classic Serif, Bold Console, Arial, Roboto, Inter, Garamond, Ubuntu & more) applied across every panel, and toggle Always-On Screen to keep your display awake during active monitoring."
+        )
+
         doc.finishPage(page)
     }
 
@@ -892,9 +898,9 @@ object GuidePdfBuilder {
         cur.table(
             headers = listOf("Feature", "Details"),
             rows = listOf(
-                listOf("SOUND SYSTEM", "Independent switches for Gauge Chimes, Countdown Pings (10s–1s), and Jackpot Fanfare (20x+), backed by TEST SOUND."),
+                listOf("SOUND SYSTEM", "Independent switches for Sound Synthesizer, Gauge Chimes, Cosmic Galaxy Audio, Countdown Pings (10s–1s), and Jackpot Fanfare (20x+), backed by TEST SOUND & TEST SOUND SYSTEM."),
                 listOf("Haptic Intensity Slider", "Adjust vibration strength & pulse duration from 10% to 100% with live preview."),
-                listOf("Robotic Voice TTS", "Speaks armed chains, T-10s warnings, spoken countdown (10s–1s), fired targets, jackpots & holds. Pick voices, engines, presets (Classic Robot, Deep Bot, Alien…), pitch, speed & volume."),
+                listOf("Robotic Voice TTS", "Speaks armed chains, T-10s warnings, spoken countdown (10s–1s), fired targets, jackpots & holds. Pick voices, engines, presets (Classic Robot, Deep Bot, Alien…), announcement volume, pitch & speed."),
                 listOf("History Notes & Search", "Tap Note on any entry to attach a custom note (up to 140 chars), search entries by note or multiplier, or swipe left/right to clear an entry."),
                 listOf("Auto-Clear (>50) & JSON Backup", "Optional auto-clear past 50 entries. Auto-Backup saves signal_history_backup.json every 30s and on changes/pause, with Restore & Save JSON."),
                 listOf("Export Signal History", "Saves a readable .txt file via Android's system file picker including all attached custom notes alongside timestamps and multipliers.")
@@ -907,8 +913,8 @@ object GuidePdfBuilder {
 
         cur.calloutBox(
             C_EM_LIGHT, C_EM, C_EM_DARK,
-            "Permissions & Languages",
-            "On first launch Android asks for location and notification permissions once; file imports/exports use Android's secure document picker without storage permissions. Interface languages include English, , Afrikaans, isiZulu, isiXhosa, Kiswahili, French, Spanish, Portuguese & German."
+            "Permissions & 21 Offline Languages",
+            "On first launch Android asks for location and notification permissions once; file imports/exports use Android's document picker without storage permissions. All 21 interface languages switch the whole UI offline (with RTL layout for Arabic): English, Setswana, Afrikaans, isiZulu, isiXhosa, Kiswahili, French, Spanish, Portuguese, German, Italian, Dutch, Hindi, Arabic, Chinese, Japanese, Korean, Russian, Turkish, Yoruba & Hausa."
         )
 
         doc.finishPage(page)
@@ -1126,8 +1132,8 @@ object GuidePdfBuilder {
         val cells = listOf(
             "STS RNGV12 offsets" to "+2, +4, +5, +7, +9, +10 min",
             "Seconds" to "Seeded random second within category 01–20 / 21–40 / 41–59",
-            "Standard targets" to "10x – 20x (all signals)",
-            "Purple path" to "2.00x to <10.00x -> 2x – 9x",
+            "Standard targets" to "<5.00x or >=10.00x non-boost -> 10x – 20x",
+            "Purple path" to "5.00x to <10.00x -> 2x – 9x",
             "Boost A" to "10 / 14 / 16x (<0.4) -> +5, +7, +9, +10m -> 30–70x",
             "Boost B" to "11 / 17 / 23x (<0.4) -> +7, +9, +10m -> 78–151x",
             "Signal % strength" to "Green >=70% · Amber 40–69% · Red <40%",

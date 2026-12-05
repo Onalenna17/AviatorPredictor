@@ -85,6 +85,8 @@ class MainActivity : ComponentActivity() {
 
     // ---- UI state (persisted so it is applied before the web page has loaded) ----
     private val ui by lazy { getSharedPreferences("ui", MODE_PRIVATE) }
+    private fun currentLang(): String = ui.getString("appLanguage", "en") ?: "en"
+    private fun ns(): NativeLocaleStrings = NativeStrings.forLang(currentLang())
     private var fullscreenOn = false
     private var pipAuto = false
     private var pipRequested = false
@@ -284,6 +286,21 @@ class MainActivity : ComponentActivity() {
             }
         }
         @JavascriptInterface fun isTtsReady(): Boolean = ttsReady
+        @JavascriptInterface fun setAppLanguage(code: String) {
+            val clean = code.trim().lowercase(Locale.ROOT)
+            ui.edit().putString("appLanguage", clean).apply()
+        }
+        @JavascriptInterface fun isLanguageTtsAvailable(code: String): Boolean {
+            val t = tts ?: return false
+            if (!ttsReady) return false
+            val target = code.trim().lowercase(Locale.ROOT)
+            return try {
+                t.voices?.any { v ->
+                    val feats = v.features ?: emptySet<String>()
+                    !feats.contains("notInstalled") && v.locale.language.lowercase(Locale.ROOT) == target
+                } ?: false
+            } catch (_: Exception) { false }
+        }
         @JavascriptInterface fun isOnline(): Boolean = isNetworkOnline()
         @JavascriptInterface fun getNetworkBars(): Int = getNetworkStrengthBars()
         @JavascriptInterface fun getNetworkType(): String = this@MainActivity.getNetworkType()
@@ -540,7 +557,7 @@ class MainActivity : ComponentActivity() {
                 if (now - lastBack < 1800) exitApplicationCleanly()
                 else {
                     lastBack = now
-                    Toast.makeText(this@MainActivity, "Press back again to exit", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, ns().backExitToast, Toast.LENGTH_SHORT).show()
                 }
             }
         })
@@ -1044,15 +1061,16 @@ class MainActivity : ComponentActivity() {
             setBackgroundColor(Color.parseColor("#06151c"))
             setPadding(dp(12), dp(8), dp(12), dp(8))
         }
+        val strings = ns()
         val titleView = TextView(this).apply {
-            text = "FIELD GUIDE PDF"
+            text = strings.pdfTitle
             setTextColor(Color.parseColor("#00ff88"))
             textSize = 14f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         val readAloudBtn = Button(this).apply {
-            text = "READ ALOUD"
+            text = strings.pdfReadAloud
             setTextColor(Color.parseColor("#06151c"))
             setBackgroundColor(Color.parseColor("#00ff88"))
             textSize = 10f
@@ -1069,7 +1087,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         val saveBtn = Button(this).apply {
-            text = "SAVE PDF"
+            text = strings.pdfSavePdf
             setTextColor(Color.parseColor("#06151c"))
             setBackgroundColor(Color.parseColor("#00b868"))
             textSize = 11f
@@ -1077,11 +1095,11 @@ class MainActivity : ComponentActivity() {
             setPadding(dp(12), 0, dp(12), 0)
             setOnClickListener {
                 try { setExternalUi(true); exportPdfLauncher.launch("Aviator_Predictor_Field_Guide.pdf") }
-                catch (_: Exception) { setExternalUi(false); Toast.makeText(this@MainActivity, "Could not launch Save dialog", Toast.LENGTH_SHORT).show() }
+                catch (_: Exception) { setExternalUi(false); Toast.makeText(this@MainActivity, strings.saveLaunchErr, Toast.LENGTH_SHORT).show() }
             }
         }
         val closeBtn = Button(this).apply {
-            text = "CLOSE"
+            text = strings.pdfClose
             setTextColor(Color.WHITE)
             setBackgroundColor(Color.parseColor("#1e3a44"))
             textSize = 11f
@@ -1106,7 +1124,7 @@ class MainActivity : ComponentActivity() {
             setPadding(dp(10), dp(12), dp(10), dp(24))
         }
         val loadingLabel = TextView(this).apply {
-            text = "Rendering colored PDF pages..."
+            text = strings.pdfRendering
             setTextColor(Color.parseColor("#a9c8be"))
             gravity = Gravity.CENTER
             setPadding(0, dp(32), 0, dp(32))
@@ -1170,7 +1188,7 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         val caption = TextView(this).apply {
-                            text = "Page ${pageIndex + 1} of $total"
+                            text = strings.formatPageOf(pageIndex + 1, total)
                             setTextColor(Color.parseColor("#7fb3a3"))
                             textSize = 11f
                             gravity = Gravity.CENTER
@@ -1178,7 +1196,7 @@ class MainActivity : ComponentActivity() {
                         }
                         pagesColumn.addView(img)
                         pagesColumn.addView(caption)
-                        titleView.text = "FIELD GUIDE PDF ($total PAGES)"
+                        titleView.text = strings.formatPdfPages(total)
                     }
                 }
             } catch (_: Throwable) {
@@ -1190,7 +1208,7 @@ class MainActivity : ComponentActivity() {
                 if (dialog.isShowing && bitmaps.isEmpty()) {
                     pagesColumn.removeAllViews()
                     pagesColumn.addView(TextView(this).apply {
-                        text = "Unable to render PDF pages. Tap SAVE PDF to open it in another app."
+                        text = strings.pdfRenderErr
                         setTextColor(Color.parseColor("#ffb74d"))
                         gravity = Gravity.CENTER
                         setPadding(0, dp(24), 0, dp(24))
@@ -1369,7 +1387,7 @@ class MainActivity : ComponentActivity() {
         if (!pipSupported()) {
             Toast.makeText(
                 this,
-                "Picture-in-Picture is not supported",
+                ns().pipUnsupported,
                 Toast.LENGTH_LONG
             ).show()
 
@@ -1380,7 +1398,7 @@ class MainActivity : ComponentActivity() {
         if (!pipAllowedByUser()) {
             Toast.makeText(
                 this,
-                "Enable Picture-in-Picture in Android settings",
+                ns().pipEnableSettings,
                 Toast.LENGTH_LONG
             ).show()
 
@@ -1419,7 +1437,7 @@ class MainActivity : ComponentActivity() {
                 handler.removeCallbacks(pipTransitionTimeoutRunnable)
                 pipRequested = false
                 pipTransition = false
-                Toast.makeText(this, "Could not enter Picture-in-Picture", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, ns().pipEnterFail, Toast.LENGTH_SHORT).show()
             }
 
             js("window.onNativePipResult && window.onNativePipResult($success)")
@@ -1428,7 +1446,7 @@ class MainActivity : ComponentActivity() {
             handler.removeCallbacks(pipTransitionTimeoutRunnable)
             pipRequested = false
             pipTransition = false
-            Toast.makeText(this, "Picture-in-Picture failed to start", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, ns().pipStartFail, Toast.LENGTH_SHORT).show()
             js("window.onNativePipResult && window.onNativePipResult(false)")
         }
     }
@@ -1755,11 +1773,12 @@ class MainActivity : ComponentActivity() {
         if (!km.isDeviceSecure) {
             // "nolock": the phone has no PIN/pattern/password, so the Android screen lock cannot be enforced
             webView.evaluateJavascript("window.onNativeAuthResult && window.onNativeAuthResult(false,'nolock')", null)
-            Toast.makeText(this, "Set a screen lock in Android Settings first", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, ns().needScreenLockToast, Toast.LENGTH_LONG).show()
             return
         }
+        val strings = ns()
         @Suppress("DEPRECATION")
-        val intent: Intent? = km.createConfirmDeviceCredentialIntent("Unlock Predictor", "Confirm your device PIN, pattern or password")
+        val intent: Intent? = km.createConfirmDeviceCredentialIntent(strings.authPromptTitle, strings.authPromptDesc)
         if (intent == null) {
             webView.evaluateJavascript("window.onNativeAuthResult && window.onNativeAuthResult(false,'nolock')", null)
         } else {

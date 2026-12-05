@@ -5,7 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>STS AVIATOR PREDICTOR · RNGV12</title>
 <meta name="theme-color" content="#00ff88">
+<script src="i18n.js"></script>
 <style>
+@font-face { font-family: "Fira Code"; src: url("fonts/fira_code.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("fonts/rajdhani.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Lora"; src: url("fonts/lora.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space_grotesk.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Arimo"; src: url("fonts/arimo.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("fonts/roboto.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dm_sans.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Gelasio"; src: url("fonts/gelasio.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Tinos"; src: url("fonts/tinos.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "PT Sans"; src: url("fonts/pt_sans.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url("fonts/nunito_sans.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("fonts/work_sans.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Cousine"; src: url("fonts/cousine.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Comic Neue"; src: url("fonts/comic_neue.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Anton"; src: url("fonts/anton.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("fonts/eb_garamond.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Crimson Pro"; src: url("fonts/crimson_pro.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Ubuntu"; src: url("fonts/ubuntu.ttf") format("truetype"); font-display: swap; }
 /* ============================================================
    THEME PALETTES
    ============================================================ */
@@ -117,35 +137,54 @@ body[data-theme="sunset"] {
    BASE & LAYOUT
    ============================================================ */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-body,.app button,.app input,.app select,.app textarea { font-style: normal; }
+body, .app button, .app input, .app select, .app textarea, #lock button, #lock input, #noteModal button, #noteModal input, .fg-page button { font-style: normal; font-family: inherit; }
 body .app { text-shadow: 0 1px 3px rgba(0,0,0,.86), 0 0 8px rgba(0,0,0,.55); }
-body[data-font-style="mono"] .app,body[data-font-style="mono"] .app button,body[data-font-style="mono"] .app input,body[data-font-style="mono"] .app select,body[data-font-style="mono"] .app textarea{font-family:"SF Mono","Fira Code",Consolas,monospace;}
-body[data-font-style="sans"] .app,body[data-font-style="sans"] .app button,body[data-font-style="sans"] .app input,body[data-font-style="sans"] .app select,body[data-font-style="sans"] .app textarea{font-family:Inter,Roboto,"Segoe UI",sans-serif;}
-body[data-font-style="tech"] .app,body[data-font-style="tech"] .app button,body[data-font-style="tech"] .app input,body[data-font-style="tech"] .app select,body[data-font-style="tech"] .app textarea{font-family:"Rajdhani","Trebuchet MS",sans-serif;letter-spacing:.15px;}
-body[data-font-style="serif"] .app,body[data-font-style="serif"] .app button,body[data-font-style="serif"] .app input,body[data-font-style="serif"] .app select,body[data-font-style="serif"] .app textarea{font-family:Georgia,"Times New Roman",serif;}
-body[data-font-style="bold"] .app,body[data-font-style="bold"] .app button,body[data-font-style="bold"] .app input,body[data-font-style="bold"] .app select,body[data-font-style="bold"] .app textarea{font-weight:800;}
-body[data-font-style="arial"] .app,body[data-font-style="arial"] .app button,body[data-font-style="arial"] .app input,body[data-font-style="arial"] .app select,body[data-font-style="arial"] .app textarea{font-family:Arial, sans-serif;}
-body[data-font-style="roboto"] .app,body[data-font-style="roboto"] .app button,body[data-font-style="roboto"] .app input,body[data-font-style="roboto"] .app select,body[data-font-style="roboto"] .app textarea{font-family:Roboto,"Arial",sans-serif;}
-body[data-font-style="inter"] .app,body[data-font-style="inter"] .app button,body[data-font-style="inter"] .app input,body[data-font-style="inter"] .app select,body[data-font-style="inter"] .app textarea{font-family:Inter,"Segoe UI",sans-serif;}
-body[data-font-style="system"] .app,body[data-font-style="system"] .app button,body[data-font-style="system"] .app input,body[data-font-style="system"] .app select,body[data-font-style="system"] .app textarea{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
-body[data-font-style="georgia"] .app,body[data-font-style="georgia"] .app button,body[data-font-style="georgia"] .app input,body[data-font-style="georgia"] .app select,body[data-font-style="georgia"] .app textarea{font-family:Georgia,serif;}
-body[data-font-style="times"] .app,body[data-font-style="times"] .app button,body[data-font-style="times"] .app input,body[data-font-style="times"] .app select,body[data-font-style="times"] .app textarea{font-family:"Times New Roman",serif;}
-body[data-font-style="verdana"] .app,body[data-font-style="verdana"] .app button,body[data-font-style="verdana"] .app input,body[data-font-style="verdana"] .app select,body[data-font-style="verdana"] .app textarea{font-family:Verdana,sans-serif;}
-body[data-font-style="tahoma"] .app,body[data-font-style="tahoma"] .app button,body[data-font-style="tahoma"] .app input,body[data-font-style="tahoma"] .app select,body[data-font-style="tahoma"] .app textarea{font-family:Tahoma,sans-serif;}
-body[data-font-style="trebuchet"] .app,body[data-font-style="trebuchet"] .app button,body[data-font-style="trebuchet"] .app input,body[data-font-style="trebuchet"] .app select,body[data-font-style="trebuchet"] .app textarea{font-family:"Trebuchet MS",sans-serif;}
-body[data-font-style="courier"] .app,body[data-font-style="courier"] .app button,body[data-font-style="courier"] .app input,body[data-font-style="courier"] .app select,body[data-font-style="courier"] .app textarea{font-family:"Courier New",monospace;}
-body[data-font-style="comic"] .app,body[data-font-style="comic"] .app button,body[data-font-style="comic"] .app input,body[data-font-style="comic"] .app select,body[data-font-style="comic"] .app textarea{font-family:"Comic Sans MS",cursive;}
-body[data-font-style="impact"] .app,body[data-font-style="impact"] .app button,body[data-font-style="impact"] .app input,body[data-font-style="impact"] .app select,body[data-font-style="impact"] .app textarea{font-family:Impact,sans-serif;}
-body[data-font-style="garamond"] .app,body[data-font-style="garamond"] .app button,body[data-font-style="garamond"] .app input,body[data-font-style="garamond"] .app select,body[data-font-style="garamond"] .app textarea{font-family:Garamond,serif;}
-body[data-font-style="palatino"] .app,body[data-font-style="palatino"] .app button,body[data-font-style="palatino"] .app input,body[data-font-style="palatino"] .app select,body[data-font-style="palatino"] .app textarea{font-family:Palatino,"Book Antiqua",serif;}
-body[data-font-style="ubuntu"] .app,body[data-font-style="ubuntu"] .app button,body[data-font-style="ubuntu"] .app input,body[data-font-style="ubuntu"] .app select,body[data-font-style="ubuntu"] .app textarea{font-family:Ubuntu,"Trebuchet MS",sans-serif;}
+body[data-font-style="mono"] { font-family: "Fira Code", "SF Mono", Consolas, monospace; }
+body[data-font-style="sans"] { font-family: "Inter", "Roboto", "Segoe UI", sans-serif; }
+body[data-font-style="tech"] { font-family: "Rajdhani", "Trebuchet MS", sans-serif; letter-spacing: .15px; }
+body[data-font-style="serif"] { font-family: "Lora", Georgia, "Times New Roman", serif; }
+body[data-font-style="bold"] { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 800; }
+body[data-font-style="bold"] * { font-weight: 800 !important; }
+body[data-font-style="arial"] { font-family: "Arimo", Arial, sans-serif; }
+body[data-font-style="roboto"] { font-family: "Roboto", Arial, sans-serif; }
+body[data-font-style="inter"] { font-family: "Inter", "Segoe UI", sans-serif; }
+body[data-font-style="system"] { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body[data-font-style="georgia"] { font-family: "Gelasio", Georgia, serif; }
+body[data-font-style="times"] { font-family: "Tinos", "Times New Roman", serif; }
+body[data-font-style="verdana"] { font-family: "PT Sans", Verdana, sans-serif; }
+body[data-font-style="tahoma"] { font-family: "Nunito Sans", Tahoma, sans-serif; }
+body[data-font-style="trebuchet"] { font-family: "Work Sans", "Trebuchet MS", sans-serif; }
+body[data-font-style="courier"] { font-family: "Cousine", "Courier New", monospace; }
+body[data-font-style="comic"] { font-family: "Comic Neue", "Comic Sans MS", cursive; }
+body[data-font-style="impact"] { font-family: "Anton", Impact, sans-serif; letter-spacing: .3px; }
+body[data-font-style="garamond"] { font-family: "EB Garamond", Garamond, serif; }
+body[data-font-style="palatino"] { font-family: "Crimson Pro", Palatino, "Book Antiqua", serif; }
+body[data-font-style="ubuntu"] { font-family: "Ubuntu", "Trebuchet MS", sans-serif; }
+.fp-line, .fp-hex, .fp-set, .fg-body code { font-family: "Fira Code", "Cousine", Consolas, monospace !important; }
 
-body[data-font-style="bold"] .app *{font-weight:800 !important;}
 body {
   min-height: 100vh; background: linear-gradient(180deg, var(--bgTop), var(--bgMid) 45%, var(--bgBottom));
-  font-family: "SF Mono", "Fira Code", Consolas, monospace;
+  font-family: "Fira Code", "SF Mono", Consolas, monospace;
   color: var(--roseText); transition: background .35s ease; overflow-x: hidden;
 }
+html[dir="rtl"] .clock strong,
+html[dir="rtl"] #radarCountdown,
+html[dir="rtl"] .mult,
+html[dir="rtl"] .sig-pct-pill,
+html[dir="rtl"] .fp-line,
+html[dir="rtl"] .fp-hex,
+html[dir="rtl"] .fp-set,
+html[dir="rtl"] #hist,
+html[dir="rtl"] .prev-box .val,
+html[dir="rtl"] .prev-trail,
+html[dir="rtl"] #stCrash,
+html[dir="rtl"] input[type="time"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input#crashMult { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .fg-box { border-left: none; border-right: 4px solid; }
+html[dir="rtl"] .fg-table th { text-align: right; }
+html[dir="rtl"] .hist-search-input { text-align: right !important; padding: 9px 11px 9px 34px !important; }
+html[dir="rtl"] .hist-search-clear { right: auto; left: 6px; }
 .app { display: none; max-width: 600px; margin: 0 auto; padding: 12px 14px calc(80px + env(safe-area-inset-bottom, 0px)); min-height: 0; position: relative; }
 .app.on { display: block; }
 
@@ -349,7 +388,7 @@ body {
 .fg-toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .fg-toc-btn { padding: 7px 10px; border-radius: 999px; border: 1px solid var(--cardBorder); background: var(--radarCore); color: var(--roseBright); font-size: 9.5px; font-weight: 800; cursor: pointer; font-family: inherit; transition: border-color .2s, background .2s; }
 .fg-toc-btn.active { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 18%, transparent); color: var(--primary); }
-.fg-page { background: #ffffff; color: #14232b; border-radius: 12px; overflow: hidden; margin-bottom: 12px; border: 1px solid rgba(0,0,0,.15); box-shadow: 0 4px 18px rgba(0,0,0,.25); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.fg-page { background: #ffffff; color: #14232b; border-radius: 12px; overflow: hidden; margin-bottom: 12px; border: 1px solid rgba(0,0,0,.15); box-shadow: 0 4px 18px rgba(0,0,0,.25); font-family: inherit; }
 .fg-page.cover { background: radial-gradient(ellipse at 50% 30%, #0f3a38 0%, #06151c 60%, #02070d 100%); color: #eafff5; padding: 18px 14px 0; text-align: center; }
 .fg-cover-top { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 2px; color: #7fb3a3; font-weight: 700; margin-bottom: 12px; }
 .fg-cover-h1 { font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #fff; line-height: 1.15; margin-top: 8px; }
@@ -387,7 +426,7 @@ body {
 .fg-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0; }
 .fg-flow .s { flex: 1; min-width: 68px; border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 10.5px; color: #fff; font-weight: 700; }
 .fg-flow .a { color: #5b6b73; font-weight: 900; font-size: 12px; }
-.fg-tl { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin: 8px 0; text-align: center; font-size: 10px; }
+.fg-tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 8px 0; text-align: center; font-size: 10px; }
 .fg-tl div { background: #f6f9fa; border: 1px solid #dbe4e8; border-radius: 6px; padding: 5px 2px; }
 .fg-tl b { display: block; font-size: 10.5px; }
 .fg-cheat { border: 2px solid #06151c; border-radius: 10px; overflow: hidden; margin-top: 8px; }
@@ -1152,9 +1191,11 @@ body.pip .lock { padding:18px !important; }
     try { if (typeof addLog === "function") addLog("ASYNC_ERROR · " + String(ev.reason && (ev.reason.message || ev.reason) || "unknown").slice(0,140), "warn"); } catch(_) {}
   });
 try{var s=JSON.parse(localStorage.getItem("predictor_v8_settings")||"{}");
-var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))document.body.setAttribute("data-theme",id);}catch(e){}})();
+var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))document.body.setAttribute("data-theme",id);
+var fs=s&&s.fontStyleId;if(typeof fs==="string"&&/^[a-z]{3,12}$/.test(fs))document.body.setAttribute("data-font-style",fs);
+var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){document.documentElement.lang=lg;document.documentElement.dir=(lg==="ar"?"rtl":"ltr");}}catch(e){}})();
 </script>
-<div id="aviator-launch" role="status" aria-label="Launching Predictor">
+<div id="aviator-launch" role="status" aria-label="Launching Predictor" data-i18n-aria="launch_label">
   <div class="launch-stage">
     <div class="launch-glow" aria-hidden="true"></div>
     <div class="radar-wrap orbital-wrap launch-gauge" aria-hidden="true">
@@ -1167,7 +1208,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         <div class="radar-grid"></div>
         <div class="radar-core launch-radar-core">
           <div class="mult">--.--x</div>
-          <div class="phase">INITIALIZING</div>
+          <div class="phase" data-i18n="launch_initializing">INITIALIZING</div>
           <div class="sig-pct-pill sig-red lg-pct" id="launch-pct">0%</div>
           <div class="radar-countdown">--:--</div>
           <div class="risk-tag"></div>
@@ -1175,23 +1216,23 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       </div>
     </div>
   </div>
-  <div class="launch-brand">PREDICTOR</div>
-  <div class="launch-sub" id="launch-status">CALIBRATING GAUGE</div>
+  <div class="launch-brand" data-i18n="app_title">PREDICTOR</div>
+  <div class="launch-sub" id="launch-status" data-i18n="launch_calibrating">CALIBRATING GAUGE</div>
   <div class="launch-loading"><span class="launch-loading-fill" id="launch-bar"></span></div>
 </div>
 
 <div class="lock" id="lock">
-  <h1>PREDICTOR</h1>
-  <div class="ver">STS AVIATOR PREDICTOR · RNGV12</div>
-  <div class="lock-step" id="lockStep">ID NUMBER LOCK</div>
+  <h1 data-i18n="app_title">PREDICTOR</h1>
+  <div class="ver" data-i18n="app_sub">STS AVIATOR PREDICTOR · RNGV12</div>
+  <div class="lock-step" id="lockStep" data-i18n="lock_id_title">ID NUMBER LOCK</div>
   <div class="lock-panel" id="lockId">
-    <input type="password" id="pw" placeholder="Enter ID" autocomplete="off" onkeydown="if(event.key==='Enter')unlock()">
-    <button type="button" onclick="unlock()">UNLOCK</button>
-    <div class="lock-err" id="err">Incorrect ID</div>
+    <input type="password" id="pw" placeholder="Enter ID" data-i18n-placeholder="lock_enter_id" autocomplete="off" onkeydown="if(event.key==='Enter')unlock()">
+    <button type="button" onclick="unlock()" data-i18n="lock_unlock">UNLOCK</button>
+    <div class="lock-err" id="err" data-i18n="lock_err_wrong">Incorrect ID</div>
   </div>
   <div class="lock-panel" id="lockNative" style="display:none">
-    <div class="lock-note" id="nativeMsg">Confirm with your phone PIN, pattern, password or biometrics.</div>
-    <button type="button" onclick="retryNative()">AUTHENTICATE</button>
+    <div class="lock-note" id="nativeMsg" data-i18n="lock_native_msg">Confirm with your phone PIN, pattern, password or biometrics.</div>
+    <button type="button" onclick="retryNative()" data-i18n="lock_authenticate">AUTHENTICATE</button>
   </div>
 </div>
 
@@ -1202,8 +1243,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         <img src="appicon.jpg" alt="Aviator app icon">
       </div>
       <div class="brand-text">
-        <div class="name">PREDICTOR</div>
-        <div class="sub">STS AVIATOR PREDICTOR · RNGV12</div>
+        <div class="name" data-i18n="app_title">PREDICTOR</div>
+        <div class="sub" data-i18n="app_sub">STS AVIATOR PREDICTOR · RNGV12</div>
       </div>
     </div>
     <div class="online" id="netStatus" data-type="wifi" title="Network status">
@@ -1213,14 +1254,14 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         <svg class="ico-eth" viewBox="0 0 24 24" role="img" aria-label="Wired network"><path d="M4 4h16v10h-3v3h-3v3h-4v-3H7v-3H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8v3M12 8v3M16 8v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="ico-off" viewBox="0 0 24 24" role="img" aria-label="No internet"><path d="M2 8.8C7.6 3.9 16.4 3.9 22 8.8M5 12c4-3.5 10-3.5 14 0M8.2 15.2c2.2-1.9 5.4-1.9 7.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/><circle cx="12" cy="19" r="1.5" fill="currentColor" opacity=".45"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span class="net-text"><span id="netLabel">ONLINE</span><small id="netProv"></small></span>
+      <span class="net-text"><span id="netLabel" data-i18n="net_online">ONLINE</span><small id="netProv"></small></span>
     </div>
   </div>
 
   <!-- ================= HOME SCREEN ================= -->
   <section class="screen active" id="screen-home">
-    <div class="sts">STS · RNGV12 • HOME</div>
-    <div class="clock">LIVE CLOCK <strong id="clock">00:00:00</strong></div>
+    <div class="sts" data-i18n="hdr_home">STS · RNGV12 • HOME</div>
+    <div class="clock"><span data-i18n="live_clock">LIVE CLOCK</span> <strong id="clock">00:00:00</strong></div>
     <div class="power" id="power"></div>
 
     <div class="radar-wrap orbital-wrap">
@@ -1233,7 +1274,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         <div class="radar-grid"></div>
         <div class="radar-core">
           <div class="mult" id="mult">--.--x</div>
-          <div class="phase" id="phase">STANDBY</div>
+          <div class="phase" id="phase" data-i18n="ph_standby">STANDBY</div>
           <div class="sig-pct-pill sig-red" id="sigPctPill">0%</div>
           <div class="radar-countdown" id="radarCountdown">--:--</div>
           <div class="risk-tag" id="riskTag" aria-live="polite"></div>
@@ -1242,72 +1283,72 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     </div>
 
     <div class="status-row">
-      <div class="status-box"><div class="lbl">SYSTEM</div><div class="val" id="stStatus">IDLE</div></div>
-      <div class="status-box"><div class="lbl">NEXT</div><div class="val warn" id="stCrash">—</div></div>
-      <div class="status-box"><div class="lbl">UPDATE</div><div class="val ready" id="stReady">READY</div></div>
+      <div class="status-box"><div class="lbl" data-i18n="st_system">SYSTEM</div><div class="val" id="stStatus" data-i18n="val_idle">IDLE</div></div>
+      <div class="status-box"><div class="lbl" data-i18n="st_next">NEXT</div><div class="val warn" id="stCrash">—</div></div>
+      <div class="status-box"><div class="lbl" data-i18n="st_update">UPDATE</div><div class="val ready" id="stReady" data-i18n="val_ready">READY</div></div>
     </div>
     <div class="prev-row" id="prevRow" aria-live="polite">
       <div class="status-box prev-box">
-        <div class="lbl">PREVIOUS</div>
+        <div class="lbl" data-i18n="st_prev">PREVIOUS</div>
         <div class="val prev" id="stPrevCrash">—</div>
         <div class="prev-trail" id="prevCrashTrail"></div>
       </div>
     </div>
 
-    <div class="next-line" id="nextLine">Enter crash time from Aviator → Generate</div>
-    <div class="hist" id="hist" aria-label="Recent Aviator round multipliers"><span class="round-empty">No rounds recorded</span></div>
+    <div class="next-line" id="nextLine" data-i18n="msg_enter_crash">Enter crash time from Aviator → Generate</div>
+    <div class="hist" id="hist" aria-label="Recent Aviator round multipliers"><span class="round-empty" data-i18n="rounds_none">No rounds recorded</span></div>
     <div class="hist-tip" id="histTip" aria-live="polite"></div>
-    <div class="fp-line" id="fpLine" aria-live="polite"><span class="fp-lbl">SHA-256 FINGERPRINT</span><span class="fp-hex" id="fpHex1">awaiting signal</span><span class="fp-hex" id="fpHex2"></span></div>
+    <div class="fp-line" id="fpLine" aria-live="polite"><span class="fp-lbl" data-i18n="fp_title">SHA-256 FINGERPRINT</span><span class="fp-hex" id="fpHex1" data-i18n="fp_awaiting">awaiting signal</span><span class="fp-hex" id="fpHex2"></span></div>
     <button class="btn-get" id="btn" type="button" onclick="manualNext()">
-      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> GET PREDICTION
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> <span data-i18n="btn_get_pred">GET PREDICTION</span>
     </button>
 
     <div class="card">
-      <label>1 · CRASH TIME (from Aviator) HH:MM:SS</label>
+      <label data-i18n="lbl_crash_time">1 · CRASH TIME (from Aviator) HH:MM:SS</label>
       <input type="time" id="crashTime" step="1" oninput="onManualInputChanged()">
     </div>
     <div class="card">
-      <label>2 · MULTIPLIER (from Aviator)</label>
+      <label data-i18n="lbl_mult">2 · MULTIPLIER (from Aviator)</label>
       <input type="text" id="crashMult" inputmode="decimal" maxlength="16" autocomplete="off" spellcheck="false" oninput="onManualInputChanged()">
     </div>
     <div class="card">
-      <label>3 · RECOVERY (similar decimals / 4x / mirror)</label>
+      <label data-i18n="lbl_rec">3 · RECOVERY (similar decimals / 4x / mirror)</label>
       <input type="number" id="recMult" step="0.01" min="1" oninput="onManualInputChanged()">
       <div class="mini-actions">
-        <button class="mini" onclick="generate()">GENERATE SIGNAL</button>
-        <button class="mini alt" onclick="armRecovery()">ARM RECOVERY</button>
+        <button class="mini" onclick="generate()" data-i18n="btn_gen_sig">GENERATE SIGNAL</button>
+        <button class="mini alt" onclick="armRecovery()" data-i18n="btn_arm_rec">ARM RECOVERY</button>
       </div>
     </div>
   </section>
 
   <!-- ================= SETTINGS SCREEN ================= -->
   <section class="screen" id="screen-settings">
-    <div class="sts">STS · RNGV12 • SETTINGS</div>
+    <div class="sts" data-i18n="hdr_settings">STS · RNGV12 • SETTINGS</div>
 
 
     <div class="card">
-      <div class="section-title">APPLICATION LOCK & EXIT PROTECTION</div>
-      <div class="toggle-row"><div class="t-left"><div><div class="t-title">ID Number Lock</div></div></div><label class="switch"><input id="idLockToggle" type="checkbox" checked onchange="setIdLock(this.checked)"><span class="slider"></span></label></div>
-      <div class="toggle-row"><div class="t-left"><div><div class="t-title">Android Screen-lock Authentication</div></div></div><label class="switch"><input id="nativeLockToggle" type="checkbox" onchange="setNativeLock(this.checked)"><span class="slider"></span></label></div>
-      <div class="toggle-row"><div class="t-left"><div><div class="t-title">Automatically lock</div></div></div><select id="appLockDelay" onchange="setLockDelay(this.value)" style="background:var(--radarCore);color:var(--roseBright);padding:8px;border:1px solid var(--cardBorder);border-radius:8px"><option value="0">Immediately</option><option value="1">After 1 minute</option><option value="5">After 5 minutes</option><option value="15">After 15 minutes</option><option value="30">After 30 minutes</option></select></div>
-      <div class="toggle-row"><div class="t-left"><div><div class="t-title">Notification previews</div></div></div><label class="switch"><input id="notificationPreview" type="checkbox" checked onchange="setNotificationPreview(this.checked)"><span class="slider"></span></label></div>
-      <div class="toggle-row"><div class="t-left"><div><div class="t-title">Double action to exit</div></div></div><label class="switch"><input id="doubleExitToggle" type="checkbox" checked onchange="localStorage.setItem('v8_double_exit',this.checked?'1':'0'); if(window.AndroidApp) AndroidApp.setDoubleExit(this.checked)"><span class="slider"></span></label></div>
+      <div class="section-title" data-i18n="sec_lock">APPLICATION LOCK &amp; EXIT PROTECTION</div>
+      <div class="toggle-row"><div class="t-left"><div><div class="t-title" data-i18n="set_id_lock">ID Number Lock</div></div></div><label class="switch"><input id="idLockToggle" type="checkbox" checked onchange="setIdLock(this.checked)"><span class="slider"></span></label></div>
+      <div class="toggle-row"><div class="t-left"><div><div class="t-title" data-i18n="set_native_lock">Android Screen-lock Authentication</div></div></div><label class="switch"><input id="nativeLockToggle" type="checkbox" onchange="setNativeLock(this.checked)"><span class="slider"></span></label></div>
+      <div class="toggle-row"><div class="t-left"><div><div class="t-title" data-i18n="set_auto_lock">Automatically lock</div></div></div><select id="appLockDelay" onchange="setLockDelay(this.value)" style="background:var(--radarCore);color:var(--roseBright);padding:8px;border:1px solid var(--cardBorder);border-radius:8px"><option value="0" data-i18n="delay_0">Immediately</option><option value="1" data-i18n="delay_1">After 1 minute</option><option value="5" data-i18n="delay_5">After 5 minutes</option><option value="15" data-i18n="delay_15">After 15 minutes</option><option value="30" data-i18n="delay_30">After 30 minutes</option></select></div>
+      <div class="toggle-row"><div class="t-left"><div><div class="t-title" data-i18n="set_notif_prev">Notification previews</div></div></div><label class="switch"><input id="notificationPreview" type="checkbox" checked onchange="setNotificationPreview(this.checked)"><span class="slider"></span></label></div>
+      <div class="toggle-row"><div class="t-left"><div><div class="t-title" data-i18n="set_double_exit">Double action to exit</div></div></div><label class="switch"><input id="doubleExitToggle" type="checkbox" checked onchange="localStorage.setItem('v8_double_exit',this.checked?'1':'0'); if(window.AndroidApp) AndroidApp.setDoubleExit(this.checked)"><span class="slider"></span></label></div>
     </div>
     <div class="card">
-      <div class="section-title">SECURITY · SHA-256 + HMAC-SHA-256</div>
-      <div class="fp-set"><b>SHA-256</b><span id="fpSetSha">awaiting signal</span><br><span id="fpSetSha2"></span><b>HMAC-SHA-256 (ANDROID KEYSTORE)</b><span id="fpSetHmac">awaiting signal</span><br><span id="fpSetHmac2"></span></div>
+      <div class="section-title" data-i18n="sec_security">SECURITY · SHA-256 + HMAC-SHA-256</div>
+      <div class="fp-set"><b>SHA-256</b><span id="fpSetSha" data-i18n="fp_awaiting">awaiting signal</span><br><span id="fpSetSha2"></span><b data-i18n="lbl_hmac_ks">HMAC-SHA-256 (ANDROID KEYSTORE)</b><span id="fpSetHmac" data-i18n="fp_awaiting">awaiting signal</span><br><span id="fpSetHmac2"></span></div>
     </div>
     <div class="card">
-      <div class="section-title">ACTIVE CALCULATION ENGINE</div>
+      <div class="section-title" data-i18n="sec_engine">ACTIVE CALCULATION ENGINE</div>
       <div class="toggle-row on" aria-label="Permanent calculation engine">
         <div class="t-left"><div><div class="t-title">STS · RNGV12</div></div></div>
-        <span class="status-pill">ACTIVE</span>
+        <span class="status-pill" data-i18n="pill_active">ACTIVE</span>
       </div>
     </div>
     <div class="card" id="signalCountCard">
-      <div class="section-title">SIGNALS</div>
+      <div class="section-title" data-i18n="sec_signals">SIGNALS</div>
       <div class="toggle-row">
-        <div class="t-left"><div><div class="t-title">NUMBER OF SIGNALS</div></div></div>
+        <div class="t-left"><div><div class="t-title" data-i18n="set_num_signals">NUMBER OF SIGNALS</div></div></div>
         <select id="signalCountSelect" class="voice-select" style="max-width:145px;margin:0" onchange="setSignalCount(this.value)"></select>
       </div>
     </div>
@@ -1315,25 +1356,25 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     <div class="card">
       <div class="section-title">
         <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-        PALETTE THEMES (10 COLOR STYLES)
+        <span data-i18n="sec_themes">PALETTE THEMES (10 COLOR STYLES)</span>
       </div>
       <div class="theme-grid" id="themeGrid"></div>
     </div>
 
     <div class="card">
-      <div class="section-title">TEXT STYLE</div>
+      <div class="section-title" data-i18n="sec_text_style">TEXT STYLE</div>
       <div class="toggle-row">
-        <div class="t-left"><div><div class="t-title">App Font</div></div></div>
+        <div class="t-left"><div><div class="t-title" data-i18n="set_app_font">App Font</div></div></div>
         <select id="fontStyleSelect" class="voice-select" style="max-width:150px;margin:0;" onchange="selectFontStyle(this.value)">
-          <option value="mono">Mono Console</option>
-          <option value="sans">Clean Sans</option>
-          <option value="tech">Tech Display</option>
-          <option value="serif">Classic Serif</option>
-          <option value="bold">Bold Console</option>
+          <option value="mono" data-i18n="font_mono">Mono Console</option>
+          <option value="sans" data-i18n="font_sans">Clean Sans</option>
+          <option value="tech" data-i18n="font_tech">Tech Display</option>
+          <option value="serif" data-i18n="font_serif">Classic Serif</option>
+          <option value="bold" data-i18n="font_bold">Bold Console</option>
           <option value="arial">Arial</option>
           <option value="roboto">Roboto</option>
           <option value="inter">Inter</option>
-          <option value="system">System Default</option>
+          <option value="system" data-i18n="font_system">System Default</option>
           <option value="georgia">Georgia</option>
           <option value="times">Times New Roman</option>
           <option value="verdana">Verdana</option>
@@ -1352,25 +1393,25 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     <div class="card">
       <div class="section-title">
         <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-        DISPLAY, PORTRAIT PIP & SCREENLOCK AUTH
+        <span data-i18n="sec_display">DISPLAY, PORTRAIT PIP &amp; SCREENLOCK AUTH</span>
       </div>
       <div class="toggle-row" data-key="alwaysOnDisplayEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M12 4.5A7.5 7.5 0 1 0 12 19.5 7.5 7.5 0 0 0 12 4.5zm0-2a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm0 4a1 1 0 0 1 1 1v4.1l2.4 1.4a1 1 0 1 1-1 1.7l-2.9-1.7a1 1 0 0 1-.5-.9V7.5a1 1 0 0 1 1-1z"/></svg></span>
-          <div><div class="t-title">Always-On Screen</div></div>
+          <div><div class="t-title" data-i18n="set_always_on">Always-On Screen</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="alwaysOnDisplayEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="fullscreenModeEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></span>
-          <div><div class="t-title">Native Edge-to-Edge Fullscreen</div></div>
+          <div><div class="t-title" data-i18n="set_fullscreen">Native Edge-to-Edge Fullscreen</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="fullscreenModeEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
         <div>
-          <div class="t-title">
+          <div class="t-title" data-i18n="set_auto_pip">
             Auto-Enter Portrait PiP
           </div>
         </div>
@@ -1385,19 +1426,19 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         </label>
       </div>
 
-      <button class="btn-outline" onclick="triggerEnterPip()">
+      <button class="btn-outline" onclick="triggerEnterPip()" data-i18n="btn_float_pip">
         FLOAT IN PIP
       </button>
       <div class="toggle-row" data-key="deviceAuthEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span>
-          <div><div class="t-title">Device Screenlock Auth Prompt</div></div>
+          <div><div class="t-title" data-i18n="set_device_auth">Device Screenlock Auth Prompt</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="deviceAuthEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="btn-row">
         <button class="btn-outline" onclick="testDeviceAuth()">
-          <svg viewBox="0 0 24 24"><path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2-.13-.24-.04-.55.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67-.09.18-.26.28-.44.28zM3.5 9.72c-.1 0-.2-.03-.29-.09-.23-.16-.28-.47-.12-.7.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25.16.22.11.54-.12.7-.23.16-.54.11-.7-.12-.9-1.26-2.04-2.25-3.39-2.94-2.87-1.47-6.54-1.47-9.4.01-1.36.7-2.5 1.7-3.4 2.96-.08.14-.23.21-.39.21zM12 21.5c-.35 0-.69-.02-1.03-.07-.27-.04-.47-.3-.42-.57.04-.27.29-.47.57-.43.97.13 1.99.04 2.9-.24.27-.08.55.07.63.34.08.27-.07.55-.34.63-.74.23-1.52.34-2.31.34zm-4.87-1.53c-.08 0-.17-.02-.24-.06-1.18-.65-2.19-1.56-2.94-2.66-.16-.22-.11-.54.12-.7.22-.16.54-.11.7.12.67.98 1.57 1.79 2.62 2.37.24.13.32.44.19.68-.09.16-.25.25-.45.25zm9.87-2.16c-.16 0-.31-.08-.4-.22-.62-.9-.95-1.96-.95-3.07V12c0-2.01-1.64-3.64-3.65-3.64S8.35 9.99 8.35 12v1.5c0 2.02-1.64 3.67-3.65 3.67-.28 0-.5-.22-.5-.5s.22-.5.5-.5c1.46 0 2.65-1.19 2.65-2.67V12c0-2.56 2.08-4.64 4.65-4.64s4.65 2.08 4.65 4.64v2.01c0 .92.27 1.79.78 2.52.16.22.1.54-.12.7-.08.04-.16.07-.24.07zM12 12c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 10c-2.76 0-5.36-1.08-7.31-3.03C2.74 17.01 1.66 14.41 1.66 11.65c0-.28.22-.5.5-.5s.5.22.5.5c0 2.51.98 4.86 2.76 6.64 1.78 1.78 4.13 2.76 6.64 2.76.28 0 .5.22.5.5s-.22.5-.56.45zm9.61-4.13c-.16 0-.31-.08-.4-.22-.9-1.28-1.38-2.81-1.38-4.4V11.1c0-2.32-1.88-4.2-4.2-4.2s-4.2 1.88-4.2 4.2v2.04c0 1.13-.92 2.05-2.05 2.05s-2.05-.92-2.05-2.05v-2.04c0-4.5 3.66-8.16 8.16-8.16s8.16 3.66 8.16 8.16v2.04c0 1.36.41 2.66 1.17 3.75.16.23.1.54-.13.7-.05.04-.13.06-.2.06z"/></svg> TEST DEVICE PROMPT
+          <svg viewBox="0 0 24 24"><path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2-.13-.24-.04-.55.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67-.09.18-.26.28-.44.28zM3.5 9.72c-.1 0-.2-.03-.29-.09-.23-.16-.28-.47-.12-.7.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25.16.22.11.54-.12.7-.23.16-.54.11-.7-.12-.9-1.26-2.04-2.25-3.39-2.94-2.87-1.47-6.54-1.47-9.4.01-1.36.7-2.5 1.7-3.4 2.96-.08.14-.23.21-.39.21zM12 21.5c-.35 0-.69-.02-1.03-.07-.27-.04-.47-.3-.42-.57.04-.27.29-.47.57-.43.97.13 1.99.04 2.9-.24.27-.08.55.07.63.34.08.27-.07.55-.34.63-.74.23-1.52.34-2.31.34zm-4.87-1.53c-.08 0-.17-.02-.24-.06-1.18-.65-2.19-1.56-2.94-2.66-.16-.22-.11-.54.12-.7.22-.16.54-.11.7.12.67.98 1.57 1.79 2.62 2.37.24.13.32.44.19.68-.09.16-.25.25-.45.25zm9.87-2.16c-.16 0-.31-.08-.4-.22-.62-.9-.95-1.96-.95-3.07V12c0-2.01-1.64-3.64-3.65-3.64S8.35 9.99 8.35 12v1.5c0 2.02-1.64 3.67-3.65 3.67-.28 0-.5-.22-.5-.5s.22-.5.5-.5c1.46 0 2.65-1.19 2.65-2.67V12c0-2.56 2.08-4.64 4.65-4.64s4.65 2.08 4.65 4.64v2.01c0 .92.27 1.79.78 2.52.16.22.1.54-.12.7-.08.04-.16.07-.24.07zM12 12c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 10c-2.76 0-5.36-1.08-7.31-3.03C2.74 17.01 1.66 14.41 1.66 11.65c0-.28.22-.5.5-.5s.5.22.5.5c0 2.51.98 4.86 2.76 6.64 1.78 1.78 4.13 2.76 6.64 2.76.28 0 .5.22.5.5s-.22.5-.56.45zm9.61-4.13c-.16 0-.31-.08-.4-.22-.9-1.28-1.38-2.81-1.38-4.4V11.1c0-2.32-1.88-4.2-4.2-4.2s-4.2 1.88-4.2 4.2v2.04c0 1.13-.92 2.05-2.05 2.05s-2.05-.92-2.05-2.05v-2.04c0-4.5 3.66-8.16 8.16-8.16s8.16 3.66 8.16 8.16v2.04c0 1.36.41 2.66 1.17 3.75.16.23.1.54-.13.7-.05.04-.13.06-.2.06z"/></svg> <span data-i18n="btn_test_prompt">TEST DEVICE PROMPT</span>
         </button>
       </div>
     </div>
@@ -1405,26 +1446,26 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     <div class="card">
       <div class="section-title">
         <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
-        ROBOTIC VOICE SYSTEM
+        <span data-i18n="sec_voice">ROBOTIC VOICE SYSTEM</span>
       </div>
       <div class="toggle-row" data-key="roboticVoiceEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span>
-          <div><div class="t-title">Robotic Voice Announcer</div></div>
+          <div><div class="t-title" data-i18n="set_robotic_voice">Robotic Voice Announcer</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="roboticVoiceEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="voiceCountdownEnabled">
         <div class="t-left">
-          <div><div class="t-title">Spoken Countdown (10s – 1s)</div></div>
+          <div><div class="t-title" data-i18n="set_spoken_cd">Spoken Countdown (10s – 1s)</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="voiceCountdownEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
 
       <div class="voice-block">
-        <div class="voice-label">APP LANGUAGE / PUO YA APP</div>
+        <div class="voice-label" data-i18n="language">APP LANGUAGE</div>
         <select class="voice-select" id="appLanguageSelect" onchange="setAppLanguage(this.value)" aria-label="Application language">
-          <option value="en">English</option><option value="af">Afrikaans</option>
+          <option value="en">English</option><option value="tn">Setswana</option><option value="af">Afrikaans</option>
           <option value="zu">isiZulu</option><option value="xh">isiXhosa</option><option value="sw">Kiswahili</option>
           <option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option>
           <option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option>
@@ -1435,65 +1476,65 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       </div>
 
       <div class="voice-block">
-        <div class="voice-label">VOICE STYLE</div>
+        <div class="voice-label" data-i18n="lbl_voice_style">VOICE STYLE</div>
         <div class="chip-row" id="voicePresetChips"></div>
       </div>
 
       <div class="voice-block" id="voiceEngineBlock" style="display:none">
-        <div class="voice-label">SPEECH ENGINE</div>
+        <div class="voice-label" data-i18n="lbl_speech_engine">SPEECH ENGINE</div>
         <select class="voice-select" id="voiceEngineSelect" onchange="onVoiceEngineChange(this.value)" aria-label="Speech engine"></select>
       </div>
 
       <div class="voice-block">
-        <div class="voice-label">LANGUAGE</div>
+        <div class="voice-label" data-i18n="lbl_voice_lang">LANGUAGE</div>
         <select class="voice-select" id="voiceLangSelect" onchange="onVoiceLangChange(this.value)" aria-label="Voice language"></select>
       </div>
 
       <div class="voice-block">
-        <div class="voice-label">VOICE <span id="voiceCount" class="voice-count"></span></div>
+        <div class="voice-label"><span data-i18n="lbl_voice">VOICE</span> <span id="voiceCount" class="voice-count"></span></div>
         <select class="voice-select" id="voiceSelect" onchange="onVoiceChange(this.value)" aria-label="Voice"></select>
         <div class="t-sub" id="voiceStatus" style="margin-top:6px;"></div>
       </div>
 
       <div class="voice-block">
-        <div class="haptic-slider-head"><span class="t-title">Announcement volume</span><span class="haptic-slider-val" id="voiceVolumeLabel">100%</span></div>
+        <div class="haptic-slider-head"><span class="t-title" data-i18n="lbl_volume">Announcement volume</span><span class="haptic-slider-val" id="voiceVolumeLabel">100%</span></div>
         <input type="range" class="haptic-range" id="voiceVolume" min="25" max="100" step="5" value="100" oninput="onVoiceVolumeInput()" onchange="onVoiceVolumeCommit()" aria-label="Voice announcement volume">
-        <div class="haptic-slider-head"><span class="t-title">Pitch</span><span class="haptic-slider-val" id="voicePitchLabel">0.60</span></div>
+        <div class="haptic-slider-head"><span class="t-title" data-i18n="lbl_pitch">Pitch</span><span class="haptic-slider-val" id="voicePitchLabel">0.60</span></div>
         <input type="range" class="haptic-range" id="voicePitch" min="0.1" max="2" step="0.05" value="0.6" oninput="onVoiceTune()" onchange="onVoiceTuneCommit()" aria-label="Voice pitch">
-        <div class="haptic-slider-head" style="margin-top:10px;"><span class="t-title">Speed</span><span class="haptic-slider-val" id="voiceRateLabel">0.85</span></div>
+        <div class="haptic-slider-head" style="margin-top:10px;"><span class="t-title" data-i18n="lbl_speed">Speed</span><span class="haptic-slider-val" id="voiceRateLabel">0.85</span></div>
         <input type="range" class="haptic-range" id="voiceRate" min="0.4" max="2" step="0.05" value="0.85" oninput="onVoiceTune()" onchange="onVoiceTuneCommit()" aria-label="Voice speed">
       </div>
 
       <div class="btn-row">
         <button class="btn-outline" onclick="testRoboticVoice()">
-          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg> TEST VOICE
+          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg> <span data-i18n="btn_test_voice">TEST VOICE</span>
         </button>
-        <button class="btn-outline" id="btnMoreVoices" onclick="openMoreVoices()" style="display:none">GET MORE VOICES</button>
+        <button class="btn-outline" id="btnMoreVoices" onclick="openMoreVoices()" style="display:none" data-i18n="btn_more_voices">GET MORE VOICES</button>
       </div>
     </div>
 
     <div class="card">
       <div class="section-title">
         <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-        SOUND, HAPTIC & ALERT SYSTEM
+        <span data-i18n="sec_sound_alert">SOUND, HAPTIC &amp; ALERT SYSTEM</span>
       </div>
       <div class="toggle-row" data-key="soundEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></span>
-          <div><div class="t-title">Sound Synthesizer</div></div>
+          <div><div class="t-title" data-i18n="set_sound_synth">Sound Synthesizer</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="soundEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="vibrationEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M0 15h2V9H0v6zm3 2h2V7H3v10zm19-8v6h2V9h-2zm-3 8h2V7h-2v10zM16.5 3h-9C6.67 3 6 3.67 6 4.5v15c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-15c0-.83-.67-1.5-1.5-1.5zM16 19H8V5h8v14z"/></svg></span>
-          <div><div class="t-title">Haptic Vibration Patterns</div></div>
+          <div><div class="t-title" data-i18n="set_haptics">Haptic Vibration Patterns</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="vibrationEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="haptic-slider-box" id="hapticSliderBox">
         <div class="haptic-slider-head">
-          <span class="t-title">Haptic Feedback Intensity</span>
+          <span class="t-title" data-i18n="lbl_haptic_int">Haptic Feedback Intensity</span>
           <span class="haptic-slider-val" id="hapticIntensityLabel">80% · Strong</span>
         </div>
         <input type="range" class="haptic-range" id="hapticSlider" min="10" max="100" step="5" value="80" oninput="onHapticSliderInput(this.value)" onchange="onHapticSliderCommit(this.value)">
@@ -1501,37 +1542,37 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       <div class="toggle-row" data-key="notificationsEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg></span>
-          <div><div class="t-title">System Notifications</div></div>
+          <div><div class="t-title" data-i18n="set_sys_notif">System Notifications</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="notificationsEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="preSignalAlertEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></span>
-          <div><div class="t-title">Pre-Signal T-10s Warning</div></div>
+          <div><div class="t-title" data-i18n="set_presignal">Pre-Signal T-10s Warning</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="preSignalAlertEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="blueTrainAlertEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg></span>
-          <div><div class="t-title">Blue Train Minute Alert</div></div>
+          <div><div class="t-title" data-i18n="set_bluetrain">Blue Train Minute Alert</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="blueTrainAlertEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="jackpotAlarmEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
-          <div><div class="t-title">Jackpot Fanfare (≥ 20x)</div></div>
+          <div><div class="t-title" data-i18n="set_jackpot_fanfare">Jackpot Fanfare (≥ 20x)</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="jackpotAlarmEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="btn-row">
         <button class="btn-outline" onclick="testSound()">
-          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> TEST SOUND
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> <span data-i18n="btn_test_sound">TEST SOUND</span>
         </button>
         <button class="btn-filled" onclick="testAlert()">
-          <svg viewBox="0 0 24 24"><path d="M7.58 4.08L6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2c.15-2.65 1.51-4.97 3.55-6.42zm12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43c2.02 1.45 3.39 3.77 3.54 6.42zM18 11c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-2 6H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zm-4 5c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2z"/></svg> TEST ALERT
+          <svg viewBox="0 0 24 24"><path d="M7.58 4.08L6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2c.15-2.65 1.51-4.97 3.55-6.42zm12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43c2.02 1.45 3.39 3.77 3.54 6.42zM18 11c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-2 6H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zm-4 5c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2z"/></svg> <span data-i18n="btn_test_alert">TEST ALERT</span>
         </button>
       </div>
     </div>
@@ -1541,64 +1582,64 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     <div class="card">
       <div class="section-title">
         <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-        SOUND SYSTEM
+        <span data-i18n="sec_sound_sys">SOUND SYSTEM</span>
       </div>
       <div class="toggle-row" data-key="radarChimesEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
-          <div><div class="t-title">Gauge Chimes</div></div>
+          <div><div class="t-title" data-i18n="set_chimes">Gauge Chimes</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="radarChimesEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="cosmicAudioEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-13a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3z"/></svg></span>
-          <div><div class="t-title">Cosmic Galaxy Audio</div></div>
+          <div><div class="t-title" data-i18n="set_cosmic">Cosmic Galaxy Audio</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="cosmicAudioEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="countdownPingsEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg></span>
-          <div><div class="t-title">Countdown Pings</div></div>
+          <div><div class="t-title" data-i18n="set_cd_pings">Countdown Pings</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="countdownPingsEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="jackpotFanfareEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
-          <div><div class="t-title">Jackpot Fanfare</div></div>
+          <div><div class="t-title" data-i18n="set_fanfare">Jackpot Fanfare</div></div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="jackpotFanfareEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="btn-row">
         <button class="btn-outline" onclick="testSound()">
-          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> TEST SOUND SYSTEM
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> <span data-i18n="btn_test_sound_sys">TEST SOUND SYSTEM</span>
         </button>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title">SIGNAL CHAIN</div>
-      <div class="toggle-row on"><div class="t-left"><div><div class="t-title">INTERVAL QUEUE</div></div></div><button class="btn-outline" type="button" onclick="resetSignalUI()">RESET UI</button></div>
+      <div class="section-title" data-i18n="sec_sig_chain">SIGNAL CHAIN</div>
+      <div class="toggle-row on"><div class="t-left"><div><div class="t-title" data-i18n="lbl_interval_q">INTERVAL QUEUE</div></div></div><button class="btn-outline" type="button" onclick="resetSignalUI()" data-i18n="btn_reset_ui">RESET UI</button></div>
     </div>
 
     <div class="card">
       <div class="section-title">
         <svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
-        LIVE SIGNAL REFRESH TUNING
+        <span data-i18n="sec_tuning">LIVE SIGNAL REFRESH TUNING</span>
       </div>
       <div class="toggle-row" data-key="signalRefreshTuningEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg></span>
           <div>
-            <div class="t-title">Live Signal Refresh Tuning</div>
+            <div class="t-title" data-i18n="set_live_tuning">Live Signal Refresh Tuning</div>
           </div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="signalRefreshTuningEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="tuning-panel" id="refreshTuningControls">
-        <div class="tuning-sub-lbl"><span>REFRESH RATE</span><strong id="refreshRateLabel">150 ms</strong></div>
+        <div class="tuning-sub-lbl"><span data-i18n="lbl_refresh_rate">REFRESH RATE</span><strong id="refreshRateLabel">150 ms</strong></div>
         <div class="chip-row" id="refreshRateChips">
           <button type="button" class="tune-chip" data-rate="50" onclick="setRefreshRateMs(50)">50ms</button>
           <button type="button" class="tune-chip" data-rate="100" onclick="setRefreshRateMs(100)">100ms</button>
@@ -1612,13 +1653,13 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     <div class="card">
       <div class="section-title">
         <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
-        SIGNAL HISTORY MANAGEMENT
+        <span data-i18n="sec_hist_mgmt">SIGNAL HISTORY MANAGEMENT</span>
       </div>
       <div class="toggle-row" data-key="autoClearHistoryEnabled">
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span>
           <div>
-            <div class="t-title">Auto-Clear Signal History (&gt; 50)</div>
+            <div class="t-title" data-i18n="set_auto_clear">Auto-Clear Signal History (&gt; 50)</div>
           </div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="autoClearHistoryEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
@@ -1627,16 +1668,16 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         <div class="t-left">
           <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg></span>
           <div>
-            <div class="t-title">Auto-Backup to Local JSON</div>
+            <div class="t-title" data-i18n="set_auto_backup">Auto-Backup to Local JSON</div>
           </div>
         </div>
         <label class="switch"><input type="checkbox" data-setting="autoBackupEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
-      <div class="backup-status-box" id="backupStatusText">Checking local backup status...</div>
+      <div class="backup-status-box" id="backupStatusText" data-i18n="bak_checking">Checking local backup status...</div>
       <div class="btn-row">
-        <button class="btn-outline" type="button" onclick="triggerAutoBackupNow('manual')">BACKUP NOW</button>
-        <button class="btn-outline" type="button" onclick="restoreFromBackup()">RESTORE JSON</button>
-        <button class="btn-filled" type="button" onclick="exportBackupJsonFile()">SAVE JSON</button>
+        <button class="btn-outline" type="button" onclick="triggerAutoBackupNow('manual')" data-i18n="btn_backup_now">BACKUP NOW</button>
+        <button class="btn-outline" type="button" onclick="restoreFromBackup()" data-i18n="btn_restore_json">RESTORE JSON</button>
+        <button class="btn-filled" type="button" onclick="exportBackupJsonFile()" data-i18n="btn_save_json">SAVE JSON</button>
       </div>
     </div>
 
@@ -1644,12 +1685,12 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       <div class="stats-head-row">
         <div class="section-title">
           <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-          SIGNAL HISTORY LOG &amp; NOTES
+          <span data-i18n="sec_hist_notes">SIGNAL HISTORY LOG &amp; NOTES</span>
         </div>
-        <button class="hist-icon-btn del" type="button" onclick="clearAllHistory()" title="Clear all history">CLEAR</button>
+        <button class="hist-icon-btn del" type="button" onclick="clearAllHistory()" title="Clear all history" data-i18n="btn_clear">CLEAR</button>
       </div>
       <div class="hist-search-wrap">
-        <input type="text" class="hist-search-input" id="histNoteSearch" placeholder="Search notes or multiplier..." oninput="onHistorySearchInput()">
+        <input type="text" class="hist-search-input" id="histNoteSearch" placeholder="Search notes or multiplier..." data-i18n-placeholder="ph_search_notes" oninput="onHistorySearchInput()">
         <button type="button" class="hist-search-clear" id="histSearchClearBtn" onclick="clearHistorySearch()" aria-label="Clear search">&times;</button>
       </div>
       <div class="hist-log-list" id="histLogList"></div>
@@ -1657,45 +1698,45 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
     <div class="card" style="border:none; padding:0; background:transparent;">
       <button class="mini" onclick="exportHistory()" style="background:var(--primary); color:var(--bgBottom); font-size:12px;">
-        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> EXPORT SIGNAL HISTORY
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> <span data-i18n="btn_export_hist">EXPORT SIGNAL HISTORY</span>
       </button>
     </div>
   </section>
 
   <!-- ================= GUIDE SCREEN ================= -->
   <section class="screen" id="screen-guide">
-    <div class="sts">STS RNGV12 • COLORED FIELD GUIDE</div>
+    <div class="sts" data-i18n="hdr_guide">STS RNGV12 • COLORED FIELD GUIDE</div>
 
     <div class="fg-actions">
       <button type="button" class="btn-filled" onclick="openFieldGuidePdf()">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
-        VIEW PDF PAGES
+        <span data-i18n="btn_view_pdf">VIEW PDF PAGES</span>
       </button>
       <button type="button" class="btn-outline" onclick="exportFieldGuidePdf()">
         <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        SAVE PDF
+        <span data-i18n="btn_save_pdf">SAVE PDF</span>
       </button>
     </div>
 
     <div class="fg-toc" id="fgToc">
-      <button type="button" class="fg-toc-btn active" onclick="scrollToGuide('fg-p1', this)">Cover</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p2', this)">01 Read First</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p3', this)">02 Home Screen</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p4', this)">03 Gauge &amp; Signal % Strength</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p5', this)">04 Step by Step</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p6', this)">05 Target Tiers</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p7', this)">06 Hold &amp; Blue Train</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p8', this)">07 Locks &amp; Themes</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p9', this)">08 Alerts &amp; Notes</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p10', this)">09 Under the Hood</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p11', this)">10 Quick Reference</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p12', this)">11 Application-Wide Notes</button>
-      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p13', this)">12 Last Patterns Strategy</button>
+      <button type="button" class="fg-toc-btn active" onclick="scrollToGuide('fg-p1', this)" data-i18n="toc_cover">Cover</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p2', this)" data-i18n="toc_01">01 Read First</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p3', this)" data-i18n="toc_02">02 Home Screen</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p4', this)" data-i18n="toc_03">03 Gauge &amp; Signal % Strength</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p5', this)" data-i18n="toc_04">04 Step by Step</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p6', this)" data-i18n="toc_05">05 Target Tiers</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p7', this)" data-i18n="toc_06">06 Hold &amp; Blue Train</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p8', this)" data-i18n="toc_07">07 Locks, Fonts &amp; Themes</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p9', this)" data-i18n="toc_08">08 Alerts &amp; Notes</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p10', this)" data-i18n="toc_09">09 Under the Hood</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p11', this)" data-i18n="toc_10">10 Quick Reference</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p12', this)" data-i18n="toc_11">11 Application-Wide Notes</button>
+      <button type="button" class="fg-toc-btn" onclick="scrollToGuide('fg-p13', this)" data-i18n="toc_12">12 Last Patterns Strategy</button>
     </div>
 
     <!-- Page 1 Cover -->
     <div class="fg-page cover" id="fg-p1">
-      <div class="fg-cover-top"><span>FIELD GUIDE</span><span>VERSION RNGV12</span></div>
+      <div class="fg-cover-top"><span data-i18n="fg_cover_kicker">FIELD GUIDE</span><span data-i18n="fg_cover_ver">VERSION RNGV12</span></div>
       <svg class="fg-cover-gauge" width="118" height="118" viewBox="-130 -130 260 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <radialGradient id="fgd" cx="50%" cy="46%"><stop offset="0" stop-color="#00ff88" stop-opacity=".30"/><stop offset=".45" stop-color="#00ff88" stop-opacity=".12"/><stop offset="1" stop-color="#041008" stop-opacity=".95"/></radialGradient>
@@ -1718,19 +1759,19 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     <text x="0" y="12" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-weight="900" font-size="34" fill="#e8ffe8">12.40x</text>
     <text x="0" y="32" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-weight="700" font-size="9" letter-spacing="2" fill="#b3ffcc">ARMED</text>
   </svg>
-      <div class="fg-cover-h1">PREDICTOR</div>
-      <div class="fg-cover-sub">READING &amp; USING THE GAUGE</div>
-      <p class="fg-cover-tag">A colour field guide to the Home screen, the signal chain, the Signal % strength indicator, the recovery hold, the Blue Train warning and every setting. Tap any header below to expand/collapse or scroll through all notes.</p>
-      <div class="fg-cover-badges"><span>HOME</span><span>SIGNAL % STRENGTH</span><span>RECOVERY HOLD</span><span>BLUE TRAIN</span><span>SETTINGS</span></div>
+      <div class="fg-cover-h1" data-i18n="app_title">PREDICTOR</div>
+      <div class="fg-cover-sub" data-i18n="fg_cover_sub">READING &amp; USING THE GAUGE</div>
+      <p class="fg-cover-tag" data-i18n="fg_cover_tag">A colour field guide to the Home screen, the signal chain, the Signal % strength indicator, the recovery hold, the Blue Train warning and every setting. Tap any header below to expand/collapse or scroll through all notes.</p>
+      <div class="fg-cover-badges"><span data-i18n="fg_b_home">HOME</span><span data-i18n="fg_b_sig">SIGNAL % STRENGTH</span><span data-i18n="fg_b_hold">RECOVERY HOLD</span><span data-i18n="fg_b_bt">BLUE TRAIN</span><span data-i18n="fg_b_set">SETTINGS</span></div>
       <div class="fg-cover-bar"><i style="background:#00b868"></i><i style="background:#2f8bca"></i><i style="background:#f59e0b"></i><i style="background:#dc3c45"></i><i style="background:#7c4dff"></i></div>
     </div>
 
     <!-- Page 2 Read First -->
     <div class="fg-page" id="fg-p2">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>01 · READ THIS FIRST <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p2_hd">01 · READ THIS FIRST</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">Before anything else</div>
-        <div class="fg-h1">What this app is, and is not</div>
+        <div class="fg-kicker" data-i18n="fg_p2_k">Before anything else</div>
+        <div class="fg-h1" data-i18n="fg_p2_h">What this app is, and is not</div>
         <div class="fg-box b-bl"><div class="t">Read this guide aloud</div><p>Tap the <b>READ THIS SECTION</b> control at the top of any guide page to hear that page read aloud. Tap <b>STOP READING</b> to stop playback. Reading uses the Android text-to-speech voice selected on your device.</p></div>
         <p>STS AVIATOR PREDICTOR · RNGV12 is a <b>deterministic timing and signal-display tool</b> that works both <b>online and offline</b>. You type in a crash time and multiplier from the game, and the app builds a timed list of signals with an orbital gauge display, signal % strength indicator, countdown, sounds and warnings.</p>
         <div class="fg-box b-rd"><div class="t">The honest part</div>
@@ -1748,18 +1789,18 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
     <!-- Page 3 Home Screen -->
     <div class="fg-page" id="fg-p3">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>02 · THE HOME SCREEN <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p3_hd">02 · THE HOME SCREEN</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">Know your controls</div>
-        <div class="fg-h1">The Home screen at a glance</div>
+        <div class="fg-kicker" data-i18n="fg_p3_k">Know your controls</div>
+        <div class="fg-h1" data-i18n="fg_p3_h">The Home screen at a glance</div>
         <ul>
           <li><b>1 · Header Icon &amp; Status (Wi-Fi signal):</b> Shows the black-backed Aviator app icon badge and the real connection: a Wi-Fi icon on Wi-Fi, signal bars with your carrier name on mobile data, and a crossed-out red icon with <b>OFFLINE</b> when there is no working internet. It is confirmed by a live internet check, not just by being attached to a network. All features work in both modes.</li>
           <li><b>2 · Live clock:</b> Signals fire against this clock, so keep your phone time accurate.</li>
           <li><b>3 · Orbital gauge &amp; Signal % Strength:</b> Shows current multiplier, phase, and the colored Signal % strength indicator. The gauge is painted in your selected theme colours.</li>
           <li><b>4 · Status boxes:</b> SYSTEM (IDLE / SIGNAL ACQUIRED / HOLD), NEXT (time of next signal), PREVIOUS (below NEXT — keeps updating with recorded crash times and completed signal times), UPDATE (READY / STOP).</li>
-          <li><b>5 · GET PREDICTION, Inputs 1–3 &amp; Action Buttons:</b> <b>GET PREDICTION</b> runs a quick standalone scan (2.00x–9.00x) and adds it to the round strip without changing your inputs or scheduled chain. Inputs 1–3 hold Crash time (HH:MM:SS), multiplier and recovery value for <b>GENERATE SIGNAL</b> (locks the selected +2, +3, +4, +5, +7, +9 and +10 minute signals with a T-10s countdown) and <b>ARM RECOVERY</b>.</li>
+          <li><b>5 · GET PREDICTION, Inputs 1–3 &amp; Action Buttons:</b> <b>GET PREDICTION</b> runs a quick standalone scan (2.00x–9.00x) and adds it to the round strip without changing your inputs or scheduled chain. Inputs 1–3 hold Crash time (HH:MM:SS), multiplier and recovery value for <b>GENERATE SIGNAL</b> (locks the selected +2, +4, +5, +7, +9 and +10 minute signals with a T-10s countdown) and <b>ARM RECOVERY</b>.</li>
         </ul>
-        <div class="fg-box b-em"><div class="t">STS_RNGV12 · six fixed intervals</div><p><b>1 · Intervals:</b> the engine always uses the six fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. <b>2 · Seconds category:</b> recorded seconds 01–20 select random seconds 01–20; 21–40 select 21–40; 41–59 select 41–59. Each signal gets its own seeded random second in the original category. <b>3 · Deterministic seed:</b> recorded time + multiplier + <code>RNGV12</code>, hashed with FNV-1a and consumed by the configured LCG random generator. <b>4 · Multiplier paths:</b> Purple 2–9x for crash multipliers 5–under 10; Boost A 30–70x for anchors 10/14/16 at intervals +5, +7, +9 and +10; Boost B 78–151x for anchors 11/17/23 at +7, +9 and +10; otherwise 10–20x.</p></div>
+        <div class="fg-box b-em"><div class="t">STS_RNGV12 · six fixed intervals</div><p><b>1 · Intervals:</b> the engine always uses the six fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. <b>2 · Seconds category:</b> recorded seconds 01–20 select random seconds 01–20; 21–40 select 21–40; 41–59 select 41–59. Each signal gets its own seeded random second in the original category. <b>3 · Deterministic seed:</b> recorded time + multiplier + <code>RNGV12</code>, hashed with FNV-1a and consumed by the configured LCG random generator. <b>4 · Multiplier paths:</b> Purple 2–9x for crash multipliers 5.00x to below 10.00x; Boost A 30–70x for anchors 10/14/16 at intervals +5, +7, +9 and +10; Boost B 78–151x for anchors 11/17/23 at +7, +9 and +10; otherwise 10–20x.</p></div>
         <div class="fg-box b-bl"><div class="t">SHA-256 &amp; HMAC-SHA-256</div><p>The fingerprint above GET PREDICTION is the full 64-character SHA-256 of the engine, crash time, multiplier and signal schedule. The HMAC tag (Settings) uses a secret key held in the Android Keystore, never visible to the app code. They identify and authenticate signal data; they do not predict Aviator results.</p></div>
         <div class="fg-box b-am"><div class="t">Blue Train banner</div><p>On caution minutes a pulsing blue banner appears above the gauge: <i>BLUE TRAIN · :MM · be careful</i>.</p></div>
       </div>
@@ -1767,10 +1808,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
     <!-- Page 4 Reading the Gauge -->
     <div class="fg-page" id="fg-p4">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>03 · READING THE GAUGE <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p4_hd">03 · READING THE GAUGE</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">Phases &amp; Signal % Strength</div>
-        <div class="fg-h1">Phases, status boxes &amp; Signal % strength</div>
+        <div class="fg-kicker" data-i18n="fg_p4_k">Phases &amp; Signal % Strength</div>
+        <div class="fg-h1" data-i18n="fg_p4_h">Phases, status boxes &amp; Signal % strength</div>
         <div class="fg-grid">
           <div class="fg-card"><div class="h"><span class="fg-dot" style="background:#00e676"></span>Green (70% – 100%)</div>Strong timing &amp; tier alignment with clear window.</div>
           <div class="fg-card"><div class="h"><span class="fg-dot" style="background:#ffab00"></span>Amber (40% – 69%)</div>Moderate strength or Blue Train caution window active.</div>
@@ -1792,10 +1833,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
     <!-- Page 5 Step by Step -->
     <div class="fg-page" id="fg-p5">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>04 · USING IT STEP BY STEP <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p5_hd">04 · USING IT STEP BY STEP</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">A clean session</div>
-        <div class="fg-h1">From crash to countdown in six steps</div>
+        <div class="fg-kicker" data-i18n="fg_p5_k">A clean session</div>
+        <div class="fg-h1" data-i18n="fg_p5_h">From crash to countdown in six steps</div>
         <div class="fg-box b-bl"><div class="t">STS RNGV12 · One engine, six fixed intervals</div><p>The engine creates up to six signals at the fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. The original recorded seconds determine the category range; a seeded random second is generated separately for each signal.</p></div>
         <table class="fg-table">
           <tr><th>#</th><th>Step</th><th>What to do</th></tr>
@@ -1817,14 +1858,14 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
     <!-- Page 6 Target Tiers -->
     <div class="fg-page" id="fg-p6">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>05 · TARGET TIERS <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p6_hd">05 · TARGET TIERS</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">What multiplier goes where</div>
-        <div class="fg-h1">Target tiers and jackpots</div>
+        <div class="fg-kicker" data-i18n="fg_p6_k">What multiplier goes where</div>
+        <div class="fg-h1" data-i18n="fg_p6_h">Target tiers and jackpots</div>
         <table class="fg-table">
           <tr><th>Tier</th><th>Your multiplier</th><th>Applies to</th><th>Range</th></tr>
-          <tr><td><span class="fg-pill p-em">STANDARD</span></td><td>Other values (&lt;2.00x or &gt;9.99x non-boost)</td><td>All signals</td><td><b>10x – 20x</b></td></tr>
-          <tr><td><span class="fg-pill p-pu">PURPLE PATH</span></td><td>2.00x to below 10.00x</td><td>All signals</td><td><b>2x – 9x</b></td></tr>
+          <tr><td><span class="fg-pill p-em">STANDARD</span></td><td>Other values (&lt;5.00x or &ge;10.00x non-boost)</td><td>All signals</td><td><b>10x – 20x</b></td></tr>
+          <tr><td><span class="fg-pill p-pu">PURPLE PATH</span></td><td>5.00x to below 10.00x</td><td>All signals</td><td><b>2x – 9x</b></td></tr>
           <tr><td><span class="fg-pill p-bl">BOOST A</span></td><td>Within &lt;0.4 of 10, 14 or 16</td><td>+5, +7, +9, +10m</td><td><b>30x – 70x</b></td></tr>
           <tr><td><span class="fg-pill p-am">BOOST B</span></td><td>Within &lt;0.4 of 11, 17 or 23</td><td>+7, +9, +10m</td><td><b>78x – 151x</b></td></tr>
         </table>
@@ -1834,10 +1875,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
     <!-- Page 7 Recovery Hold & Blue Train -->
     <div class="fg-page" id="fg-p7">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>06 · RECOVERY HOLD &amp; BLUE TRAIN <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p7_hd">06 · RECOVERY HOLD &amp; BLUE TRAIN</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">Caution features</div>
-        <div class="fg-h1">Recovery hold and Blue Train</div>
+        <div class="fg-kicker" data-i18n="fg_p7_k">Caution features</div>
+        <div class="fg-h1" data-i18n="fg_p7_h">Recovery hold and Blue Train</div>
         <table class="fg-table">
           <tr><th>Recognised recovery pattern</th><th>Examples</th></tr>
           <tr><td><b>About 4x</b> (within 0.15)</td><td><code>3.85</code> · <code>4.00</code> · <code>4.15</code></td></tr>
@@ -1856,14 +1897,14 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       </div>
     </div>
 
-    <!-- Page 8 Locks & Themes -->
+    <!-- Page 8 Locks, Fonts & Themes -->
     <div class="fg-page" id="fg-p8">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>07 · LOCKS &amp; THEMES <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p8_hd">07 · LOCKS, FONTS &amp; THEMES</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">Make it yours</div>
-        <div class="fg-h1">Locks, PiP &amp; 10 color themes</div>
-        <div class="fg-box b-pu"><div class="t">Cyber-samurai backdrop</div><p>Every palette sits on the same bundled high-resolution cyber-samurai artwork, stored inside the app so it works offline. The cards, buttons and gauge take the colours of the selected palette, while the backdrop and ground are subtly darkened edge-to-edge so UI text stays crisp and easy to read.</p></div>
-        <div class="fg-box b-em"><div class="t">Real icon pre-splash &amp; themed launch screen</div><p>Android's launcher icon, header badge and system pre-splash window display the black-backed real Aviator app icon before transitioning smoothly into the animated orbital launch screen, which uses the colours of your selected palette.</p></div>
+        <div class="fg-kicker" data-i18n="fg_p8_k">Make it yours</div>
+        <div class="fg-h1" data-i18n="fg_p8_h">Locks, PiP, 20 fonts &amp; 10 themes</div>
+        <div class="fg-box b-pu"><div class="t">20 App Fonts &amp; 10 Color Palettes</div><p>Every palette sits on the bundled high-resolution cyber-samurai backdrop, stored locally for offline use. In <b>Text Style &rarr; App Font</b>, switch anytime between all <b>20 offline-bundled fonts</b> (Mono Console, Clean Sans, Tech Display, Classic Serif, Bold Console, Arial, Roboto, Inter, System Default, Georgia, Times New Roman, Verdana, Tahoma, Trebuchet MS, Courier New, Comic Sans MS, Impact, Garamond, Palatino, Ubuntu) applied across the launch screen, lock screen, Home gauge, Settings and Guide.</p></div>
+        <div class="fg-box b-em"><div class="t">Real icon pre-splash, Always-On &amp; Edge-to-Edge</div><p>Android's launcher icon, header badge and system pre-splash window display the Aviator icon before transitioning into the orbital launch screen in your active palette and font. Enable <b>Always-On Screen</b> to keep the display awake while tracking signals, or toggle <b>Native Edge-to-Edge Fullscreen</b> in Settings.</p></div>
         <table class="fg-table">
           <tr><th>Lock Setup</th><th>Behaviour on launch / background return</th></tr>
           <tr><td><span class="fg-pill p-bl">ID ONLY</span></td><td>Enter your Predictor ID number.</td></tr>
@@ -1871,33 +1912,33 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
           <tr><td><span class="fg-pill p-em">BOTH</span></td><td>Step 1 ID number, then Step 2 Android screen lock.</td></tr>
           <tr><td><span class="fg-pill p-nv">NEITHER</span></td><td>Opens directly.</td></tr>
         </table>
-        <div class="fg-box b-bl"><div class="t">Full-App Portrait PiP</div><p>Floating PiP keeps the complete app UI steady and flicker-free in a compact 9:16 portrait overlay so you can monitor NEXT, PREVIOUS, countdowns and controls without losing features.</p></div>
+        <div class="fg-box b-bl"><div class="t">Full-App Portrait PiP (FLOAT IN PIP)</div><p>Tap <b>FLOAT IN PIP</b> or enable <b>Auto-Enter Portrait PiP</b> to keep the complete app UI steady and flicker-free in a compact 9:16 portrait floating window while watching Aviator.</p></div>
       </div>
     </div>
 
     <!-- Page 9 Alerts & Export -->
     <div class="fg-page" id="fg-p9">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>08 · ALERTS, NOTES &amp; EXPORT <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p9_hd">08 · ALERTS, NOTES &amp; EXPORT</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">Sound, voice &amp; records</div>
-        <div class="fg-h1">Alerts, voices &amp; export</div>
+        <div class="fg-kicker" data-i18n="fg_p9_k">Sound, voice &amp; records</div>
+        <div class="fg-h1" data-i18n="fg_p9_h">Alerts, voices &amp; export</div>
         <ul>
-          <li><b>Robotic Voice Announcer:</b> Speaks armed chains (first signal time + multiplier), the T-10s warning and live spoken countdown (10s down to 1s), every signal with its exact multiplier, jackpots, missed signals, blue train and recovery holds via Android TTS. Pick from every installed voice, switch engines, or use a style preset (Classic Robot, Deep Bot, Alien…) in Settings.</li>
-          <li><b>Sound System &amp; Haptics Slider:</b> Granular toggles for <b>Gauge Chimes</b>, <b>Countdown Pings (10s–1s)</b>, and <b>Jackpot Fanfare</b>, paired with a <b>Haptic Feedback Intensity</b> slider (10%–100%) and tray notifications.</li>
+          <li><b>Robotic Voice Announcer:</b> Speaks armed chains (first signal time + multiplier), the <b>Pre-Signal T-10s Warning</b> and live <b>Spoken Countdown (10s–1s)</b>, every signal with its multiplier, jackpots, missed signals, Blue Train and recovery holds via Android TTS. Adjust <b>Announcement Volume</b>, <b>Pitch</b>, <b>Speed</b>, Speech Engine, or style presets (Classic Robot, Deep Bot, Alien…) and test anytime with <b>TEST VOICE</b>.</li>
+          <li><b>Sound Synthesizer, Cosmic Galaxy Audio &amp; Haptics:</b> Granular toggles for <b>Gauge Chimes</b>, ambient <b>Cosmic Galaxy Audio</b>, <b>Countdown Pings (10s–1s)</b>, <b>Jackpot Fanfare (&ge; 20x)</b>, <b>System Notifications</b>, and the <b>Haptic Feedback Intensity</b> slider (10%–100%), with <b>TEST SOUND</b>, <b>TEST ALERT</b>, and <b>TEST SOUND SYSTEM</b> buttons.</li>
           <li><b>History Log, Notes, Swipe &amp; Auto-Backup:</b> Attach custom notes to entries, search by note or multiplier, swipe left/right to clear an entry, auto-clear above 50 entries, and auto-backup to local JSON (<code>signal_history_backup.json</code>). Notes are included when exporting.</li>
-          <li><b>Android permissions:</b> On first launch, Android asks for location and notification access where required. The user must approve each system prompt. Internet and network-state access are granted at install time; file import and export use Android's secure system picker and do not require broad storage access.</li>
-          <li><b>Language:</b> Interface translations are provided for supported app languages, including Setswana. Spoken languages and voices depend on speech packages installed on the Android device.</li>
-          <li><b>Live Refresh Tuning:</b> Fine-tune signal polling speed (50ms–500ms) in Settings.</li>
+          <li><b>Android permissions:</b> On first launch, Android asks for location and notification access where required. Internet and network-state access are granted at install time; file import and export use Android's secure system picker without requiring broad storage permissions.</li>
+          <li><b>21 App Languages (including Setswana):</b> Switching <b>App Language</b> immediately translates the entire interface — Home, Settings, Lock screen, modals, notifications, native dialogs, and Field Guide controls — across all 21 supported languages (including Arabic RTL layout and Setswana). Spoken TTS voices depend on installed Android speech packs.</li>
+          <li><b>Live Signal Refresh Tuning:</b> Fine-tune signal polling speed (50ms–500ms) in Settings.</li>
         </ul>
       </div>
     </div>
 
     <!-- Page 10 Under the Hood -->
     <div class="fg-page" id="fg-p10">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>09 · UNDER THE HOOD <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p10_hd">09 · UNDER THE HOOD</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">The engine, explained</div>
-        <div class="fg-h1">How signals are made &amp; responsible play</div>
+        <div class="fg-kicker" data-i18n="fg_p10_k">The engine, explained</div>
+        <div class="fg-h1" data-i18n="fg_p10_h">How signals are made &amp; responsible play</div>
         <div class="fg-flow">
           <div class="s" style="background:#2f8bca">Crash time + mult</div><div class="a"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></div>
           <div class="s" style="background:#7c4dff">Seed hash</div><div class="a"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></div>
@@ -1912,16 +1953,16 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
     <!-- Page 11 Quick Reference -->
     <div class="fg-page" id="fg-p11">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>10 · TROUBLESHOOTING &amp; QUICK CARD <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p11_hd">10 · TROUBLESHOOTING &amp; QUICK CARD</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">Quick reference</div>
-        <div class="fg-h1">Troubleshooting &amp; Cut-Out Card</div>
+        <div class="fg-kicker" data-i18n="fg_p11_k">Quick reference</div>
+        <div class="fg-h1" data-i18n="fg_p11_h">Troubleshooting &amp; Cut-Out Card</div>
         <div class="fg-cheat">
           <div class="ch">QUICK REFERENCE · CUT-OUT CARD</div>
           <div class="cb">
             <div><b>Intervals</b><br>+2 · +4 · +5 · +7 · +9 · +10 min</div>
-            <div><b>Purple path</b><br>2.00x to &lt;10.00x → 2x – 9x</div>
-            <div><b>Standard targets</b><br>10x – 20x</div>
+            <div><b>Purple path</b><br>5.00x to &lt;10.00x → 2x – 9x</div>
+            <div><b>Standard targets</b><br>10x – 20x (other / non-boost)</div>
             <div><b>Boost A</b><br>10 / 14 / 16x (&lt;0.4) → 30 – 70x</div>
             <div><b>Boost B</b><br>11 / 17 / 23x (&lt;0.4) → 78 – 151x</div>
             <div><b>Signal % strength</b><br>Green ≥70% · Amber 40–69% · Red &lt;40%</div>
@@ -1937,10 +1978,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
     <!-- Page 12 Application-wide strategy notes -->
     <div class="fg-page" id="fg-p12">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>11 · APPLICATION-WIDE STRATEGY NOTES <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p12_hd">11 · APPLICATION-WIDE STRATEGY NOTES</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">A · Shared references</div>
-        <div class="fg-h1">Application-wide strategy notes</div>
+        <div class="fg-kicker" data-i18n="fg_p12_k">A · Shared references</div>
+        <div class="fg-h1" data-i18n="fg_p12_h">Application-wide strategy notes</div>
         <div class="fg-box b-bl"><div class="t">How to read this chapter</div><p>STS RNGV12 is the sole active calculation engine. The six fixed intervals, seeded seconds, multiplier paths and deterministic random generator are documented in the engine section.</p></div>
         <table class="fg-table">
           <tr><th>Reference</th><th>Values</th></tr>
@@ -1956,10 +1997,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     </div>
 
     <div class="fg-page" id="fg-p13">
-      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>12 · LAST PATTERNS STRATEGY <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      <div class="fg-hd" onclick="toggleGuideCard(this)"><span><b data-i18n="app_title">PREDICTOR</b> · <span data-i18n="fg_cover_kicker">FIELD GUIDE</span></span><span><span data-i18n="fg_p13_hd">12 · LAST PATTERNS STRATEGY</span> <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
       <div class="fg-body">
-        <div class="fg-kicker">C · History watch module</div>
-        <div class="fg-h1">STS Last Patterns Strategy (v1.0.1)</div>
+        <div class="fg-kicker" data-i18n="fg_p13_k">C · History watch module</div>
+        <div class="fg-h1" data-i18n="fg_p13_h">STS Last Patterns Strategy (v1.0.1)</div>
         <div class="fg-box b-bl"><div class="t">What it does</div><p>Reads the recent round history (last <b>40</b> rounds, oldest to newest), groups consecutive rounds of the same colour, and looks for one specific historical sequence. It is a <b>history watch</b>: it never changes the STS RNGV12 prediction calculations. Historical patterns are observations, not reliable predictions of future crash outcomes.</p></div>
         <table class="fg-table">
           <tr><th>Colour</th><th>Multiplier</th></tr>
@@ -1981,9 +2022,9 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     </div>
 
     <div class="card">
-      <div class="section-title">V12RNG QUICK SUMMARY</div>
+      <div class="section-title" data-i18n="guide_quick_title">RNGV12 QUICK SUMMARY</div>
       <div class="guide-box" id="guide"></div>
-      <div class="nonref">NON REFUNDABLE</div>
+      <div class="nonref" data-i18n="non_ref">NON REFUNDABLE</div>
     </div>
     </section>
 
@@ -1992,15 +2033,15 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     <div class="nav-bar">
       <div class="nav-item active" data-screen="home" onclick="navTo('home')">
         <div class="n-ico"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-12c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
-        <div class="n-lbl">HOME</div>
+        <div class="n-lbl" data-i18n="nav_home">HOME</div>
       </div>
       <div class="nav-item" data-screen="settings" onclick="navTo('settings')">
         <div class="n-ico"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div>
-        <div class="n-lbl">SETTINGS</div>
+        <div class="n-lbl" data-i18n="nav_settings">SETTINGS</div>
       </div>
       <div class="nav-item" data-screen="guide" onclick="navTo('guide')">
         <div class="n-ico"><svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
-        <div class="n-lbl">GUIDE</div>
+        <div class="n-lbl" data-i18n="nav_guide">GUIDE</div>
       </div>
     </div>
   </nav>
@@ -2008,11 +2049,11 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
 <div class="note-modal" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle" onclick="if(event.target===this)closeNoteModal()">
   <div class="note-modal-box">
-    <div class="note-modal-title" id="noteModalTitle">ATTACH SIGNAL NOTE</div>
-    <input type="text" class="note-modal-input" id="noteModalInput" maxlength="140" placeholder="Enter custom note" onkeydown="if(event.key==='Enter')saveNoteModal()">
+    <div class="note-modal-title" id="noteModalTitle" data-i18n="note_modal_title">ATTACH SIGNAL NOTE</div>
+    <input type="text" class="note-modal-input" id="noteModalInput" maxlength="140" placeholder="Enter custom note" data-i18n-placeholder="ph_custom_note" onkeydown="if(event.key==='Enter')saveNoteModal()">
     <div class="btn-row" style="margin-top:0;">
-      <button type="button" class="btn-outline" onclick="closeNoteModal()">CANCEL</button>
-      <button type="button" class="btn-filled" onclick="saveNoteModal()">SAVE NOTE</button>
+      <button type="button" class="btn-outline" onclick="closeNoteModal()" data-i18n="btn_cancel">CANCEL</button>
+      <button type="button" class="btn-filled" onclick="saveNoteModal()" data-i18n="btn_save_note">SAVE NOTE</button>
     </div>
   </div>
 </div>
@@ -2042,6 +2083,15 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   var reducedMotion = false;
   try { reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch(e) {}
   var durationMs = reducedMotion ? 450 : 2500;
+  var splashLang = "en";
+  try { var _sp = JSON.parse(localStorage.getItem("predictor_v8_settings") || "{}"); if (_sp && _sp.appLanguage) splashLang = _sp.appLanguage; } catch(e) {}
+  function splashT(k, fb) { try { return (window.APP_I18N && window.APP_I18N.t) ? window.APP_I18N.t(splashLang, k) : fb; } catch(e) { return fb; } }
+  try {
+    launch.setAttribute("aria-label", splashT("launch_label", "Launching Predictor"));
+    var _lp = launch.querySelector(".phase"); if (_lp) _lp.textContent = splashT("launch_initializing", "INITIALIZING");
+    var _lb = launch.querySelector(".launch-brand"); if (_lb) _lb.textContent = splashT("app_title", "PREDICTOR");
+    if (status) status.textContent = splashT("launch_calibrating", "CALIBRATING GAUGE");
+  } catch(e) {}
 
   function say(t, ok){ if(!status) return; status.textContent = t; status.className = ok ? "launch-sub ok" : "launch-sub"; }
   function paintProgress(e) {
@@ -2066,7 +2116,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     timers.forEach(clearTimeout);
     if (raf) cancelAnimationFrame(raf);
     paintProgress(1);
-    say("GAUGE ONLINE", true);
+    say(splashT("launch_online", "GAUGE ONLINE"), true);
     launch.classList.add("is-leaving");
     try { if (typeof window.onLaunchSplashDismissed === "function") window.onLaunchSplashDismissed(); } catch(e) {}
     try { if (window.AndroidApp && AndroidApp.onLaunchSplashFinished) AndroidApp.onLaunchSplashFinished(); } catch(e) {}
@@ -2082,9 +2132,9 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       timers.push(setTimeout(dismissLaunch, durationMs + 50));
       return;
     }
-    timers.push(setTimeout(function(){ say("SYNCING CLOCK"); }, 650));
-    timers.push(setTimeout(function(){ say("LOADING SIGNAL ENGINE"); }, 1400));
-    timers.push(setTimeout(function(){ say("GAUGE ONLINE", true); }, 2050));
+    timers.push(setTimeout(function(){ say(splashT("launch_syncing", "SYNCING CLOCK")); }, 650));
+    timers.push(setTimeout(function(){ say(splashT("launch_loading", "LOADING SIGNAL ENGINE")); }, 1400));
+    timers.push(setTimeout(function(){ say(splashT("launch_online", "GAUGE ONLINE"), true); }, 2050));
     timers.push(setTimeout(dismissLaunch, durationMs + 150));
     timers.push(setTimeout(function(){ launch.addEventListener("click", dismissLaunch); }, 550));
   };
@@ -2102,8 +2152,16 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 /* Guide read-aloud: real word-by-word highlighting (native TTS range callbacks, with a timed fallback)
    and automatic follow-scrolling. */
 (function(){
-  var ICON_READ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> READ THIS SECTION';
-  var ICON_STOP='<svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg> STOP READING';
+  function guideTr(k, fb){
+    try {
+      var saved = JSON.parse(localStorage.getItem("predictor_v8_settings") || "{}");
+      var lang = (saved && saved.appLanguage) || "en";
+      return (window.APP_I18N && window.APP_I18N.t) ? window.APP_I18N.t(lang, k) : fb;
+    } catch(e) { return fb; }
+  }
+  function escG(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function iconReadHtml(){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> ' + escG(guideTr("btn_read_section", "READ THIS SECTION")); }
+  function iconStopHtml(){ return '<svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg> ' + escG(guideTr("btn_stop_reading", "STOP READING")); }
   var active=false, currentButton=null, wordNodes=[], starts=[], currentWord=-1, token="", cfg=null, fullText="";
   var gotRange=false, estTimer=null, estBase=0, estT0=0, estMsPerChar=70, lastScroll=0;
   function guideVoiceConfig(){
@@ -2131,7 +2189,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     wordNodes=[];starts=[];currentWord=-1;removeBand();
   }
   function resetButtons(){
-    document.querySelectorAll(".fg-read-btn").forEach(function(b){b.innerHTML=ICON_READ;b.setAttribute("aria-pressed","false");});
+    var html = iconReadHtml(), lbl = guideTr("btn_read_section", "READ THIS SECTION");
+    document.querySelectorAll(".fg-read-btn").forEach(function(b){b.innerHTML=html;b.setAttribute("aria-label",lbl);b.setAttribute("aria-pressed","false");});
     document.querySelectorAll("#screen-guide .fg-reading").forEach(function(e){e.classList.remove("fg-reading");});
   }
   function stopEstimator(){ if(estTimer){clearInterval(estTimer);estTimer=null;} }
@@ -2225,7 +2284,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     if(ev==="start"){ if(!gotRange) startEstimator(a); }
     else if(ev==="range"){ gotRange=true;stopEstimator();highlightWord(wordAt(a)); }
     else if(ev==="done"||ev==="stop"||ev==="error"){
-      if(ev==="error"&&currentButton)currentButton.textContent="VOICE PLAYBACK FAILED";
+      if(ev==="error"&&currentButton)currentButton.textContent=guideTr("voice_failed","VOICE PLAYBACK FAILED");
       var failed=ev==="error"; endReading();
       if(failed)setTimeout(resetButtons,2500);
     }
@@ -2237,7 +2296,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     if(same)return;
     var native=!!(window.AndroidApp&&(AndroidApp.speakGuide||AndroidApp.speakWithVolume));
     if(!native&&(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance)){
-      button.textContent="VOICE ENGINE UNAVAILABLE";setTimeout(resetButtons,2500);return;
+      button.textContent=guideTr("voice_unavail","VOICE ENGINE UNAVAILABLE");setTimeout(resetButtons,2500);return;
     }
     var body=page.querySelector(".fg-body");
     if(body&&body.classList.contains("collapsed"))body.classList.remove("collapsed");
@@ -2248,7 +2307,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     token="r"+Date.now().toString(36);
     var myToken=token;
     estMsPerChar=1000/(14*Math.max(.4,cfg.voiceRate));
-    button.innerHTML=ICON_STOP;button.setAttribute("aria-pressed","true");
+    button.innerHTML=iconStopHtml();button.setAttribute("aria-pressed","true");
     page.classList.add("fg-reading");
     page.scrollIntoView({behavior:"smooth",block:"start"});
     var vol=Math.max(.25,Math.min(1,cfg.voiceVolume/100));
@@ -2262,7 +2321,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
           startEstimator(0);
           setTimeout(function(){ if(active&&token===myToken)endReading(); },fullText.length*estMsPerChar+2500);
         }
-      }catch(e){endReading();button.textContent="VOICE PLAYBACK FAILED";setTimeout(resetButtons,2500);}
+      }catch(e){endReading();button.textContent=guideTr("voice_failed","VOICE PLAYBACK FAILED");setTimeout(resetButtons,2500);}
       return;
     }
     var u=new SpeechSynthesisUtterance(fullText);
@@ -2282,10 +2341,14 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     document.querySelectorAll("#screen-guide .fg-page:not(.cover)").forEach(function(page){
       var row=document.createElement("div");row.className="fg-read-row";
       var btn=document.createElement("button");btn.type="button";btn.className="fg-read-btn";
-      btn.innerHTML=ICON_READ;btn.setAttribute("aria-label","Read this guide section aloud");btn.setAttribute("aria-pressed","false");
+      btn.innerHTML=iconReadHtml();btn.setAttribute("aria-label",guideTr("btn_read_section","READ THIS SECTION"));btn.setAttribute("aria-pressed","false");
       btn.addEventListener("click",function(e){e.stopPropagation();readGuideSection(btn);});
       row.appendChild(btn);var body=page.querySelector(".fg-body");if(body)body.insertBefore(row,body.firstChild);
     });
+  });
+  window.addEventListener("app-language-changed",function(){
+    if(!active) resetButtons();
+    else if(currentButton) currentButton.innerHTML=iconStopHtml();
   });
   // Stop when the app is hidden or the page goes away; collapsing the page being read also stops it.
   window.addEventListener("pagehide",function(){stopGuideSpeech();});
@@ -2352,6 +2415,52 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   var backupDebounceTimer = null;
   var lastBackupTimestamp = 0;
 
+  function curLang() {
+    var c = String((settings && settings.appLanguage) || "en");
+    return (window.APP_I18N && window.APP_I18N.PACKS && Object.prototype.hasOwnProperty.call(window.APP_I18N.PACKS, c)) ? c : "en";
+  }
+  function tr(key, vars, fallback) {
+    try {
+      if (window.APP_I18N && window.APP_I18N.t) return window.APP_I18N.t(curLang(), key, vars);
+    } catch(e) {}
+    return fallback !== undefined ? fallback : key;
+  }
+  var uiPhaseKey = "ph_standby";
+  var uiStatusKey = "val_idle";
+  var uiReadyKey = "val_ready";
+  var uiNextKey = "msg_enter_crash";
+  var uiNextVars = null;
+  var uiNextRaw = "";
+  var lockErrKey = "";
+  var nativeMsgKey = "lock_native_msg";
+  var nativeMsgBad = false;
+  var currentFpSha = "";
+  var currentFpHmac = "";
+  var currentNoteMult = null;
+  var voiceStKey = "";
+  function setPhaseKey(key) {
+    uiPhaseKey = key;
+    var el = document.getElementById("phase");
+    if (el) el.textContent = tr(key);
+  }
+  function setStStatusKey(key) {
+    uiStatusKey = key;
+    var el = document.getElementById("stStatus");
+    if (el) el.textContent = tr(key);
+  }
+  function setStReadyKey(key) {
+    uiReadyKey = key;
+    var el = document.getElementById("stReady");
+    if (el) el.textContent = tr(key);
+  }
+  function setNextKey(key, vars, rawText) {
+    uiNextKey = key || "";
+    uiNextVars = vars || null;
+    uiNextRaw = rawText || "";
+    var el = document.getElementById("nextLine");
+    if (el) el.textContent = uiNextKey ? tr(uiNextKey, uiNextVars) : uiNextRaw;
+  }
+
   // ============================================================
   // THEMES
   // ============================================================
@@ -2374,9 +2483,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var html = "";
     THEMES.forEach(function(t) {
       var active = settings.themePaletteId === t.id ? "active" : "";
+      var label = esc(tr("theme_" + t.id, null, t.name));
       html += '<div class="theme-card ' + active + '" data-theme-id="' + t.id + '" onclick="selectTheme(\'' + t.id + '\')">'
         + '<div class="theme-swatch" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')"></div>'
-        + '<div class="theme-info"><div class="theme-name">' + t.name + '</div></div>'
+        + '<div class="theme-info"><div class="theme-name">' + label + '</div></div>'
         + '<div class="theme-check"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>'
         + '</div>';
     });
@@ -2417,7 +2527,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     } catch(e) {}
   }
   window.selectFontStyle = function(id) {
-    var allowed=["mono","sans","tech","serif","bold"];
+    var allowed=["mono","sans","tech","serif","bold","arial","roboto","inter","system","georgia","times","verdana","tahoma","trebuchet","courier","comic","impact","garamond","palatino","ubuntu"];
     if(allowed.indexOf(id)<0) id="mono";
     settings.fontStyleId=id; document.body.dataset.fontStyle=id; saveSettings();
     var el=document.getElementById("fontStyleSelect"); if(el) el.value=id;
@@ -2476,7 +2586,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var key = input.dataset.setting;
     settings[key] = input.checked;
     saveSettings();
-    if((key === "soundEnabled" || key === "cosmicAudioEnabled") && !input.checked && window.stopCosmicAudio) window.stopCosmicAudio();
+    if (key === "soundEnabled" || key === "cosmicAudioEnabled") {
+      if ((!settings.soundEnabled || settings.cosmicAudioEnabled === false) && window.stopCosmicAudio) window.stopCosmicAudio();
+      else if (settings.soundEnabled && settings.cosmicAudioEnabled !== false && window.startCosmicAudio) window.startCosmicAudio();
+    }
     if(key === "alwaysOnDisplayEnabled" && nativeHas("setAlwaysOnDisplay")) {
       AndroidApp.setAlwaysOnDisplay(!!input.checked);
       addLog(input.checked ? "ALWAYS-ON SCREEN ENABLED" : "ALWAYS-ON SCREEN DISABLED", input.checked ? "ok" : "warn");
@@ -2526,6 +2639,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       var row = input.closest(".toggle-row");
       if (row) row.classList.toggle("on", input.checked);
     });
+    var fSel = document.getElementById("fontStyleSelect");
+    if (fSel) fSel.value = settings.fontStyleId || "mono";
+    var lSel = document.getElementById("appLanguageSelect");
+    if (lSel) lSel.value = curLang();
     syncTuningUI();
     syncIntervalModeUI();
     syncHapticUI();
@@ -2553,8 +2670,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       slider.style.background = "linear-gradient(90deg, var(--primary) 0%, var(--primary) " + pct + "%, var(--radarCore) " + pct + "%, var(--radarCore) 100%)";
     }
     if(lbl) {
-      var tier = val <= 35 ? "Light" : val <= 70 ? "Medium" : "Strong";
-      lbl.textContent = enabled ? (val + "% · " + tier) : "Off";
+      var tier = val <= 35 ? tr("tier_light", null, "Light") : val <= 70 ? tr("tier_medium", null, "Medium") : tr("tier_strong", null, "Strong");
+      lbl.textContent = enabled ? (val + "% · " + tier) : tr("off", null, "Off");
     }
   }
 
@@ -2577,7 +2694,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     if(panel) panel.classList.toggle("disabled", !enabled);
     var rate = Number(settings.signalRefreshRateMs) || 150;
     var rLbl = document.getElementById("refreshRateLabel");
-    if(rLbl) rLbl.textContent = enabled ? (rate + " ms") : "300 ms (Std)";
+    if(rLbl) rLbl.textContent = enabled ? (rate + " ms") : tr("std_lbl", null, "300 ms (Std)");
     document.querySelectorAll("#refreshRateChips .tune-chip").forEach(function(btn){
       btn.classList.toggle("active", Number(btn.dataset.rate) === rate);
     });
@@ -2765,8 +2882,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var chips = document.getElementById("voicePresetChips");
     if(!chips) return;
     chips.innerHTML = VOICE_PRESETS.map(function(p){
-      return '<button type="button" class="tune-chip' + (settings.voicePreset === p.id ? ' active' : '') + '" onclick="setVoicePreset(\'' + p.id + '\')">' + esc(p.name) + '</button>';
-    }).join("") + '<button type="button" class="tune-chip' + (settings.voicePreset === "custom" ? ' active' : '') + '" onclick="setVoicePreset(\'custom\')">Custom</button>';
+      return '<button type="button" class="tune-chip' + (settings.voicePreset === p.id ? ' active' : '') + '" onclick="setVoicePreset(\'' + p.id + '\')">' + esc(tr("vp_" + p.id, null, p.name)) + '</button>';
+    }).join("") + '<button type="button" class="tune-chip' + (settings.voicePreset === "custom" ? ' active' : '') + '" onclick="setVoicePreset(\'custom\')">' + esc(tr("vp_custom", null, "Custom")) + '</button>';
 
     var pr = document.getElementById("voicePitch"), rr = document.getElementById("voiceRate");
     if(pr) pr.value = voicePitchValue();
@@ -2797,16 +2914,16 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     if(!ls || !vs) return;
     var langs = [], langSeen = {};
     voiceList.forEach(function(v){ var k = langLabel(v.locale); if(!langSeen[k]) { langSeen[k] = 1; langs.push(k); } });
-    var curLang = settings.voiceLang || "all";
-    if(curLang !== "all" && !langSeen[curLang]) curLang = "all";
-    ls.innerHTML = '<option value="all">All languages (' + voiceList.length + ')</option>' + langs.map(function(k){
-      return '<option value="' + esc(k) + '"' + (k === curLang ? ' selected' : '') + '>' + esc(k) + '</option>';
+    var curLangFilter = settings.voiceLang || "all";
+    if(curLangFilter !== "all" && !langSeen[curLangFilter]) curLangFilter = "all";
+    ls.innerHTML = '<option value="all">' + esc(tr("all_langs_tpl", { n: voiceList.length })) + '</option>' + langs.map(function(k){
+      return '<option value="' + esc(k) + '"' + (k === curLangFilter ? ' selected' : '') + '>' + esc(k) + '</option>';
     }).join("");
-    ls.value = curLang;
+    ls.value = curLangFilter;
 
-    var shown = voiceList.filter(function(v){ return curLang === "all" || langLabel(v.locale) === curLang; });
+    var shown = voiceList.filter(function(v){ return curLangFilter === "all" || langLabel(v.locale) === curLangFilter; });
     var cur = String(settings.voiceName || "");
-    var html = '<option value="">Engine default voice</option>' + shown.map(function(v){
+    var html = '<option value="">' + esc(tr("default_voice")) + '</option>' + shown.map(function(v){
       return '<option value="' + esc(v.name) + '"' + (v.name === cur ? ' selected' : '') + '>' + esc(v.display) + '</option>';
     }).join("");
     // keep a selected voice from another language visible instead of silently dropping it
@@ -2817,11 +2934,12 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     vs.innerHTML = html;
     vs.value = cur;
     if(vs.value !== cur) { vs.value = ""; }
-    if(count) count.textContent = shown.length ? "· " + shown.length + " available" : "";
+    if(count) count.textContent = shown.length ? tr("available_tpl", { n: shown.length }) : "";
     if(status) {
-      if(voiceList.length) status.textContent = "Tap TEST VOICE to hear the selection. Install more voices from Android's speech settings.";
-      else if(window.AndroidApp && AndroidApp.getVoicesJson) status.textContent = "Loading voices… if this stays empty, install a Text-to-Speech engine in Android settings.";
-      else status.textContent = "Voice list unavailable here — the browser default voice will be used.";
+      if(voiceStKey === "voice_st_switching" && !voiceList.length) status.textContent = tr("voice_st_switching");
+      else if(voiceList.length) { voiceStKey = "voice_st_ready"; status.textContent = tr("voice_st_ready"); }
+      else if(window.AndroidApp && AndroidApp.getVoicesJson) { voiceStKey = "voice_st_loading"; status.textContent = tr("voice_st_loading"); }
+      else { voiceStKey = "voice_st_unavail"; status.textContent = tr("voice_st_unavail"); }
     }
   }
 
@@ -2866,7 +2984,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   window.onVoiceEngineChange = function(pkg) {
     if(!(window.AndroidApp && AndroidApp.setEngine)) return;
     settings.voiceName = ""; settings.voiceLang = "all"; settings.voiceEngine = pkg; saveSettings();
-    var st = document.getElementById("voiceStatus"); if(st) st.textContent = "Switching speech engine…";
+    voiceStKey = "voice_st_switching";
+    var st = document.getElementById("voiceStatus"); if(st) st.textContent = tr("voice_st_switching");
     voiceList = []; voiceRetries = 0;
     AndroidApp.setEngine(pkg); // native calls onNativeTtsStatus(true) when the new engine is ready
   };
@@ -2880,10 +2999,11 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   window.testSound = function() {
     if(!settings.soundEnabled) { addLog("TEST SOUND · Sound Synthesizer is switched off", "warn"); return; }
     var played = false;
+    if(settings.cosmicAudioEnabled !== false && window.startCosmicAudio) { window.startCosmicAudio(); played = true; }
     if(settings.radarChimesEnabled) { tone(880, .15, "sine", .1, 0); tone(1320, .2, "sine", .1, .1); played = true; }
     if(settings.countdownPingsEnabled) { tone(1500, .09, "sine", .08, .22); played = true; }
     if(settings.jackpotFanfareEnabled) { tone(1760, .28, "square", .08, .34); played = true; }
-    if(!played) addLog("TEST SOUND · Enable Gauge Chimes, Countdown Pings, or Jackpot Fanfare", "warn");
+    if(!played) addLog("TEST SOUND · Enable Gauge Chimes, Cosmic Audio, Countdown Pings, or Jackpot Fanfare", "warn");
   };
   window.testAlert = function() {
     if(settings.soundEnabled && settings.jackpotFanfareEnabled) {
@@ -2891,18 +3011,18 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     }
     vibrate([100,50,100,50,200]);
     if(!settings.notificationsEnabled) addLog("TEST ALERT · notifications are switched off", "warn");
-    else if(!hasNotificationPermission) { refreshNotifPermission(); if(hasNotificationPermission) showNotification("Test Alert", "System working."); else requestNotifPermission(); }
-    else showNotification("Test Alert", "System working.");
+    else if(!hasNotificationPermission) { refreshNotifPermission(); if(hasNotificationPermission) showNotification(tr("notif_test_title"), tr("notif_test_body")); else requestNotifPermission(); }
+    else showNotification(tr("notif_test_title"), tr("notif_test_body"));
   };
   window.testRoboticVoice = function() {
-    if(!settings.roboticVoiceEnabled) { alert("Turn on Robotic Voice Announcer first."); return; }
+    if(!settings.roboticVoiceEnabled) { alert(tr("al_turn_on_voice")); return; }
     if(nativeHas("isTtsReady") && !AndroidApp.isTtsReady()) addLog("VOICE ENGINE INITIALIZING OR UNAVAILABLE", "warn");
     else addLog("TESTING ROBOTIC VOICE", "ok");
     speak("Voice test. Chain armed. Signal now. 5 point 2 0 times. Jackpot signal. 25 point 4 0 times.", { urgent:true });
   };
   window.onNativeTtsStatus = function(ok) {
     if(!ok) { addLog("VOICE ENGINE NOT READY · check Android Text-to-Speech", "warn"); return; }
-    voiceRetries = 0;
+    voiceRetries = 0; voiceStKey = "";
     refreshVoicesWithRetry();
   };
   document.addEventListener("DOMContentLoaded", function(){ refreshVoicesWithRetry(); });
@@ -2944,14 +3064,14 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       addLog("NOTIFICATIONS BLOCKED · allow them in Android settings", "warn");
     } else {
       addLog("NOTIFICATIONS ENABLED", "ok");
-      if(settings.notificationsEnabled) showNotification("Notifications on", "Signal alerts will appear here.");
+      if(settings.notificationsEnabled) showNotification(tr("notif_on_title"), tr("notif_on_body"));
     }
   };
   function showNotification(title, body) {
     if(!settings.notificationsEnabled || !hasNotificationPermission) return;
     var preview = !(typeof protection !== "undefined" && protection && protection.notificationPreview === false);
-    var t = preview ? title : "Predictor alert";
-    var b = preview ? body : "You have a new app alert.";
+    var t = preview ? title : tr("notif_alert_title");
+    var b = preview ? body : tr("notif_alert_body");
     try {
       if(nativeHas("notify")) { AndroidApp.notify(String(t), String(b)); return; }
       if("Notification" in window && Notification.permission === "granted") new Notification(t, { body: b });
@@ -2995,7 +3115,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       return;
     }
 
-    alert("PiP works in the installed Android app only.");
+    alert(tr("al_pip_android"));
   };
 
   window.onNativePipResult = function(ok) {
@@ -3014,10 +3134,9 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     persistManualInputs();
     var radar = document.getElementById("radar"); if(radar) radar.classList.remove("jp", "run");
     var m = document.getElementById("mult"); if(m) { m.className = "mult"; m.textContent = "--.--x"; }
-    var set = function(id, t){ var el = document.getElementById(id); if(el) el.textContent = t; };
-    var tr = (typeof APP_TRANSLATIONS !== "undefined" && APP_TRANSLATIONS[settings.appLanguage]) || { ready:"READY" };
-    set("phase", "STANDBY"); set("stStatus", "IDLE"); set("stReady", tr.ready); set("stCrash", "—");
-    set("nextLine", "Enter crash time from Aviator → Generate");
+    setPhaseKey("ph_standby"); setStStatusKey("val_idle"); setStReadyKey("val_ready");
+    var crEl = document.getElementById("stCrash"); if(crEl) crEl.textContent = "—";
+    setNextKey("msg_enter_crash");
     updateRadarCountdown(); updateSignalRing();
     addLog("UI_RESET", "ok");
     if(fromUser !== false) {
@@ -3170,21 +3289,22 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       kind = "wifi";
       try { var cn = navigator.connection; if(cn && cn.type) kind = cn.type === "cellular" ? "cellular" : (cn.type === "ethernet" ? "ethernet" : "wifi"); else if(cn && /^(slow-2g|2g|3g)$/.test(cn.effectiveType||"")) kind = "cellular"; } catch(e) {}
     }
-    var prov = String(provider || (kind === "wifi" ? "Wi-Fi" : kind === "ethernet" ? "Ethernet" : kind === "cellular" ? "Mobile data" : ""));
-    var netUiKey = isOnline + "|" + resolvedBars + "|" + kind + "|" + prov;
+    var prov = String(provider || (kind === "wifi" ? tr("net_wifi") : kind === "ethernet" ? tr("net_ethernet") : kind === "cellular" ? tr("net_mobile") : ""));
+    var langKey = curLang();
+    var netUiKey = isOnline + "|" + resolvedBars + "|" + kind + "|" + prov + "|" + langKey;
     if (lastNetUiKey !== netUiKey) {
       lastNetUiKey = netUiKey;
       var el = document.getElementById("netStatus");
       var lbl = document.getElementById("netLabel");
       var provEl = document.getElementById("netProv");
-      if(provEl) provEl.textContent = isOnline ? prov : "NO INTERNET";
+      if(provEl) provEl.textContent = isOnline ? prov : tr("net_no_internet");
       if(el) {
         el.classList.toggle("offline", !isOnline);
         el.setAttribute("data-type", isOnline ? kind : "off");
         el.setAttribute("data-bars", String(resolvedBars));
-        el.title = !isOnline ? "No internet connection · Local mode · No Aviator game feed" : prov + " · " + (resolvedBars <= 1 ? "Weak" : resolvedBars <= 2 ? "Moderate" : "Strong") + " signal · " + resolvedBars + "/4 bars · internet confirmed · No Aviator game feed";
+        el.title = !isOnline ? tr("net_no_internet") : prov + " · " + resolvedBars + "/4";
       }
-      if(lbl) lbl.textContent = isOnline ? "ONLINE" : "OFFLINE";
+      if(lbl) lbl.textContent = isOnline ? tr("net_online") : tr("net_offline");
     }
     if(lastNetworkState !== null && lastNetworkState !== isOnline) {
       addLog(isOnline ? "NETWORK · ONLINE" : "NETWORK · OFFLINE (LOCAL MODE)", isOnline ? "ok" : "warn");
@@ -3271,11 +3391,11 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   // --- Colored Field Guide PDF Actions ---
   window.openFieldGuidePdf = function() {
     if(nativeHas("openFieldGuidePdf")) { AndroidApp.openFieldGuidePdf(); return; }
-    alert("PDF page viewer opens inside the Android app. Scroll below to read all colored guide notes.");
+    alert(tr("al_pdf_android"));
   };
   window.exportFieldGuidePdf = function() {
     if(nativeHas("exportFieldGuidePdf")) { AndroidApp.exportFieldGuidePdf(); return; }
-    alert("Saving the PDF file is supported inside the Android app.");
+    alert(tr("al_pdf_save_android"));
   };
   window.onNativePdfExport = function(ok, cancelled) {
     if(cancelled) { addLog("PDF EXPORT CANCELLED", "warn"); return; }
@@ -3301,7 +3421,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
 
   window.testDeviceAuth = function() {
     if(nativeAvail()) { requestNative("test"); return; }
-    alert("Device authentication is available in the installed Android app only.");
+    alert(tr("al_auth_android"));
   };
   function checkAuthGate() {
     // Native device authentication is kept separate from the ID-number activation gate.
@@ -3352,18 +3472,17 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
           var dt = info.lastBackupAt ? new Date(info.lastBackupAt) : null;
           var ts = dt ? (pad(dt.getHours()) + ":" + pad(dt.getMinutes()) + ":" + pad(dt.getSeconds())) : "--:--:--";
           var kb = info.sizeBytes ? Math.max(0.1, info.sizeBytes / 1024).toFixed(1) + " KB" : "0 KB";
-          statusText = '<strong>Active · </strong>Saved at ' + ts + ' (' + kb + ') · <code>' + esc(info.fileName || "signal_history_backup.json") + '</code>';
+          statusText = tr("bak_active_at", { ts: ts, kb: kb, file: esc(info.fileName || "signal_history_backup.json") });
         }
       }
     } catch(e) {}
     if(!statusText) {
       if(lastBackupTimestamp > 0) {
         var d = new Date(lastBackupTimestamp);
-        statusText = '<strong>Active · </strong>Last local backup at ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ' (' + history.length + ' entries)';
+        var tsLocal = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+        statusText = tr("bak_active_local", { ts: tsLocal, n: history.length });
       } else {
-        statusText = settings.autoBackupEnabled
-          ? 'Auto-backup ready · periodic JSON save every 30s'
-          : 'Auto-backup paused · tap BACKUP NOW to save manually';
+        statusText = settings.autoBackupEnabled ? tr("bak_ready") : tr("bak_paused");
       }
     }
     box.innerHTML = statusText;
@@ -3424,7 +3543,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var restored = parseBackupPayload(raw);
     if(!restored || restored.length === 0) {
       addLog("RESTORE · No saved JSON backup entries found", "warn");
-      alert("No saved signal backup found yet.");
+      alert(tr("al_no_backup"));
       return;
     }
     history = restored;
@@ -3473,26 +3592,30 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       return note.indexOf(q) >= 0 || multStr.indexOf(q) >= 0;
     });
     if(!filtered.length) {
-      host.innerHTML = '<div class="hist-log-empty">' + (history.length ? "No entries match \"" + esc(q) + "\"" : "No fired signals logged yet. Signals appear here as they trigger.") + '</div>';
+      host.innerHTML = '<div class="hist-log-empty">' + (history.length ? esc(tr("hist_no_match", { q: q })) : esc(tr("hist_empty"))) + '</div>';
       return;
     }
+    var swipeText = esc(tr("hist_swipe_clear"));
+    var clearText = esc(tr("btn_clear"));
+    var noNoteText = esc(tr("hist_no_note"));
+    var noteBtnText = esc(tr("btn_note"));
     host.innerHTML = filtered.map(function(h) {
       var d = new Date(h.timestamp);
       var timeStr = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
       var tierCls = h.mult < 2 ? "tier-blue" : h.mult < 10 ? "tier-purple" : "tier-pink";
       var noteHtml = h.note && h.note.trim()
         ? '<div class="hist-log-note">' + esc(h.note.trim()) + '</div>'
-        : '<div class="hist-log-note empty">No note — tap Note to add</div>';
+        : '<div class="hist-log-note empty">' + noNoteText + '</div>';
       var pctHtml = typeof h.signalPct === "number" ? '<span class="hist-log-pct">' + Math.round(h.signalPct) + '%</span>' : "";
       return '<div class="hist-swipe-row" data-hid="' + esc(h.id) + '">'
-        + '<div class="hist-swipe-bg"><span>SWIPE TO CLEAR</span><span>CLEAR</span></div>'
+        + '<div class="hist-swipe-bg"><span>' + swipeText + '</span><span>' + clearText + '</span></div>'
         + '<div class="hist-log-item" data-hid="' + esc(h.id) + '">'
         + '<div class="hist-log-main">'
         + '<div class="hist-log-top"><span class="hist-log-mult ' + tierCls + '">' + h.mult.toFixed(2) + 'x</span><span class="hist-log-time">' + timeStr + '</span>' + pctHtml + '</div>'
         + noteHtml
         + '</div>'
         + '<div class="hist-log-actions">'
-        + '<button type="button" class="hist-icon-btn" onclick="openNoteModal(\'' + esc(h.id) + '\')">Note</button>'
+        + '<button type="button" class="hist-icon-btn" onclick="openNoteModal(\'' + esc(h.id) + '\')">' + noteBtnText + '</button>'
         + '<button type="button" class="hist-icon-btn del" onclick="deleteHistoryEntry(\'' + esc(h.id) + '\')" aria-label="Delete log">&times;</button>'
         + '</div></div></div>';
     }).join("");
@@ -3548,16 +3671,18 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var item = history.find(function(h){ return String(h.id) === String(id); });
     if(!item) return;
     editingNoteId = item.id;
+    currentNoteMult = item.mult;
     var modal = document.getElementById("noteModal");
     var inp = document.getElementById("noteModalInput");
     var ttl = document.getElementById("noteModalTitle");
-    if(ttl) ttl.textContent = "NOTE FOR " + item.mult.toFixed(2) + "x";
+    if(ttl) ttl.textContent = tr("note_for_tpl", { m: item.mult.toFixed(2) + "x" });
     if(inp) inp.value = item.note || "";
     if(modal) modal.classList.add("open");
     if(inp) setTimeout(function(){ inp.focus(); }, 60);
   };
   window.closeNoteModal = function() {
     editingNoteId = null;
+    currentNoteMult = null;
     var modal = document.getElementById("noteModal");
     if(modal) modal.classList.remove("open");
   };
@@ -3579,7 +3704,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   };
 
   window.exportHistory = function() {
-    if(history.length === 0) { alert("No signals to export."); return; }
+    if(history.length === 0) { alert(tr("al_no_export")); return; }
     var lines = ["STS AVIATOR PREDICTOR · RNGV12 — Signal History", "Exported: " + new Date().toISOString(), ""];
     history.forEach(function(h, i) {
       var d = new Date(h.timestamp);
@@ -3614,7 +3739,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   function saveBind(c, r) { localStorage.setItem(BIND+c, JSON.stringify(r)); }
   function fillGuide() {
     var g = document.getElementById("guide");
-    if(g && !g.getAttribute("data-ok")) { g.innerHTML = "<b>HOW TO USE · STS RNGV12</b><br><br>1. Enter the <b>recorded crash time</b> (HH:MM:SS) and multiplier, then GENERATE SIGNAL (GET PREDICTION runs a separate quick scan).<br><br>2. The permanent <b>STS RNGV12</b> engine uses the six fixed intervals +2, +4, +5, +7, +9 and +10 minutes (1–6 signals, chosen in Settings). The original recorded seconds select category 01–20, 21–40 or 41–59; each interval receives its own seeded random second inside that category. Multiplier tiers: Purple 2–9x for crash multipliers 5–under 10; Boost A 30–70x for anchors 10/14/16 at intervals +5, +7, +9 and +10; Boost B 78–151x for anchors 11/17/23 at +7, +9 and +10; otherwise 10–20x.<br><br>3. Watch <b>NEXT</b> and <b>PREVIOUS</b> below it; in the final <b>10s</b>, countdown pings and spoken countdown announce each second from <b>10 down to 1</b>.<br><br>4. Enter a <b>recovery</b> value so the app can show <b>WAIT · PATTERN AHEAD · STOP PLAYING</b> until the next pink.<br><br>5. Blue Train minutes: 1/11/21/31/41/51 · 6/16/26/36/46/56 · 3/13/23/33/43/53 · 8/18/28/38/48/58 — be careful.<br><br>Play in a <b>good hour / open market</b>. <b>NON REFUNDABLE</b>"; g.setAttribute("data-ok","1"); }
+    if(g) { g.innerHTML = tr("guide_summary_html"); g.setAttribute("data-ok","1"); }
   }
   // ============================================================
   // APP LOCKS: two independent gates
@@ -3654,7 +3779,12 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     $id("app").classList.add("on"); try { syncNavHeight(); setTimeout(syncNavHeight, 300); } catch(e) {}
     fillGuide(); initSettingsUI(); syncLockToggles();
   }
-  function setNativeMsg(t, bad){ var m = $id("nativeMsg"); if(m){ m.textContent = t; m.className = "lock-note" + (bad ? " bad" : ""); } }
+  function setNativeMsgKey(key, bad){
+    nativeMsgKey = key || "lock_native_msg";
+    nativeMsgBad = !!bad;
+    var m = $id("nativeMsg");
+    if(m){ m.textContent = tr(nativeMsgKey); m.className = "lock-note" + (nativeMsgBad ? " bad" : ""); }
+  }
 
   function requestNative(purpose){
     if(!nativeAvail()) return false;
@@ -3675,13 +3805,14 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var both = protection.idLock && protection.nativeLock && nativeAvail();
     if(idRequired()) {
       $id("lockId").style.display = ""; $id("lockNative").style.display = "none";
-      $id("lockStep").textContent = both ? "STEP 1 OF 2 · ID NUMBER" : "ID NUMBER LOCK";
+      $id("lockStep").textContent = both ? tr("lock_step_1") : tr("lock_id_title");
       var pw = $id("pw"); if(pw) pw.value = "";
+      lockErrKey = "";
       $id("err").classList.remove("show");
     } else {
       $id("lockId").style.display = "none"; $id("lockNative").style.display = "";
-      $id("lockStep").textContent = both ? "STEP 2 OF 2 · ANDROID SCREEN LOCK" : "ANDROID SCREEN LOCK";
-      setNativeMsg("Confirm with your phone PIN, pattern, password or biometrics.", false);
+      $id("lockStep").textContent = both ? tr("lock_step_2") : tr("lock_android_title");
+      setNativeMsgKey("lock_native_msg", false);
       if (window.__v8SplashActive) {
         window.onLaunchSplashDismissed = function() {
           window.onLaunchSplashDismissed = null;
@@ -3705,18 +3836,19 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     if(!protection.idLock) { gate.id = true; updateLock(); return; }   // ID lock off: the ID is never asked for
     var v = document.getElementById("pw").value.trim();
     var err = document.getElementById("err"); var id = deviceId();
+    lockErrKey = "";
     err.classList.remove("show");
     if(v === MASTER || v === "STSRNG") { grant(true); return; }
-    if(DEVICE_IDS.indexOf(v) < 0) { err.textContent = "Incorrect ID"; err.classList.add("show"); return; }
+    if(DEVICE_IDS.indexOf(v) < 0) { lockErrKey = "lock_err_wrong"; err.textContent = tr("lock_err_wrong"); err.classList.add("show"); return; }
     var rec = getBind(v);
     if(!rec) { var at = Date.now(); saveBind(v, {deviceId:id, activatedAt:at}); grant(false,v,at); return; }
-    if(rec.deviceId !== id) { err.textContent = "ID locked to another device"; err.classList.add("show"); return; }
+    if(rec.deviceId !== id) { lockErrKey = "lock_err_other_dev"; err.textContent = tr("lock_err_other_dev"); err.classList.add("show"); return; }
     grant(false,v,rec.activatedAt);
   };
   window.retryNative = function(){
     if(!nativeRequired()) { updateLock(); return; }
     authBusy = false;
-    setNativeMsg("Confirm with your phone PIN, pattern, password or biometrics.", false);
+    setNativeMsgKey("lock_native_msg", false);
     requestNative("unlock");
   };
 
@@ -3732,7 +3864,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   window.setNativeLock = function(v){
     v = !!v;
     if(v === !!protection.nativeLock) { syncLockToggles(); return; }
-    if(!nativeAvail()) { syncLockToggles(); alert("Android screen-lock authentication is available only in the installed Android app."); return; }
+    if(!nativeAvail()) { syncLockToggles(); alert(tr("al_screenlock_android")); return; }
     syncLockToggles();                       // toggle stays at its old value until the prompt is passed
     requestNative(v ? "enable" : "disable");
   };
@@ -3761,7 +3893,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     }
     if(purpose === "test") { addLog(ok ? "DEVICE PROMPT PASSED" : "DEVICE PROMPT CANCELLED", ok ? "ok" : "warn"); return; }
     if(ok) { gate.native = true; addLog("ANDROID SCREEN LOCK PASSED","ok"); updateLock(); }
-    else setNativeMsg("Not confirmed. Tap AUTHENTICATE to try again.", true);   // no fallback to the ID gate
+    else setNativeMsgKey("lock_native_retry", true);   // no fallback to the ID gate
   };
   window.setLockDelay = function(v){ protection.lockDelay=parseInt(v,10)||0; saveProtection(); if(window.AndroidApp) AndroidApp.notifyLockTimeout(protection.lockDelay); };
   window.setNotificationPreview = function(v){ protection.notificationPreview=!!v; saveProtection(); };
@@ -3907,53 +4039,85 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     }
     return false;
   }
-  // Lightweight offline interface localization. Android TTS voice packages remain
-  // dynamically enumerated by the device; Setswana is exposed as tn-ZA/tn-BW when installed.
-  var APP_TRANSLATIONS = {
-    en:{language:"APP LANGUAGE / PUO YA APP",ready:"READY",result:"RESULT",get:"GET PREDICTION",settings:"SETTINGS"},
-    af:{language:"PROGRAMTAAL",ready:"GEREED",result:"RESULTAAT",get:"GENEREER VOORSPELLING",settings:"INSTELLINGS"},
-    zu:{language:"ULIMI LOHLELO",ready:"KULUNGILE",result:"UMPHUMELA",get:"THOLA ISIBIKEZELO",settings:"IZILUNGISELELO"},
-    xh:{language:"ULWIMI LOSAPHO",ready:"ILUNGILE",result:"ISIPHUMO",get:"FUMANA UQIKELELO",settings:"IZICWANGCISO"},
-    sw:{language:"LUGHA YA PROGRAMU",ready:"TAYARI",result:"MATOKEO",get:"PATA UTABIRI",settings:"MIPANGILIO"},
-    fr:{language:"LANGUE DE L’APPLICATION",ready:"PRÊT",result:"RÉSULTAT",get:"GÉNÉRER UNE PRÉDICTION",settings:"PARAMÈTRES"},
-    es:{language:"IDIOMA DE LA APLICACIÓN",ready:"LISTO",result:"RESULTADO",get:"GENERAR PREDICCIÓN",settings:"AJUSTES"},
-    pt:{language:"IDIOMA DA APLICAÇÃO",ready:"PRONTO",result:"RESULTADO",get:"GERAR PREVISÃO",settings:"DEFINIÇÕES"},
-    de:{language:"APP-SPRACHE",ready:"BEREIT",result:"ERGEBNIS",get:"VORHERSAGE ERSTELLEN",settings:"EINSTELLUNGEN"},
-    it:{language:"LINGUA DELL'APP",ready:"PRONTO",result:"RISULTATO",get:"OTTIENI PREVISIONE",settings:"IMPOSTAZIONI"},
-    nl:{language:"APP-TAAL",ready:"GEREED",result:"RESULTAAT",get:"VOORSPELLING HALEN",settings:"INSTELLINGEN"},
-    hi:{language:"ऐप की भाषा",ready:"तैयार",result:"परिणाम",get:"पूर्वानुमान प्राप्त करें",settings:"सेटिंग्स"},
-    ar:{language:"لغة التطبيق",ready:"جاهز",result:"النتيجة",get:"احصل على التوقع",settings:"الإعدادات"},
-    zh:{language:"应用语言",ready:"就绪",result:"结果",get:"获取预测",settings:"设置"},
-    ja:{language:"アプリ言語",ready:"準備完了",result:"結果",get:"予測を取得",settings:"設定"},
-    ko:{language:"앱 언어",ready:"준비됨",result:"결과",get:"예측 받기",settings:"설정"},
-    ru:{language:"ЯЗЫК ПРИЛОЖЕНИЯ",ready:"ГОТОВО",result:"РЕЗУЛЬТАТ",get:"ПОЛУЧИТЬ ПРОГНОЗ",settings:"НАСТРОЙКИ"},
-    tr:{language:"UYGULAMA DİLİ",ready:"HAZIR",result:"SONUÇ",get:"TAHMİN AL",settings:"AYARLAR"},
-    yo:{language:"ÈDÈ ÀPÙ",ready:"TIṢETÁN",result:"ÈSÌ",get:"GBA ÀSỌTẸ́LẸ̀",settings:"ÈTÒ"},
-    ha:{language:"HARSHEN MANHAJA",ready:"A SHIRYE",result:"SAKAMAKO",get:"SAMI HASASHE",settings:"SAITUNA"}
-  };
-  var READY_WORDS = Object.keys(APP_TRANSLATIONS).map(function(k){ return APP_TRANSLATIONS[k].ready; });
+  // Full offline interface localization across all 21 supported languages.
+  function applyDomTranslations(code) {
+    var pack = (window.APP_I18N && window.APP_I18N.getPack) ? window.APP_I18N.getPack(code) : null;
+    if (!pack) return;
+    document.querySelectorAll("[data-i18n]").forEach(function(el) {
+      var key = el.getAttribute("data-i18n");
+      if (!key) return;
+      var val = tr(key);
+      if (val !== undefined && val !== null) el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      if (key) el.setAttribute("placeholder", tr(key));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (key) el.setAttribute("aria-label", tr(key));
+    });
+  }
+
   window.setAppLanguage = function(code) {
-    code = /^[a-z]{2,3}$/.test(String(code || "")) ? String(code) : "en";
-    settings.appLanguage = code;
+    var req = String(code || "en").trim().toLowerCase();
+    var valid = (window.APP_I18N && window.APP_I18N.PACKS && Object.prototype.hasOwnProperty.call(window.APP_I18N.PACKS, req)) ? req : "en";
+    settings.appLanguage = valid;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch(e) {}
-    document.documentElement.lang = code;
-    var t = APP_TRANSLATIONS[code] || APP_TRANSLATIONS.en;
-    var lang = document.getElementById("appLanguageSelect");
-    if(lang && lang.value !== code) lang.value = code;
-    var langLabel = document.querySelector('#appLanguageSelect') ? document.querySelector('#appLanguageSelect').previousElementSibling : null;
-    if(langLabel) langLabel.textContent = t.language;
-    var ready = document.getElementById("stReady");
-    if(ready && READY_WORDS.indexOf(ready.textContent.trim()) >= 0) ready.textContent = t.ready;
-    var btn = document.getElementById("btn");
-    if(btn) {
-      var svg = btn.querySelector("svg");
-      if(svg) {
-        btn.innerHTML = svg.outerHTML + " " + esc(t.get);
+    var pack = (window.APP_I18N && window.APP_I18N.getPack) ? window.APP_I18N.getPack(valid) : { dir: "ltr" };
+    var dir = pack.dir === "rtl" ? "rtl" : "ltr";
+    document.documentElement.lang = valid;
+    document.documentElement.dir = dir;
+    if (document.body) document.body.dir = dir;
+    if (nativeHas("setAppLanguage")) {
+      try { AndroidApp.setAppLanguage(valid); } catch(e) {}
+    }
+    var langSel = document.getElementById("appLanguageSelect");
+    if (langSel && langSel.value !== valid) langSel.value = valid;
+
+    applyDomTranslations(valid);
+    buildThemeGrid();
+    syncHapticUI();
+    syncTuningUI();
+    if (typeof syncVoiceUI === "function") syncVoiceUI();
+    updateBackupStatusUI();
+    renderHistory();
+    renderRecentRounds();
+    fillGuide();
+    paintFingerprint(currentFpSha, currentFpHmac);
+    lastNetUiKey = "";
+    pollNetworkStatus();
+
+    setPhaseKey(uiPhaseKey);
+    setStStatusKey(uiStatusKey);
+    setStReadyKey(uiReadyKey);
+    setNextKey(uiNextKey, uiNextVars, uiNextRaw);
+
+    if (appLocked) {
+      var both = protection.idLock && protection.nativeLock && nativeAvail();
+      if (idRequired()) {
+        var ls = $id("lockStep");
+        if (ls) ls.textContent = both ? tr("lock_step_1") : tr("lock_id_title");
+        var err = $id("err");
+        if (err && lockErrKey) err.textContent = tr(lockErrKey);
+      } else {
+        var ls2 = $id("lockStep");
+        if (ls2) ls2.textContent = both ? tr("lock_step_2") : tr("lock_android_title");
+        setNativeMsgKey(nativeMsgKey, nativeMsgBad);
       }
     }
+
+    if (currentNoteMult !== null) {
+      var ttl = document.getElementById("noteModalTitle");
+      if (ttl) ttl.textContent = tr("note_for_tpl", { m: currentNoteMult.toFixed(2) + "x" });
+    }
+
+    lastPowerKey = "";
+    try { tick(); } catch(e) {}
+    try { updateRadarCountdown(); } catch(e) {}
+
+    try { window.dispatchEvent(new CustomEvent("app-language-changed", { detail: { lang: valid } })); } catch(e) {}
   };
-  // Apply the persisted application language after the settings and page controls exist.
-  window.setAppLanguage(settings.appLanguage || "en");
   function normalizeMultiplierText(multiplier) {
     var text = String(multiplier == null ? "" : multiplier).trim().replace(/\s+/g, "").replace(/x$/i, "");
     if (!text) return "";
@@ -4037,13 +4201,15 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   // Always shows the complete 64-character digest, split over two lines so it never truncates.
   function paintHex(id1, id2, hex) {
     var a = document.getElementById(id1), b = document.getElementById(id2);
-    if(a) a.textContent = hex ? hex.slice(0,32) : "awaiting signal";
+    if(a) a.textContent = hex ? hex.slice(0,32) : tr("fp_awaiting");
     if(b) b.textContent = hex ? hex.slice(32) : "";
   }
   function paintFingerprint(sha, hmac) {
-    paintHex("fpHex1","fpHex2", sha); paintHex("fpSetSha","fpSetSha2", sha);
-    if(hmac) paintHex("fpSetHmac","fpSetHmac2", hmac);
-    else { var h = document.getElementById("fpSetHmac"); var h2 = document.getElementById("fpSetHmac2"); if(h) h.textContent = sha ? "keystore unavailable" : "awaiting signal"; if(h2) h2.textContent = ""; }
+    currentFpSha = sha || "";
+    currentFpHmac = hmac || "";
+    paintHex("fpHex1","fpHex2", currentFpSha); paintHex("fpSetSha","fpSetSha2", currentFpSha);
+    if(currentFpHmac) paintHex("fpSetHmac","fpSetHmac2", currentFpHmac);
+    else { var h = document.getElementById("fpSetHmac"); var h2 = document.getElementById("fpSetHmac2"); if(h) h.textContent = currentFpSha ? tr("fp_no_keystore") : tr("fp_awaiting"); if(h2) h2.textContent = ""; }
   }
   function canonicalSignalData(crashTime, multText) {
     var engine = "STS_RNGV12";
@@ -4135,10 +4301,10 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         if (radarHold) radarHold.classList.add("jp");
         var multHold = document.getElementById("mult");
         if (multHold) { multHold.className = "mult"; multHold.textContent = "STOP"; }
-        document.getElementById("phase").textContent = "WAIT · PATTERN AHEAD";
-        document.getElementById("stStatus").textContent = "HOLD";
-        document.getElementById("stReady").textContent = "STOP";
-        document.getElementById("nextLine").textContent = "STOP PLAYING till another pink comes";
+        setPhaseKey("ph_wait_pattern");
+        setStStatusKey("val_hold");
+        setStReadyKey("val_stop");
+        setNextKey("msg_stop_pink");
         updateRadarCountdown();
         updateSignalRing();
         addLog("RECOVERY_HOLD_RESTORED · PATTERN_AHEAD", "warn");
@@ -4146,8 +4312,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       }
       if (pending) {
         showNext();
-        document.getElementById("phase").textContent = "RESULT";
-        document.getElementById("stStatus").textContent = "SIGNAL ACQUIRED";
+        setPhaseKey("ph_result");
+        setStStatusKey("val_acquired");
         startWatch();
         addLog("SCHEDULE_RESTORED · ABSOLUTE_TIMESTAMPS", "ok");
       } else if (!patternHold) {
@@ -4183,7 +4349,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     // Cash-out guide for the signal on the radar: below 5x = 2x Safe, 5x-9.99x = 5x Medium, 10x and up = 10x+ Risk
     if (tag) {
       var m = Number(pending.mult);
-      var tier = m >= 10 ? ["risk-high", "10x+ Risk"] : m >= 5 ? ["risk-medium", "5x Medium"] : ["risk-safe", "2x Safe"];
+      var tier = m >= 10 ? ["risk-high", tr("risk_high")] : m >= 5 ? ["risk-medium", tr("risk_med")] : ["risk-safe", tr("risk_safe")];
       var cls = "risk-tag on " + tier[0];
       if (tag.className !== cls) tag.className = cls;
       if (tag.textContent !== tier[1]) tag.textContent = tier[1];
@@ -4301,7 +4467,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     host.textContent = "";
     if (!recentRounds.length) {
       var empty = document.createElement("span"); empty.className = "round-empty";
-      empty.textContent = "Gauge results appear here"; host.appendChild(empty); return;
+      empty.textContent = tr("rounds_empty"); host.appendChild(empty); return;
     }
     recentRounds.forEach(function(row, i){
       var chip = document.createElement("span");
@@ -4328,7 +4494,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     if (!row || !tip) return;
     var d = new Date(row.at), now = new Date();
     var dayDiff = Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate()) - new Date(d.getFullYear(),d.getMonth(),d.getDate())) / 86400000);
-    var day = dayDiff === 0 ? "" : dayDiff === 1 ? " · yesterday" : " · " + d.toLocaleDateString(undefined, { day:"numeric", month:"short" });
+    var day = dayDiff === 0 ? "" : dayDiff === 1 ? (" · " + tr("yesterday")) : " · " + d.toLocaleDateString(curLang(), { day:"numeric", month:"short" });
     tip.textContent = row.mult.toFixed(2) + "x  ·  " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + day;
     tip.classList.add("on");
     selectedRoundKey = key;
@@ -4381,17 +4547,17 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   window.generate = function() {
     cancelInstantScan();
     var v = document.getElementById("crashTime").value;
-    if(!v) { document.getElementById("phase").textContent = "ENTER TIME"; updateSignalRing(); return; }
+    if(!v) { setPhaseKey("ph_enter_time"); updateSignalRing(); return; }
     var p = v.split(":");
     var hh = /^\d{1,2}$/.test(p[0] || "") ? parseInt(p[0], 10) : NaN;
     var mm = /^\d{1,2}$/.test(p[1] || "") ? parseInt(p[1], 10) : NaN;
     var ss = p.length > 2 ? (/^\d{1,2}$/.test(p[2] || "") ? parseInt(p[2], 10) : NaN) : 0;
-    if(!Number.isFinite(hh) || !Number.isFinite(mm) || !Number.isFinite(ss) || hh < 0 || hh > 23 || mm < 0 || mm > 59 || ss < 0 || ss > 59) { document.getElementById("phase").textContent = "ENTER TIME"; document.getElementById("nextLine").textContent = "Enter a valid time in HH:MM:SS format."; updateSignalRing(); return; }
+    if(!Number.isFinite(hh) || !Number.isFinite(mm) || !Number.isFinite(ss) || hh < 0 || hh > 23 || mm < 0 || mm > 59 || ss < 0 || ss > 59) { setPhaseKey("ph_enter_time"); setNextKey("msg_enter_valid_time"); updateSignalRing(); return; }
     var rawCm = String(document.getElementById("crashMult").value).trim();
     var cm = rawCm === "" ? 0 : Number(normalizeMultiplierText(rawCm));
     if(!rawCm || !Number.isFinite(cm) || cm < 1 || cm > 999999.99) {
-      document.getElementById("phase").textContent = "ENTER MULTIPLIER";
-      document.getElementById("nextLine").textContent = "Enter a multiplier from 1.00x to 999,999.99x.";
+      setPhaseKey("ph_enter_mult");
+      setNextKey("msg_enter_valid_mult");
       addLog("INVALID_MULTIPLIER · allowed range 1.00x–999,999.99x", "warn"); updateSignalRing(); return;
     }
     if(cm > 0 && cm < 2) addLog("LOW_CRASH_MULTIPLIER · " + cm.toFixed(2) + "x · default 10-20x path applies; Purple path requires 5x to below 10x", "warn");
@@ -4408,8 +4574,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     try {
       rngv12 = window.RUN_STS_RNGV12(recordedCrashStr, cm, baseDate, activeSignalCount());
     } catch(engineError) {
-      document.getElementById("phase").textContent = "INVALID INPUT";
-      document.getElementById("nextLine").textContent = engineError.message;
+      setPhaseKey("ph_invalid");
+      setNextKey("", null, engineError.message);
       addLog("STS_RNGV12_INPUT_ERROR · " + engineError.message, "warn");
       updateSignalRing();
       return;
@@ -4433,11 +4599,11 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       try { localStorage.removeItem(SIGNAL_SCHEDULE_KEY); } catch(e) {}
       var multNode = document.getElementById("mult"); if(multNode) { multNode.className = "mult"; multNode.textContent = "--.--x"; }
       document.getElementById("radar").classList.remove("jp", "run");
-      document.getElementById("phase").textContent = "EXPIRED";
-      document.getElementById("stStatus").textContent = "EXPIRED";
+      setPhaseKey("ph_expired");
+      setStStatusKey("val_expired");
       document.getElementById("stCrash").textContent = "—";
       document.getElementById("radarCountdown").textContent = "--:--";
-      document.getElementById("nextLine").textContent = "Signal window passed — enter a newer crash time";
+      setNextKey("msg_window_passed");
       updateSignalRing();
       addLog("SCHEDULE_EXPIRED · NO_FUTURE_SIGNALS · ENTER_LATEST_CRASH_TIME", "warn");
       return;
@@ -4445,9 +4611,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     saveSignalSchedule();
     refreshFingerprint(rawCm, v);
     showNext(); restartWatchIfActive();
-    document.getElementById("stStatus").textContent = "SIGNAL ACQUIRED";
-    var trReady = (typeof APP_TRANSLATIONS !== "undefined" && APP_TRANSLATIONS[settings.appLanguage]) || { ready:"READY" };
-    document.getElementById("stReady").textContent = trReady.ready;
+    setStStatusKey("val_acquired");
+    setStReadyKey("val_ready");
     updateSignalRing();
     addLog("STS_RNGV12_LOCKED" + " · " + queue.length + " SIGNALS · " + getWatchRefreshMs() + "ms","ok");
     speak("Chain armed. " + queue.length + (queue.length === 1 ? " signal" : " signals") + ". Signal 1 at " + spokenTime(pending.at) + ", target " + spokenMult(pending.mult) + " times." + (pending.jp ? " Jackpot." : ""), { urgent:true });
@@ -4466,12 +4631,12 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var multEl = document.getElementById("mult");
     var phaseEl = document.getElementById("phase");
     if(!pending) {
-      document.getElementById("nextLine").textContent = "Chain done — generate again";
+      setNextKey("msg_chain_done");
       document.getElementById("stCrash").textContent = "—";
       document.getElementById("radarCountdown").textContent = "--:--";
       if (radarEl) radarEl.classList.remove("run", "jp");
       if (multEl) { multEl.className = "mult"; multEl.textContent = "--.--x"; }
-      if (phaseEl) phaseEl.textContent = "STANDBY";
+      if (phaseEl) setPhaseKey("ph_standby");
       updateSignalRing();
       return;
     }
@@ -4490,9 +4655,9 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       multEl.textContent = pending.mult.toFixed(2) + "x";
     }
     if (phaseEl && !running) {
-      phaseEl.textContent = pending.jp ? "JACKPOT READY" : (isScanning ? "SCANNING" : "RESULT");
+      setPhaseKey(pending.jp ? "ph_jackpot" : (isScanning ? "ph_scanning" : "ph_result"));
     }
-    document.getElementById("nextLine").textContent = "SIGNAL " + (pending.signalNo || (qi + 1)) + " • (+" + pending.add + "m) • " + left + " left";
+    setNextKey("msg_signal_tpl", { n: (pending.signalNo || (qi + 1)), add: pending.add, left: left });
     updateRadarCountdown();
     updateSignalRing();
   }
@@ -4546,7 +4711,9 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
           if (radarEl.classList.contains("jp") !== !!item.jp) radarEl.classList.toggle("jp", !!item.jp);
         }
         if (phaseEl && !running) {
-          var nextPhase = item.jp ? "JACKPOT READY" : (inScanWindow ? "SCANNING" : "RESULT");
+          var nextPhaseKey = item.jp ? "ph_jackpot" : (inScanWindow ? "ph_scanning" : "ph_result");
+          var nextPhase = tr(nextPhaseKey);
+          uiPhaseKey = nextPhaseKey;
           if (phaseEl.textContent !== nextPhase) phaseEl.textContent = nextPhase;
         }
         // T-10s: pre-signal warning (once per signal), spoken countdown (10..1), and ping each second
@@ -4588,12 +4755,12 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         if (item.jp && settings.jackpotAlarmEnabled) {
           if (settings.jackpotFanfareEnabled) [523,659,784,1047,1319,1568].forEach(function(f,i){ tone(f,.28,"square",.1,i*.12); });
           vibrate([120,60,120,60,240]);
-          showNotification("JACKPOT SIGNAL", item.mult.toFixed(2) + "x · " + formatScheduledTime(item.at));
+          showNotification(tr("notif_jp_title"), item.mult.toFixed(2) + "x · " + formatScheduledTime(item.at));
           speak("Jackpot. Signal " + (item.signalNo || qi + 1) + " now. Target " + spokenMult(item.mult) + " times.", { urgent:true });
         } else {
           if (settings.radarChimesEnabled) tone(1320, .2, "sine", .1, 0);
           vibrate(60);
-          showNotification("Scheduled Signal Time", item.mult.toFixed(2) + "x · " + formatScheduledTime(item.at));
+          showNotification(tr("notif_sig_title"), item.mult.toFixed(2) + "x · " + formatScheduledTime(item.at));
           speak("Signal " + (item.signalNo || qi + 1) + " now. Target " + spokenMult(item.mult) + " times.", { urgent:true });
         }
       } else {
@@ -4627,8 +4794,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   window.manualNext = function() {
     if (running) return;
     if (patternHold) {
-      document.getElementById("phase").textContent = "WAIT · PATTERN AHEAD";
-      document.getElementById("nextLine").textContent = "STOP PLAYING until another pink comes";
+      setPhaseKey("ph_wait_pattern");
+      setNextKey("msg_stop_pink");
       updateSignalRing();
       return;
     }
@@ -4644,9 +4811,9 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var statusEl = document.getElementById("stStatus");
     var nextLineEl = document.getElementById("nextLine");
     if (radarEl) { radarEl.classList.remove("jp"); radarEl.classList.add("run"); }
-    if (phaseEl) phaseEl.textContent = "SCANNING";
-    if (!pending && statusEl) statusEl.textContent = "SCANNING";
-    if (!pending && nextLineEl) nextLineEl.textContent = "INSTANT SCAN · sampling quick multiplier...";
+    if (phaseEl) setPhaseKey("ph_scanning");
+    if (!pending && statusEl) setStStatusKey("val_scanning");
+    if (!pending && nextLineEl) setNextKey("msg_instant_scan");
     updateSignalRing();
     if (settings.radarChimesEnabled) tone(660, .06, "sine", .06, 0);
     vibrate(25);
@@ -4676,9 +4843,9 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
         multEl.className = "mult " + aviatorTierClass(target) + " up";
         multEl.textContent = target.toFixed(2) + "x";
       }
-      if (phaseEl) phaseEl.textContent = "RESULT";
-      if (!pending && statusEl) statusEl.textContent = "QUICK RESULT";
-      if (!pending && nextLineEl) nextLineEl.textContent = "INSTANT PREDICTION · " + target.toFixed(2) + "x";
+      if (phaseEl) setPhaseKey("ph_result");
+      if (!pending && statusEl) setStStatusKey("val_quick");
+      if (!pending && nextLineEl) setNextKey("msg_instant_pred", { m: target.toFixed(2) + "x" });
       addRound(Date.now(), target, "pred");
       updateSignalRing();
       addLog("QUICK_PREDICTION · " + target.toFixed(2) + "x", "ok");
@@ -4715,8 +4882,8 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     var rawRec = String(document.getElementById("recMult").value || "").trim();
     var v = rawRec ? Number(normalizeMultiplierText(rawRec)) : NaN;
     if(!Number.isFinite(v) || v < 1 || v > 999999.99) {
-      document.getElementById("phase").textContent = "ENTER RECOVERY";
-      document.getElementById("nextLine").textContent = "Enter recovery multiplier (1.00x–999,999.99x)";
+      setPhaseKey("ph_enter_rec");
+      setNextKey("msg_enter_valid_rec");
       updateSignalRing();
       return;
     }
@@ -4724,12 +4891,12 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     saveSignalSchedule();
     if(watch) { clearInterval(watch); watch=null; }
     document.getElementById("radar").classList.add("jp");
-    document.getElementById("phase").textContent = "WAIT · PATTERN AHEAD";
+    setPhaseKey("ph_wait_pattern");
     var multEl = document.getElementById("mult");
     if (multEl) { multEl.className = "mult"; multEl.textContent = "STOP"; }
-    document.getElementById("stStatus").textContent = "HOLD";
-    document.getElementById("stReady").textContent = "STOP";
-    document.getElementById("nextLine").textContent = "STOP PLAYING till another pink comes";
+    setStStatusKey("val_hold");
+    setStReadyKey("val_stop");
+    setNextKey("msg_stop_pink");
     updateRadarCountdown();
     updateSignalRing();
     addLog(isRecoveryMult(v) ? "RECOVERY_CONFIRMED · PATTERN_AHEAD" : "RECOVERY_SET · PATTERN_AHEAD", "warn");
@@ -4752,12 +4919,12 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
     }
     var el = document.getElementById("power"), m = d.getMinutes();
     var isPowerMin = POWER.indexOf(m) >= 0;
-    var pKey = isPowerMin ? ("on|" + m) : "off";
+    var pKey = isPowerMin ? ("on|" + m + "|" + curLang()) : ("off|" + curLang());
     if (el && lastPowerKey !== pKey) {
       lastPowerKey = pKey;
       if (isPowerMin) {
         el.className = "power on";
-        el.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg> <span>BLUE TRAIN · :'+pad(m)+' · be careful</span>';
+        el.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg> <span>' + esc(tr("msg_blue_train", { m: pad(m) })) + '</span>';
       } else {
         el.className = "power";
         el.innerHTML = "";
@@ -4767,7 +4934,7 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
       warnedMinutes[m] = true;
       if(settings.radarChimesEnabled) tone(880,.3,"square",.1,0);
       vibrate([60,40,60]); speak("Blue train. Minute " + m + ". Be careful.");
-      showNotification("Blue Train Alert", "Minute :"+pad(m)+" — caution");
+      showNotification(tr("notif_bt_title"), tr("notif_bt_body", { m: pad(m) }));
       addLog("BLUE_TRAIN · :"+pad(m), "warn");
     }
     updateSignalRing();
@@ -4811,12 +4978,26 @@ var id=s&&s.themePaletteId;if(typeof id==="string"&&/^[a-z]{3,12}$/.test(id))doc
   pollNetworkStatus();
   updateSignalRing();
   updateBackupStatusUI();
-  addLog("System initialized · V12RNG", "ok");
+  addLog("System initialized · RNGV12", "ok");
   addLog("STABILITY_MONITOR · LOCAL_ACTIVE", "ok");
   
+  if (settings.soundEnabled && settings.cosmicAudioEnabled !== false) {
+    var startCosmicOnGesture = function() {
+      if (settings.soundEnabled && settings.cosmicAudioEnabled !== false && window.startCosmicAudio) {
+        window.startCosmicAudio();
+      }
+      document.removeEventListener("pointerdown", startCosmicOnGesture);
+      document.removeEventListener("keydown", startCosmicOnGesture);
+    };
+    document.addEventListener("pointerdown", startCosmicOnGesture, { passive: true });
+    document.addEventListener("keydown", startCosmicOnGesture, { passive: true });
+  }
+  window.setAppLanguage(curLang());
+
   setTimeout(function() {
     initSettingsUI();
     checkAuthGate();
+    window.setAppLanguage(curLang());
   }, 100);
 })();
 </script>
