@@ -1493,7 +1493,6 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
       <div class="voice-block">
         <div class="voice-label"><span data-i18n="lbl_voice">VOICE</span> <span id="voiceCount" class="voice-count"></span></div>
         <select class="voice-select" id="voiceSelect" onchange="onVoiceChange(this.value)" aria-label="Voice"></select>
-        <div class="t-sub" id="voiceStatus" style="margin-top:6px;"></div>
       </div>
 
       <div class="voice-block">
@@ -1673,7 +1672,7 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
         </div>
         <label class="switch"><input type="checkbox" data-setting="autoBackupEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
-      <div class="backup-status-box" id="backupStatusText" data-i18n="bak_checking">Checking local backup status...</div>
+      <div class="backup-status-box" id="backupStatusText" data-i18n="bak_checking">Checking...</div>
       <div class="btn-row">
         <button class="btn-outline" type="button" onclick="triggerAutoBackupNow('manual')" data-i18n="btn_backup_now">BACKUP NOW</button>
         <button class="btn-outline" type="button" onclick="restoreFromBackup()" data-i18n="btn_restore_json">RESTORE JSON</button>
@@ -1798,9 +1797,9 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
           <li><b>2 · Live clock:</b> Signals fire against this clock, so keep your phone time accurate.</li>
           <li><b>3 · Orbital gauge &amp; Signal % Strength:</b> Shows current multiplier, phase, and the colored Signal % strength indicator. The gauge is painted in your selected theme colours.</li>
           <li><b>4 · Status boxes:</b> SYSTEM (IDLE / SIGNAL ACQUIRED / HOLD), NEXT (time of next signal), PREVIOUS (below NEXT — keeps updating with recorded crash times and completed signal times), UPDATE (READY / STOP).</li>
-          <li><b>5 · GET PREDICTION, Inputs 1–3 &amp; Action Buttons:</b> <b>GET PREDICTION</b> runs a quick standalone scan (2.00x–9.00x) and adds it to the round strip without changing your inputs or scheduled chain. Inputs 1–3 hold Crash time (HH:MM:SS), multiplier and recovery value for <b>GENERATE SIGNAL</b> (locks the selected +2, +4, +5, +7, +9 and +10 minute signals with a T-10s countdown) and <b>ARM RECOVERY</b>.</li>
+          <li><b>5 · GET PREDICTION, Inputs 1–3 &amp; Action Buttons:</b> <b>GET PREDICTION</b> runs a quick standalone scan (2.00x–9.00x, 1.9s animation) and adds it to the round strip without overwriting your scheduled chain. Inputs 1–3 hold Crash time (HH:MM:SS), multiplier and recovery value for <b>GENERATE SIGNAL</b> (calculates minute step <code>S = SUM(DIGITS(FLOOR(M)))</code> and schedules 1–6 signals at <code>T(n) = T(0) + (S × n)</code> minutes with T-10s countdown) and <b>ARM RECOVERY</b>.</li>
         </ul>
-        <div class="fg-box b-em"><div class="t">STS_RNGV12 · six fixed intervals</div><p><b>1 · Intervals:</b> the engine always uses the six fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. <b>2 · Seconds category:</b> recorded seconds 01–20 select random seconds 01–20; 21–40 select 21–40; 41–59 select 41–59. Each signal gets its own seeded random second in the original category. <b>3 · Deterministic seed:</b> recorded time + multiplier + <code>RNGV12</code>, hashed with FNV-1a and consumed by the configured LCG random generator. <b>4 · Multiplier paths:</b> Purple 2–9x for crash multipliers 5.00x to below 10.00x; Boost A 30–70x for anchors 10/14/16 at intervals +5, +7, +9 and +10; Boost B 78–151x for anchors 11/17/23 at +7, +9 and +10; otherwise 10–20x.</p></div>
+        <div class="fg-box b-em"><div class="t">STS_RNGV12 · minute-step engine</div><p><b>1 · Minute step &amp; intervals:</b> extract the integer digits of multiplier <code>M</code> and sum them: <code>S = SUM(DIGITS(FLOOR(M)))</code>. For signal number <code>n = 1..6</code> (selected in Settings), each target is scheduled at <code>T(n) = T(0) + (S × n)</code> minutes. <b>2 · Seconds category:</b> recorded seconds 01–20 select random seconds 01–20; 21–40 select 21–40; 41–59 select 41–59. Each signal gets its own seeded random second in that category. <b>3 · Deterministic seed:</b> recorded time + multiplier + <code>RNGV12</code>, hashed with FNV-1a (2166136261 / 16777619) and stepped via 32-bit LCG. <b>4 · Multiplier paths:</b> Purple 2.00x–9.00x for crash multipliers 5.00x to below 10.00x; Boost A 30x–70x for anchors 10/14/16 at intervals 5, 7, 9, 10m; Boost B 78x–151x for anchors 11/17/23 at intervals 7, 9, 10m; otherwise Standard 10x–20x (upper bounds exclusive).</p></div>
         <div class="fg-box b-bl"><div class="t">SHA-256 &amp; HMAC-SHA-256</div><p>The fingerprint above GET PREDICTION is the full 64-character SHA-256 of the engine, crash time, multiplier and signal schedule. The HMAC tag (Settings) uses a secret key held in the Android Keystore, never visible to the app code. They identify and authenticate signal data; they do not predict Aviator results.</p></div>
         <div class="fg-box b-am"><div class="t">Blue Train banner</div><p>On caution minutes a pulsing blue banner appears above the gauge: <i>BLUE TRAIN · :MM · be careful</i>.</p></div>
       </div>
@@ -1837,20 +1836,20 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
       <div class="fg-body">
         <div class="fg-kicker" data-i18n="fg_p5_k">A clean session</div>
         <div class="fg-h1" data-i18n="fg_p5_h">From crash to countdown in six steps</div>
-        <div class="fg-box b-bl"><div class="t">STS RNGV12 · One engine, six fixed intervals</div><p>The engine creates up to six signals at the fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. The original recorded seconds determine the category range; a seeded random second is generated separately for each signal.</p></div>
+        <div class="fg-box b-bl"><div class="t">STS RNGV12 · Minute-Step Calculation</div><p>Add the integer digits of your crash multiplier: <code>S = SUM(DIGITS(FLOOR(M)))</code>. Each selected signal <code>n</code> (1–6 in Settings) schedules at <code>T(0) + (S × n)</code> minutes (e.g., 9.39x &rarr; +9, +18, +27, +36, +45, +54m; 1809.00x &rarr; step 18m). The original recorded seconds choose category 01–20, 21–40 or 41–59, and a seeded random second is generated separately for each signal.</p></div>
         <table class="fg-table">
           <tr><th>#</th><th>Step</th><th>What to do</th></tr>
           <tr><td><span class="fg-pill p-em">1</span></td><td><b>Set limits</b></td><td>Decide budget and time limit before opening the game.</td></tr>
           <tr><td><span class="fg-pill p-bl">2</span></td><td><b>Note a crash</b></td><td>Note its exact time (HH:MM:SS) and multiplier.</td></tr>
           <tr><td><span class="fg-pill p-am">3</span></td><td><b>Enter quickly</b></td><td>Type time in input 1 &amp; multiplier in input 2 soon after crash.</td></tr>
           <tr><td><span class="fg-pill p-pu">4</span></td><td><b>Recovery</b></td><td>Optional: type recovery value in input 3.</td></tr>
-          <tr><td><span class="fg-pill p-em">5</span></td><td><b>Generate</b></td><td>Tap <b>GENERATE SIGNAL</b>. The fixed intervals (the first N you chose in Settings) lock into the timed queue (separate from <b>GET PREDICTION</b>).</td></tr>
+          <tr><td><span class="fg-pill p-em">5</span></td><td><b>Generate</b></td><td>Tap <b>GENERATE SIGNAL</b>. Past timestamps are discarded and remaining signals (1–6 selected in Settings) sort chronologically into the queue (separate from <b>GET PREDICTION</b>).</td></tr>
           <tr><td><span class="fg-pill p-rd">6</span></td><td><b>Follow</b></td><td>Watch NEXT, PREVIOUS, Signal % strength, sounds, vibration and voice.</td></tr>
         </table>
         <div class="fg-h2"><span class="fg-num"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span>Signal chain timeline</div>
         <div class="fg-tl">
-          <div><b style="color:#06151c">Crash</b>input</div>
-          <div><b style="color:#2f8bca">+2m, +4m</b>sig 1–2</div><div><b style="color:#b36b00">+5m, +7m</b>sig 3–4</div><div><b style="color:#007a45">+9m, +10m</b>sig 5–6</div>
+          <div><b style="color:#06151c">Crash</b>T(0)</div>
+          <div><b style="color:#2f8bca">+S, +2S</b>sig 1–2</div><div><b style="color:#b36b00">+3S, +4S</b>sig 3–4</div><div><b style="color:#007a45">+5S, +6S</b>sig 5–6</div>
         </div>
         <div class="fg-box b-rd"><div class="t">Common mistake: old crash times</div><p>Enter the crash time as it happened. A time more than 2 minutes ahead of your clock is read as yesterday's crash (for example just after midnight), and signals that have already passed are dropped, never pushed forward a day.</p></div>
       </div>
@@ -1865,11 +1864,11 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
         <table class="fg-table">
           <tr><th>Tier</th><th>Your multiplier</th><th>Applies to</th><th>Range</th></tr>
           <tr><td><span class="fg-pill p-em">STANDARD</span></td><td>Other values (&lt;5.00x or &ge;10.00x non-boost)</td><td>All signals</td><td><b>10x – 20x</b></td></tr>
-          <tr><td><span class="fg-pill p-pu">PURPLE PATH</span></td><td>5.00x to below 10.00x</td><td>All signals</td><td><b>2x – 9x</b></td></tr>
-          <tr><td><span class="fg-pill p-bl">BOOST A</span></td><td>Within &lt;0.4 of 10, 14 or 16</td><td>+5, +7, +9, +10m</td><td><b>30x – 70x</b></td></tr>
-          <tr><td><span class="fg-pill p-am">BOOST B</span></td><td>Within &lt;0.4 of 11, 17 or 23</td><td>+7, +9, +10m</td><td><b>78x – 151x</b></td></tr>
+          <tr><td><span class="fg-pill p-pu">PURPLE PATH</span></td><td>5.00x to below 10.00x</td><td>All signals</td><td><b>2.00x – 9.00x</b></td></tr>
+          <tr><td><span class="fg-pill p-bl">BOOST A</span></td><td>ABS(M − 10/14/16) &lt; 0.4</td><td>5, 7, 9, 10m</td><td><b>30x – 70x</b></td></tr>
+          <tr><td><span class="fg-pill p-am">BOOST B</span></td><td>ABS(M − 11/17/23) &lt; 0.4</td><td>7, 9, 10m</td><td><b>78x – 151x</b></td></tr>
         </table>
-        <div class="fg-box b-bl"><div class="t">Live Signal Refresh Tuning</div><p>Use <b>Live Signal Refresh Tuning</b> in Settings to control live polling refresh speed (50ms–500ms). Boost A and Boost B match multipliers strictly within &lt;0.4 tolerance.</p></div>
+        <div class="fg-box b-bl"><div class="t">Animation Duration &amp; Tuning</div><p>Target animation durations: below 20x = <b>3.5s</b> · 20x–49.99x = <b>7s</b> · 50x+ = <b>12s</b> (<b>GET PREDICTION</b>: 2.00x–9.00x in <b>1.9s</b>). Upper multiplier boundaries are exclusive. Use Settings &rarr; Live Signal Refresh Tuning (50ms–500ms) for polling rate.</p></div>
       </div>
     </div>
 
@@ -1960,15 +1959,15 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
         <div class="fg-cheat">
           <div class="ch">QUICK REFERENCE · CUT-OUT CARD</div>
           <div class="cb">
-            <div><b>Intervals</b><br>+2 · +4 · +5 · +7 · +9 · +10 min</div>
-            <div><b>Purple path</b><br>5.00x to &lt;10.00x → 2x – 9x</div>
-            <div><b>Standard targets</b><br>10x – 20x (other / non-boost)</div>
-            <div><b>Boost A</b><br>10 / 14 / 16x (&lt;0.4) → 30 – 70x</div>
-            <div><b>Boost B</b><br>11 / 17 / 23x (&lt;0.4) → 78 – 151x</div>
-            <div><b>Signal % strength</b><br>Green ≥70% · Amber 40–69% · Red &lt;40%</div>
+            <div><b>Minute step &amp; T(n)</b><br>S = SUM(DIGITS(FLOOR(M))) · T(0) + (S × n) min (n = 1–6)</div>
+            <div><b>Purple path</b><br>5.00x to &lt;10.00x → 2.00x – 9.00x (excl.)</div>
+            <div><b>Standard targets</b><br>10x – 20x (other / non-boost, excl.)</div>
+            <div><b>Boost A</b><br>10 / 14 / 16x (&lt;0.4) at 5/7/9/10m → 30 – 70x</div>
+            <div><b>Boost B</b><br>11 / 17 / 23x (&lt;0.4) at 7/9/10m → 78 – 151x</div>
+            <div><b>Signal % strength</b><br>Clamped 5%–99% (Green ≥70% · Amber 40–69% · Red &lt;40%)</div>
             <div><b>Recovery hold</b><br>~4x · .xx · .01/.10 · mirror</div>
             <div><b>Blue Train</b><br>:01 :03 :06 :08 (+10m)</div>
-            <div><b>Countdown &amp; Voice</b><br>T-10s warning · Spoken 10s–1s · Pings</div>
+            <div><b>Animation &amp; Quick Scan</b><br>&lt;20x: 3.5s · 20–49.99x: 7s · ≥50x: 12s · Quick: 1.9s</div>
             <div><b>NEXT &amp; PREVIOUS</b><br>Live next target + previous crash history</div>
             <div><b>Notes &amp; Export</b><br>Swipe clear · JSON backup · TXT/JSON export</div>
           </div>
@@ -1982,17 +1981,17 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
       <div class="fg-body">
         <div class="fg-kicker" data-i18n="fg_p12_k">A · Shared references</div>
         <div class="fg-h1" data-i18n="fg_p12_h">Application-wide strategy notes</div>
-        <div class="fg-box b-bl"><div class="t">How to read this chapter</div><p>STS RNGV12 is the sole active calculation engine. The six fixed intervals, seeded seconds, multiplier paths and deterministic random generator are documented in the engine section.</p></div>
+        <div class="fg-box b-bl"><div class="t">How to read this chapter</div><p>STS RNGV12 is the sole active calculation engine. Minute-step scheduling (<code>S = SUM(DIGITS(FLOOR(M)))</code>), seeded seconds, multiplier paths and the deterministic LCG generator are documented in the engine section.</p></div>
         <table class="fg-table">
           <tr><th>Reference</th><th>Values</th></tr>
-          <tr><td><span class="fg-pill p-bl">Permitted intervals</span></td><td><code>[2, 4, 5, 7, 9, 10]</code> minutes (fixed). Number of signals (Settings): 1–6, the first N of these offsets.</td></tr>
+          <tr><td><span class="fg-pill p-bl">Minute-step formula</span></td><td><code>S = SUM(DIGITS(FLOOR(M)))</code>; <code>T(n) = T(0) + (S × n)</code> minutes for <code>n = 1..6</code> (Settings: 1–6 signals).</td></tr>
           <tr><td><span class="fg-pill p-am">Power minutes</span></td><td>Power minute numbers are <code>3</code> and <code>8</code>: the minute of the occurred crash time ends in 3 or 8, or its tens digit is 3 (the last or second-last digit of the minutes). Power minutes bring <b>Jackpots</b> and <b>Recovery</b>.</td></tr>
           <tr><td><span class="fg-pill p-em">Jackpot minutes</span></td><td>Jackpot minute numbers are <code>4</code>, <code>7</code> and <code>9</code>: the last or second-last digit of the minutes in the occurred crash time. A generated multiplier of <code>20x</code> or higher is classified as a jackpot signal.</td></tr>
           <tr><td><span class="fg-pill p-pu">Recovery numbers</span></td><td>Multipliers with the same digits after the decimal point, or the same digits on both sides of it: <code>3.44</code> · <code>1.66</code> · <code>2.00</code> · <code>8.08</code> · <code>9.09</code> and so forth. These are the ones that result in the <b>Blue Train</b>.</td></tr>
         </table>
         <div class="fg-box b-em"><div class="t">Seconds categories (shared reference)</div><p>Category 1 = <b>01–20</b> → seeded random second 01–20 · Category 2 = <b>21–40</b> → seeded random second 21–40 · Category 3 = <b>41–59</b> → seeded random second 41–59. Read the original recorded crash seconds once to select the category; each signal receives its own deterministic random second inside that category.</p></div>
-        <div class="fg-box b-am"><div class="t">Example · 08:21:23</div><p>Seconds 23 select Category 2 (21–40). Each selected interval receives an individual seeded random second from that range.</p></div>
-        <div class="fg-box b-pu"><div class="t">How this guide is organised</div><p><b>A &middot; Application-wide notes</b> (this chapter) &middot; <b>B &middot; Engine-specific calculations</b> (input processing, interval formula, multiplier calculation, signal times, sequence, validation) &middot; <b>C &middot; Application features</b> (Radar, Blue Train, countdown, history, Settings, Picture-in-Picture). No formula is invented outside what each engine documents.</p></div>
+        <div class="fg-box b-am"><div class="t">Example · 08:21:23 (9.39x &amp; 1809.00x)</div><p>Seconds 23 select Category 2 (21–40). With <b>9.39x</b>, <code>S = 9</code> (+9, +18, +27, +36, +45, +54 min). With <b>1809.00x</b>, <code>1+8+0+9 = 18</code> min per step.</p></div>
+        <div class="fg-box b-pu"><div class="t">How this guide is organised</div><p><b>A &middot; Application-wide notes</b> (this chapter) &middot; <b>B &middot; Engine-specific calculations</b> (input processing, minute-step formula, multiplier calculation, signal times, sequence, validation) &middot; <b>C &middot; Application features</b> (Radar, Blue Train, countdown, history, Settings, Picture-in-Picture).</p></div>
       </div>
     </div>
 
@@ -3944,9 +3943,6 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
   var STS_RNGV12_CONFIG = Object.freeze({
     application:"STS AVIATOR PREDICTOR", engine:"STS", version:"RNGV12", engineCode:"STS_RNGV12", strategy:"STS", deterministic:true
   });
-  var STS_RNGV12_INTERVALS = [
-    {add:2,lo:10,hi:20},{add:4,lo:10,hi:20},{add:5,lo:10,hi:20},{add:7,lo:10,hi:20},{add:9,lo:10,hi:20},{add:10,lo:10,hi:20}
-  ];
   var STS_RNGV12_POWER_MINUTES = [1,11,21,31,41,51,6,16,26,36,46,56,3,13,23,33,43,53,8,18,28,38,48,58];
   POWER = STS_RNGV12_POWER_MINUTES.slice();
   var STS_RNGV12_MULTIPLIERS = {
@@ -3963,6 +3959,26 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
     var h=Number(a[0]),m=Number(a[1]),s=Number(a[2]);
     if(!Number.isInteger(h)||!Number.isInteger(m)||!Number.isInteger(s)||h<0||h>23||m<0||m>59||s<0||s>59) throw new Error("Recorded time is outside valid limits.");
     return {hours:h,minutes:m,seconds:s};
+  }
+  function stsRngV12MinuteStep(crashMultiplier){
+    var whole=Math.floor(Math.abs(Number(crashMultiplier)));
+    if(!Number.isFinite(whole)||whole<1) return 1;
+    var digits=String(whole),sum=0;
+    for(var i=0;i<digits.length;i++){
+      var d=digits.charCodeAt(i)-48;
+      if(d>=0&&d<=9) sum+=d;
+    }
+    return sum>0?sum:1;
+  }
+  function stsRngV12IntervalsFor(crashMultiplier,signalCount){
+    var maxSignals=6;
+    var count=signalCount===undefined||signalCount===null?maxSignals:Math.floor(Number(signalCount));
+    if(!Number.isFinite(count)||count<1||count>maxSignals) throw new Error("Number of signals must be 1 to "+maxSignals+".");
+    var step=stsRngV12MinuteStep(crashMultiplier),out=[];
+    for(var n=1;n<=count;n++){
+      out.push({signalNumber:n,add:step*n,lo:STS_RNGV12_MULTIPLIERS.default.min,hi:STS_RNGV12_MULTIPLIERS.default.max});
+    }
+    return out;
   }
   function stsRngV12Seed(h,m,s,mult){return stsRngV12Pad(h)+":"+stsRngV12Pad(m)+":"+stsRngV12Pad(s)+"|"+String(mult)+"|RNGV12";}
   function stsRngV12Hash(str){var h=2166136261>>>0;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
@@ -3990,27 +4006,25 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
   function stsRngV12GenerateChain(recordedTime,crashMultiplier,currentDate,signalCount){
     var parsed=stsRngV12ParseTime(recordedTime),today=currentDate||new Date();
     if(!Number.isFinite(crashMultiplier)||crashMultiplier<1) throw new Error("Crash multiplier must be at least 1.00x.");
-    var total=STS_RNGV12_INTERVALS.length;
-    var count=signalCount===undefined||signalCount===null?total:Math.floor(Number(signalCount));
-    if(!Number.isFinite(count)||count<1||count>total) throw new Error("Number of signals must be 1 to "+total+".");
-    var selectedIntervals=STS_RNGV12_INTERVALS.slice(0,count);
+    var minuteStep=stsRngV12MinuteStep(crashMultiplier);
+    var selectedIntervals=stsRngV12IntervalsFor(crashMultiplier,signalCount);
     var base=new Date(today.getFullYear(),today.getMonth(),today.getDate(),parsed.hours,parsed.minutes,parsed.seconds,0);
     var seedText=stsRngV12Seed(parsed.hours,parsed.minutes,parsed.seconds,crashMultiplier);
     var seed=stsRngV12Hash(seedText),random=stsRngV12MakeRng(seed),band=stsRngV12SecBand(parsed.seconds),predictions=[];
     selectedIntervals.forEach(function(interval){
       var at=stsRngV12PredictionTime(base,interval,band,random);
       var multiplier=stsRngV12PickMultiplier(crashMultiplier,interval,random);
-      predictions.push({engine:STS_RNGV12_CONFIG.engineCode,version:STS_RNGV12_CONFIG.version,interval:interval.add,offset:interval.add,time:stsRngV12FormatTime(at),timestamp:at.getTime(),multiplier:multiplier,secondsCategory:band+1});
+      predictions.push({engine:STS_RNGV12_CONFIG.engineCode,version:STS_RNGV12_CONFIG.version,signalNumber:interval.signalNumber,minuteStep:minuteStep,interval:interval.add,offset:interval.add,time:stsRngV12FormatTime(at),timestamp:at.getTime(),multiplier:multiplier,secondsCategory:band+1});
     });
     predictions.sort(function(a,b){return a.timestamp-b.timestamp;});
-    return {engine:STS_RNGV12_CONFIG.engine,version:STS_RNGV12_CONFIG.version,recordedTime:recordedTime,crashMultiplier:crashMultiplier,seed:seed,secondsCategory:band+1,intervals:selectedIntervals.map(function(x){return x.add;}),predictions:predictions};
+    return {engine:STS_RNGV12_CONFIG.engine,version:STS_RNGV12_CONFIG.version,recordedTime:recordedTime,crashMultiplier:crashMultiplier,minuteStep:minuteStep,seed:seed,secondsCategory:band+1,intervals:selectedIntervals.map(function(x){return x.add;}),predictions:predictions};
   }
   window.RUN_STS_RNGV12=function(recordedTime,crashMultiplier,currentDate,signalCount){
     var result=stsRngV12GenerateChain(recordedTime,Number(crashMultiplier),currentDate||new Date(),signalCount);
     return {status:"SUCCESS",engine:STS_RNGV12_CONFIG.engineCode,version:STS_RNGV12_CONFIG.version,result:result};
   };
-  window.STS_RNGV12={config:STS_RNGV12_CONFIG,intervals:STS_RNGV12_INTERVALS,powerMinutes:STS_RNGV12_POWER_MINUTES,generate:window.RUN_STS_RNGV12,getAnimationDuration:stsRngV12AnimationDuration,calculateAnimationValue:stsRngV12AnimationValue,isInsideSignalWindow:stsRngV12InsideSignalWindow};
-  window.GET_STS_RNGV12_INFO=function(){var active=STS_RNGV12_INTERVALS;return {application:STS_RNGV12_CONFIG.application,engine:STS_RNGV12_CONFIG.engine,version:STS_RNGV12_CONFIG.version,engineCode:STS_RNGV12_CONFIG.engineCode,intervals:active.map(function(x){return x.add;}),intervalCount:active.length,secondsCategories:["01–20","21–40","41–59"],powerMinutes:STS_RNGV12_POWER_MINUTES.slice()};};
+  window.STS_RNGV12={config:STS_RNGV12_CONFIG,getMinuteStep:stsRngV12MinuteStep,getIntervals:stsRngV12IntervalsFor,powerMinutes:STS_RNGV12_POWER_MINUTES,generate:window.RUN_STS_RNGV12,getAnimationDuration:stsRngV12AnimationDuration,calculateAnimationValue:stsRngV12AnimationValue,isInsideSignalWindow:stsRngV12InsideSignalWindow};
+  window.GET_STS_RNGV12_INFO=function(crashMultiplier){var step=stsRngV12MinuteStep(crashMultiplier||1),active=stsRngV12IntervalsFor(crashMultiplier||1,6);return {application:STS_RNGV12_CONFIG.application,engine:STS_RNGV12_CONFIG.engine,version:STS_RNGV12_CONFIG.version,engineCode:STS_RNGV12_CONFIG.engineCode,minuteStep:step,formula:"T(n) = T(0) + (S * n), S = SUM(DIGITS(FLOOR(M)))",intervals:active.map(function(x){return x.add;}),intervalCount:active.length,secondsCategories:["01–20","21–40","41–59"],powerMinutes:STS_RNGV12_POWER_MINUTES.slice()};};
 
   // ============================================================
   // PREDICTION ENGINE
@@ -4583,15 +4597,17 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
     queue=[]; preSignalFired={};
     addLog("VERIFYING_AVIATOR_CRASH · STS_RNGV12");
     rng = stsRngV12MakeRng(rngv12.result.seed);
-    rngv12.result.predictions.forEach(function(signal){
+    rngv12.result.predictions.forEach(function(signal, idx){
       var signalAt=new Date(signal.timestamp);
-      addLog("STS_RNGV12_SIG"+(queue.length+1)+" · CAT"+signal.secondsCategory+" · +"+signal.offset+"m · "+signal.time,"ok");
-      queue.push({at:signalAt,mult:signal.multiplier,add:signal.offset,jp:signal.multiplier>=20,signalNo:queue.length,label:signal.time+" (+"+signal.offset+"m)"});
+      var sNo=signal.signalNumber || (idx + 1);
+      addLog("STS_RNGV12_SIG"+sNo+" · CAT"+signal.secondsCategory+" · +"+signal.offset+"m · "+signal.time,"ok");
+      queue.push({at:signalAt,mult:signal.multiplier,add:signal.offset,jp:signal.multiplier>=20,signalNo:sNo,label:signal.time+" (+"+signal.offset+"m)"});
     });
-    addLog("STS_RNGV12_LOCKED · SEED "+rngv12.result.seed+" · "+rngv12.result.predictions.length+" SIGNALS · CATEGORY "+rngv12.result.secondsCategory,"ok");
+    addLog("STS_RNGV12_LOCKED · STEP "+rngv12.result.minuteStep+"m · SEED "+rngv12.result.seed+" · "+rngv12.result.predictions.length+" SIGNALS · CATEGORY "+rngv12.result.secondsCategory,"ok");
 
+    var nowEpoch = Date.now();
+    queue = queue.filter(function(item){ return item.at.getTime() > nowEpoch; });
     queue.sort(function(a,b){ return a.at - b.at; });
-    queue = queue.filter(function(item){ return item.at.getTime() > Date.now(); });
     qi=0; pending=queue.length ? queue[0] : null; patternHold=false;
     if (!pending) {
       if(watch) { clearInterval(watch); watch = null; }

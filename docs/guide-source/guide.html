@@ -130,8 +130,8 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
       <tr><th>Pages</th><th>Topic</th><th>Highlights</th></tr>
       <tr><td><span class="pill p-em">Page 3</span></td><td><b>Home Screen</b></td><td>Black-backed header icon, Wi-Fi/cell bars, gauge, NEXT &amp; PREVIOUS, inputs 1–3, SHA-256</td></tr>
       <tr><td><span class="pill p-bl">Page 4</span></td><td><b>Reading the Gauge</b></td><td>Phases, Signal % (Green/Amber/Red), T-10s countdown &amp; spoken 10s–1s</td></tr>
-      <tr><td><span class="pill p-am">Page 5</span></td><td><b>Step by Step</b></td><td>Only +2, +4, +5, +7, +9, +10m (six fixed intervals)</td></tr>
-      <tr><td><span class="pill p-pu">Page 6</span></td><td><b>Target Tiers</b></td><td>Standard, Purple 2.00x–9.99x, Boost A/B, Tuning</td></tr>
+      <tr><td><span class="pill p-am">Page 5</span></td><td><b>Step by Step</b></td><td>Minute-step <code>S = SUM(DIGITS(FLOOR(M)))</code>, <code>T(n) = T(0) + (S &times; n)</code> (1–6 signals)</td></tr>
+      <tr><td><span class="pill p-pu">Page 6</span></td><td><b>Target Tiers</b></td><td>Standard 10–20x, Purple 2.00x–9.00x, Boost A/B, Animation (3.5s/7s/12s)</td></tr>
       <tr><td><span class="pill p-rd">Page 7</span></td><td><b>Hold &amp; Blue Train</b></td><td>Recovery patterns (~4x/.xx/.01/mirror) &amp; :01/:03/:06/:08</td></tr>
       <tr><td><span class="pill p-nv">Pages 8–9</span></td><td><b>Settings &amp; Tools</b></td><td>Locks, Portrait PiP, 20 Fonts, Cosmic Audio, 21 Languages, Notes &amp; JSON Backup</td></tr>
       <tr><td><span class="pill p-em">Pages 10–14</span></td><td><b>Engine &amp; Security</b></td><td>STS RNGV12 formula, HMAC, cut-out card &amp; real-icon splash</td></tr>
@@ -158,7 +158,7 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
       <li><b>6 · History Chips &amp; Fingerprint:</b> Horizontally scrollable recent fired multipliers (tap any chip to inspect its time) above the full 64-character SHA-256 chain fingerprint.</li>
       <li><b>7 · GET PREDICTION &amp; Inputs 1–3:</b> GET PREDICTION plays one quick standalone scan (2.00x–9.00x) and adds it to History Chips without modifying your inputs or chain. Enter 1 · Crash Time (HH:MM:SS), 2 · Multiplier (1.00x–999,999.99x), and optional 3 · Recovery value, then tap GENERATE SIGNAL to build the timed chain or ARM RECOVERY to enable Hold.</li>
     </ul>
-    <div class="box b-em"><div class="t">STS_RNGV12 · SIX FIXED INTERVALS</div><p>The engine always uses the six fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. The original recorded seconds select category 01–20, 21–40 or 41–59; each selected interval receives a deterministic random second within that category. Seed: HH:MM:SS|multiplier|RNGV12; hash: FNV-1a 32-bit; PRNG: 32-bit LCG. Multiplier paths: Purple 2–9x, Boost A 30–70x, Boost B 78–151x, otherwise 10–20x.</p></div>
+    <div class="box b-em"><div class="t">STS_RNGV12 · MINUTE-STEP ENGINE</div><p>Calculates minute step <b>S = SUM(DIGITS(FLOOR(M)))</b> and schedules 1–6 signals at <b>T(n) = T(0) + (S &times; n)</b> minutes (+S, +2S…), discarding past timestamps and sorting chronologically. Original seconds select category 01–20, 21–40 or 41–59; seeded PRNG generates each second &amp; multiplier. Seed: <code>HH:MM:SS|M|RNGV12</code> (FNV-1a 32-bit + LCG). Paths: Purple 2.00x–9.00x, Boost A 30–70x, Boost B 78–151x, else 10–20x.</p></div>
     <div class="cols">
       <div class="box b-am" style="margin:0"><div class="t">Blue Train banner</div><p>During caution minutes (:01, :03, :06, :08 series), a pulsing banner warns: <i>BLUE TRAIN · :MM · be careful</i>.</p></div>
       <div class="box b-bl" style="margin:0"><div class="t">Edge-to-Edge &amp; Navigation</div><p>Transparent bottom bar switches between HOME, SETTINGS and GUIDE with tactile icon scale feedback.</p></div>
@@ -214,14 +214,14 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
       <tr><td><span class="pill p-em">5</span></td><td><b>Generate</b></td><td>Tap GENERATE SIGNAL to lock the selected STS RNGV12 intervals to absolute clock timestamps (separate from GET PREDICTION).</td></tr>
       <tr><td><span class="pill p-rd">6</span></td><td><b>Track &amp; Note</b></td><td>Follow NEXT, PREVIOUS, Signal % and T-10s alerts. Attach custom notes in Settings &rarr; Signal History Log.</td></tr>
     </table>
-    <h2><span class="n" style="background:var(--blue)">★</span>STS RNGV12 · SIX FIXED INTERVALS</h2>
-    <div class="box b-bl"><div class="t">Seeded seconds within the original category</div><p>The engine generates up to six signals at the fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. Each signal receives a seeded random second within the category selected by the original recorded seconds.</p></div>
+    <h2><span class="n" style="background:var(--blue)">★</span>STS RNGV12 · MINUTE-STEP INTERVALS</h2>
+    <div class="box b-bl"><div class="t">S = SUM(DIGITS(FLOOR(M))) &middot; T(n) = T(0) + (S &times; n)</div><p>Example: <code>9.39x &rarr; S=9m</code> (+9, +18, +27, +36, +45, +54m); <code>1809.00x &rarr; 1+8+0+9=18m</code> (+18, +36, +54, +72, +90, +108m). Generates 1–6 signals (chosen in Settings), discards past timestamps, sorts chronologically, and assigns a seeded second in category 01–20, 21–40 or 41–59.</p></div>
     <div class="tl">
       <div class="ln"></div>
-      <div class="pt" style="left:8%;color:var(--navy)"><i></i><b style="color:var(--navy)">Crash</b><span>input</span></div>
-      <div class="pt" style="left:36%;color:var(--blue)"><i></i><b style="color:var(--blue)">+2m, +4m</b><span>sig 1–2</span></div>
-      <div class="pt" style="left:64%;color:var(--amber)"><i></i><b style="color:#b36b00">+5m, +7m</b><span>sig 3–4</span></div>
-      <div class="pt" style="left:92%;color:var(--em)"><i></i><b style="color:var(--em-d)">+9m, +10m</b><span>sig 5–6</span></div>
+      <div class="pt" style="left:8%;color:var(--navy)"><i></i><b style="color:var(--navy)">Crash</b><span>T(0)</span></div>
+      <div class="pt" style="left:36%;color:var(--blue)"><i></i><b style="color:var(--blue)">+S, +2S</b><span>sig 1–2</span></div>
+      <div class="pt" style="left:64%;color:var(--amber)"><i></i><b style="color:#b36b00">+3S, +4S</b><span>sig 3–4</span></div>
+      <div class="pt" style="left:92%;color:var(--em)"><i></i><b style="color:var(--em-d)">+5S, +6S</b><span>sig 5–6</span></div>
     </div>
     <div class="box b-rd"><div class="t">Avoid stale crash times</div><p>If you enter a crash time whose first target is already in the past, the run expires cleanly instead of rolling into tomorrow. Only crashes slightly ahead of midnight (&gt;2m ahead) are treated as yesterday.</p></div>
   </div>
@@ -238,15 +238,15 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
     <table>
       <tr><th style="width:32mm">Tier</th><th style="width:58mm">Your multiplier</th><th style="width:36mm">Applies to</th><th>Target range</th></tr>
       <tr><td><span class="pill p-em">STANDARD</span></td><td>Other values (&lt;5.00x or &ge;10.00x non-boost)</td><td>All signals</td><td><b>10x – 20x</b></td></tr>
-      <tr><td><span class="pill p-pu">PURPLE PATH</span></td><td>5.00x to below 10.00x</td><td>All signals</td><td><b>2x – 9x</b></td></tr>
+      <tr><td><span class="pill p-pu">PURPLE PATH</span></td><td>5.00x to below 10.00x</td><td>All signals</td><td><b>2.00x – 9.00x</b></td></tr>
       <tr><td><span class="pill p-bl">BOOST A</span></td><td>Within &lt;0.4 of 10, 14, or 16</td><td>+5, +7, +9, +10m</td><td><b>30x – 70x</b></td></tr>
       <tr><td><span class="pill p-am">BOOST B</span></td><td>Within &lt;0.4 of 11, 17, or 23</td><td>+7, +9, +10m</td><td><b>78x – 151x</b></td></tr>
     </table>
-    <div class="box b-bl"><div class="t">Live Signal Refresh Tuning</div><p>In Settings &rarr; Live Signal Refresh Tuning, pick your live polling speed (50ms, 100ms, 150ms, 300ms, 500ms). Boost A and Boost B match multipliers strictly within &lt;0.4 tolerance.</p></div>
+    <div class="box b-bl"><div class="t">Animation Duration &amp; Refresh Tuning</div><p>Gauge animation: <b>&lt;20x</b> plays 3.5s · <b>20x–49.99x</b> plays 7s · <b>&ge;50x</b> plays 12s · <b>GET PREDICTION</b> runs 1.9s (2.00x–9.00x). In Settings &rarr; Live Signal Refresh Tuning, pick polling speed (50–500ms). Boost A/B require &lt;0.4 tolerance &amp; eligible intervals.</p></div>
     <h2><span class="n" style="background:var(--pur)">★</span>Jackpot signals (20x or higher)</h2>
     <div class="cols">
       <div class="box b-pu" style="margin:0"><div class="t">Jackpot visual &amp; audio cues</div><p>Any target &ge; 20.00x lights the gauge halo, displays 10x+ Risk, and plays the 6-note Jackpot Fanfare + triple haptic pulse.</p></div>
-      <div class="box b-em" style="margin:0"><div class="t">Worked Boost A example</div><p>Crash multiplier near 14x → intervals +5, +7, +9 and +10m use Boost A (30x–70x).</p></div>
+      <div class="box b-em" style="margin:0"><div class="t">Worked Boost A &amp; B examples</div><p><code>14.00x</code> &rarr; <code>S=5m</code>: Signal 1 (+5m) &amp; Signal 2 (+10m) match Boost A (30x–70x). <code>11.00x</code> &rarr; <code>S=2m</code>: Signal 5 (+10m) hits Boost B (78x–151x).</p></div>
     </div>
     <div class="box b-rd"><div class="t">Reading high targets responsibly</div><p>Targets like 35x or 110x are synthetic numbers drawn from the tier range above. Decide your personal cash-out point before the round begins.</p></div>
   </div>
@@ -354,7 +354,7 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
     </div>
     <ul>
       <li><b>Deterministic seed:</b> Your crash time + multiplier always produce the exact same targets and SHA-256 fingerprint.</li>
-      <li><b>One timing engine:</b> STS RNGV12 uses six fixed intervals (+2, +4, +5, +7, +9 and +10 minutes) with 1–6 signals (Page 11).</li>
+      <li><b>Minute-step timing engine:</b> STS RNGV12 calculates <code>S = SUM(DIGITS(FLOOR(M)))</code> and schedules 1–6 signals at <code>T(n) = T(0) + (S &times; n)</code> minutes, discarding past times and sorting chronologically (Page 11).</li>
       <li><b>Zero external game feed:</b> No Aviator round outcomes are fetched from any server.</li>
     </ul>
     <div class="box b-rd"><div class="t">Why patterns never predict future rounds</div><p>Each real Aviator round is cryptographically independent. A pink streak, a low run, a 4x recovery or a Blue Train minute does not increase the probability of the next round.</p></div>
@@ -372,10 +372,15 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
   <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>10 · STS RNGV12 ENGINE &amp; SECURITY</span></div>
   <div class="pad">
     <div class="kicker">STS · RNGV12 · STS_RNGV12</div>
-    <h1>One permanent engine · six fixed intervals</h1>
-    <p>STS_RNGV12 is the sole active engine. It schedules the six fixed offsets +2, +4, +5, +7, +9 and +10 minutes; the number of signals (1–6) is chosen in Settings.</p>
-    <h2><span class="n" style="background:var(--blue)">1</span>Fixed intervals</h2>
-    <table class="tight"><tr><th>Signals 1–6</th><td>+2m · +4m · +5m · +7m · +9m · +10m (fixed)</td></tr></table>
+    <h1>Minute-step calculation engine &middot; 1–6 signals</h1>
+    <p>STS_RNGV12 calculates minute step <code>S = SUM(DIGITS(FLOOR(M)))</code> from the integer digits of multiplier <i>M</i> and schedules <code>T(n) = T(0) + (S &times; n)</code> minutes for <i>n</i> = 1..<i>N</i> (1–6 signals chosen in Settings). Past timestamps are discarded and remaining sorted chronologically.</p>
+    <h2><span class="n" style="background:var(--blue)">1</span>Minute-step intervals &amp; animation</h2>
+    <table class="tight">
+      <tr><th>Input / Tier</th><th>Minute Step / Duration</th><th>Offsets / Scan</th></tr>
+      <tr><td>9.39x</td><td>S = 9m</td><td>+9, +18, +27, +36, +45, +54m</td></tr>
+      <tr><td>1809.00x</td><td>S = 1+8+0+9 = 18m</td><td>+18, +36, +54, +72, +90, +108m</td></tr>
+      <tr><td>Animation</td><td>&lt;20x: 3.5s · 20–49.99x: 7s</td><td>&ge;50x: 12s · GET PREDICTION: 1.9s (2.00x–9.00x)</td></tr>
+    </table>
     <h2><span class="n" style="background:var(--pur)">2</span>Seed and PRNG</h2>
     <p>Seed text: <code>HH:MM:SS|multiplier|RNGV12</code>. Hash: FNV-1a 32-bit, initial value <code>2166136261</code>, prime <code>16777619</code>. PRNG state: <code>(state × 1664525 + 1013904223) mod 2^32</code>; output = state / 4294967296.</p>
     <h2><span class="n" style="background:var(--em)">3</span>Seconds categories</h2>
@@ -383,14 +388,14 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
       <tr><td>1</td><td>01–20</td><td>Random 01–20</td></tr><tr><td>2</td><td>21–40</td><td>Random 21–40</td></tr><tr><td>3</td><td>41–59</td><td>Random 41–59</td></tr>
     </table>
     <p>The category is selected once from the original recorded crash seconds. Each selected interval receives its own deterministic random second within that category.</p>
-    <h2><span class="n" style="background:var(--am)">4</span>Multiplier paths</h2>
+    <h2><span class="n" style="background:var(--am)">4</span>Multiplier paths (exclusive upper bounds, 2 decimals)</h2>
     <table class="tight"><tr><th>Path</th><th>Condition</th><th>Generated range</th></tr>
-      <tr><td>Purple</td><td>Crash multiplier ≥5 and &lt;10</td><td>2–9x</td></tr>
-      <tr><td>Boost A</td><td>Near 10/14/16; intervals +5, +7, +9, +10</td><td>30–70x</td></tr>
-      <tr><td>Boost B</td><td>Near 11/17/23; intervals +7, +9, +10</td><td>78–151x</td></tr>
-      <tr><td>Default</td><td>No configured path matches</td><td>10–20x</td></tr>
+      <tr><td>Purple</td><td>Crash multiplier &ge;5.00 and &lt;10.00</td><td>2.00x–9.00x</td></tr>
+      <tr><td>Boost A</td><td>ABS(M - 10/14/16) &lt; 0.4; interval in 5, 7, 9, 10m</td><td>30x–70x</td></tr>
+      <tr><td>Boost B</td><td>ABS(M - 11/17/23) &lt; 0.4; interval in 7, 9, 10m</td><td>78x–151x</td></tr>
+      <tr><td>Standard</td><td>No Purple / Boost A / Boost B match</td><td>10x–20x</td></tr>
     </table>
-    <p class="small">Near means an absolute difference strictly below 0.4. The random roll is rounded down to two decimal places.</p>
+    <p class="small">Distance condition: <code>ABS(M - Anchor) &lt; 0.4</code>. Multipliers format to two decimal places with exclusive upper boundaries. Signal % is clamped 5%–99%.</p>
     <h2><span class="n" style="background:var(--pur)">5</span>SHA-256 &amp; Android Keystore HMAC</h2>
     <p>The fingerprint identifies STS_RNGV12, its inputs and the generated schedule. HMAC-SHA-256 is produced through Android Keystore where supported. These are integrity features, not prediction guarantees.</p>
     <div class="box b-am"><div class="t">Responsible use</div><p>STS RNGV12 is deterministic local software. It does not access Aviator's private server or guarantee future crash outcomes.</p></div>
@@ -449,13 +454,13 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
     <div class="cheat">
       <div class="ch">QUICK REFERENCE · CUT-OUT CARD</div>
       <div class="cb">
-        <div><b>STS RNGV12 offsets</b><br>+2, +4, +5, +7, +9, +10 min</div>
+        <div><b>STS RNGV12 step</b><br>S = SUM(DIGITS(FLOOR(M))), T(n) = T(0) + (S&times;n)m</div>
         <div><b>Seconds</b><br>Seeded random second within the original seconds category</div>
         <div><b>Standard targets</b><br>&lt;5.00x or &ge;10.00x non-boost &rarr; 10x – 20x</div>
-        <div><b>Purple path</b><br>5.00x to &lt;10.00x &rarr; 2x – 9x</div>
-        <div><b>Boost A</b><br>10 / 14 / 16x (&lt;0.4) &rarr; +5, +7, +9, +10m &rarr; 30–70x</div>
-        <div><b>Boost B</b><br>11 / 17 / 23x (&lt;0.4) &rarr; +7, +9, +10m &rarr; 78–151x</div>
-        <div><b>Signal % strength</b><br>Green &ge;70% · Amber 40–69% · Red &lt;40%</div>
+        <div><b>Purple path</b><br>5.00x to &lt;10.00x &rarr; 2.00x – 9.00x (excl. upper)</div>
+        <div><b>Boost A</b><br>10 / 14 / 16x (&lt;0.4) at 5,7,9,10m &rarr; 30–70x</div>
+        <div><b>Boost B</b><br>11 / 17 / 23x (&lt;0.4) at 7,9,10m &rarr; 78–151x</div>
+        <div><b>Signal % &amp; Anim</b><br>5%–99% &middot; &lt;20x 3.5s &middot; 20–49.99x 7s &middot; &ge;50x 12s</div>
         <div><b>Recovery hold</b><br>~4x · .xx · .01/.10 · mirror (Master ID: STSRNG)</div>
         <div><b>Blue Train</b><br>:01 :03 :06 :08 (+10 min each series)</div>
         <div><b>T-10s &amp; Audio</b><br>T-10s warning · Spoken 10s–1s · Pings · Fanfare</div>
@@ -497,10 +502,10 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
   <div class="pad">
     <div class="kicker">A · SHARED REFERENCES</div>
     <h1>Application-wide strategy notes</h1>
-    <p>STS RNGV12 is the sole active engine. The six fixed intervals, seeded seconds, multiplier paths and PRNG are documented in the engine section.</p>
+    <p>STS RNGV12 is the sole active engine. The minute-step formula <code>S = SUM(DIGITS(FLOOR(M)))</code>, seeded seconds, multiplier paths and PRNG are documented in the engine section.</p>
     <table class="tight">
       <tr><th style="width:38mm">Reference</th><th>Values</th></tr>
-      <tr><td><span class="pill p-bl">Permitted intervals</span></td><td><code>[2, 4, 5, 7, 9, 10]</code> minutes (fixed). Number of signals (Settings): 1–6, the first N of these offsets.</td></tr>
+      <tr><td><span class="pill p-bl">Minute-step rule</span></td><td><code>S = SUM(DIGITS(FLOOR(M)))</code>, <code>T(n) = T(0) + (S &times; n)</code> for 1–6 signals (e.g. 9.39x &rarr; S=9m; 1809.00x &rarr; S=18m). Boosts: 5, 7, 9, 10m.</td></tr>
       <tr><td><span class="pill p-am">Power minutes</span></td><td>Power minute numbers are <code>3</code> and <code>8</code>: the minute of the occurred crash time ends in 3 or 8, or its tens digit is 3 (the last or second-last digit of the minutes). Power minutes bring <b>Jackpots</b> and <b>Recovery</b>.</td></tr>
       <tr><td><span class="pill p-em">Jackpot minutes</span></td><td>Jackpot minute numbers are <code>4</code>, <code>7</code> and <code>9</code>: the last or second-last digit of the minutes in the occurred crash time. A generated multiplier of <code>20x</code> or higher is classified as a jackpot signal.</td></tr>
       <tr><td><span class="pill p-pu">Recovery numbers</span></td><td>Multipliers with the same digits after the decimal point, or the same digits on both sides of it: <code>3.44</code> · <code>1.66</code> · <code>2.00</code> · <code>8.08</code> · <code>9.09</code> and so forth. These are the ones that result in the <b>Blue Train</b>.</td></tr>
@@ -518,10 +523,10 @@ ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
       <li>Select the category once, then draw a seeded random second from that category for each signal.</li>
     </ol>
     <p class="small">Do not use the last digit of the seconds or change the selected category between signals.</p>
-    <div class="box b-em"><div class="t">Example · 08:21:23</div><p>Seconds 23 select Category 2 (21–40). Each selected interval receives an individual seeded random second from 21–40.</p></div>
+    <div class="box b-em"><div class="t">Example · 08:21:23 · 9.39x / 1809.00x</div><p>Seconds 23 select Category 2 (21–40). With 9.39x (S=9m), slots fall at +9, +18, +27, +36, +45, +54m; with 1809.00x (S=18m), steps advance by +18m each with seeded 21–40s.</p></div>
     <h2><span class="n" style="background:var(--pur)">2</span>How this guide is organised</h2>
     <ul>
-      <li><b>A · Application-wide notes</b> (this page): Power minutes, Recovery numbers, seconds categories and the six fixed STS RNGV12 intervals.</li>
+      <li><b>A · Application-wide notes</b> (this page): Power minutes, Recovery numbers, seconds categories and minute-step rules for STS RNGV12.</li>
       <li><b>B · Engine-specific calculations</b> (pages 10–11): input processing, interval formula, multiplier calculation, signal times, sequence and validation for STS RNGV12.</li>
       <li><b>C · Application features</b>: Radar, Blue Train, countdown, history, Settings, Picture-in-Picture.</li>
     </ul>
