@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>STS AVIATOR PREDICTOR · RNGV12 Field Guide</title>
+<style>
+@page { size: A4; margin: 0; }
+:root{
+  --navy:#06151c; --navy2:#0b2a2a; --em:#00b868; --em-l:#d9f7e8; --em-d:#007a45;
+  --amber:#f59e0b; --amber-l:#fef3d6; --blue:#2f8bca; --blue-l:#e1f0fb;
+  --red:#dc3c45; --red-l:#fde4e5; --pur:#7c4dff; --pur-l:#ece6ff;
+  --ink:#14232b; --mute:#5b6b73; --line:#dbe4e8; --bg:#f6f9fa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:10.1pt;line-height:1.45}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff;padding:0}
+.page:last-child{page-break-after:auto}
+.pad{padding:14mm 16mm 18mm}
+.hd{height:11mm;background:var(--navy);color:#cfe9df;font-size:7.6pt;letter-spacing:1.6px;display:flex;align-items:center;justify-content:space-between;padding:0 16mm;font-weight:600}
+.hd b{color:#00ff88}
+.ft{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7.6pt;color:var(--mute);border-top:1px solid var(--line);padding-top:2.5mm}
+.kicker{font-size:8pt;letter-spacing:2.4px;font-weight:800;color:var(--em-d);text-transform:uppercase}
+h1{font-size:21pt;line-height:1.15;margin:1.8mm 0 3.5mm;color:var(--navy)}
+h2{font-size:12.4pt;margin:4.5mm 0 2mm;color:var(--navy);display:flex;align-items:center;gap:2.5mm}
+h2 .n{background:var(--em);color:#fff;border-radius:50%;width:6.2mm;height:6.2mm;display:inline-flex;align-items:center;justify-content:center;font-size:9pt;font-weight:800;flex:none}
+p{margin-bottom:2.3mm}
+.lead{font-size:10.6pt;color:#2b3f48}
+b{font-weight:700}
+code,.mono{font-family:"JetBrains Mono","SF Mono",Consolas,monospace;font-size:.9em}
+code{background:#eaf1f4;border-radius:3px;padding:.3mm 1.3mm;color:#0b4a63}
+.box{border-radius:3mm;padding:3mm 4mm;margin:2.5mm 0;border-left:1.5mm solid;font-size:9.3pt}
+.box .t{font-weight:800;letter-spacing:.6px;font-size:8.2pt;text-transform:uppercase;margin-bottom:1mm}
+.box p:last-child{margin-bottom:0}
+.b-em{background:var(--em-l);border-color:var(--em)} .b-em .t{color:var(--em-d)}
+.b-am{background:var(--amber-l);border-color:var(--amber)} .b-am .t{color:#9a5b00}
+.b-bl{background:var(--blue-l);border-color:var(--blue)} .b-bl .t{color:#1b6598}
+.b-rd{background:var(--red-l);border-color:var(--red)} .b-rd .t{color:#a3202a}
+.b-pu{background:var(--pur-l);border-color:var(--pur)} .b-pu .t{color:#5a32d6}
+table{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-size:9pt}
+th{background:var(--navy);color:#e6fff3;text-align:left;padding:1.8mm 2.8mm;font-size:7.8pt;letter-spacing:1.1px;text-transform:uppercase}
+td{padding:1.8mm 2.8mm;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--bg)}
+.pill{display:inline-block;border-radius:10mm;padding:.3mm 2.4mm;font-size:8pt;font-weight:800;color:#fff;white-space:nowrap}
+.p-em{background:var(--em)} .p-am{background:var(--amber)} .p-bl{background:var(--blue)} .p-rd{background:var(--red)} .p-pu{background:var(--pur)} .p-nv{background:var(--navy)}
+.cols{display:flex;gap:5mm}.cols>div{flex:1}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6mm}
+.card{border:1px solid var(--line);border-radius:3mm;padding:2.8mm 3.2mm;background:#fff}
+.card .h{font-weight:800;font-size:9.2pt;margin-bottom:.8mm;display:flex;align-items:center;gap:2mm}
+.dot{width:3mm;height:3mm;border-radius:50%;display:inline-block;flex:none}
+ul{margin:0 0 2.4mm 4.8mm}li{margin-bottom:1mm}
+.small{font-size:8.5pt;color:var(--mute)}
+.cover{background:radial-gradient(ellipse at 50% 38%,#0f3a38 0%,#06151c 55%,#02070d 100%);color:#eafff5}
+.cover .top{padding:18mm 18mm 0;display:flex;justify-content:space-between;font-size:8pt;letter-spacing:2.4px;color:#7fb3a3;font-weight:700}
+.cover .gauge{position:absolute;left:50%;top:45mm;transform:translateX(-50%)}
+.cover .title{position:absolute;left:0;right:0;top:170mm;text-align:center}
+.cover h1{color:#fff;font-size:34pt;letter-spacing:4px;margin:0}
+.cover .sub{color:#00ff88;letter-spacing:5px;font-size:10pt;font-weight:800;margin-top:3mm}
+.cover .tag{margin:6mm auto 0;width:136mm;color:#a9c8be;font-size:10.2pt;line-height:1.5}
+.cover .bar{position:absolute;left:0;right:0;bottom:0;height:22mm;display:flex}
+.cover .bar i{flex:1}
+.cover .badges{position:absolute;left:0;right:0;bottom:30mm;text-align:center}
+.cover .badges span{display:inline-block;margin:0 1.4mm;border:1px solid rgba(0,255,136,.45);color:#9ff5cd;border-radius:10mm;padding:1mm 3.5mm;font-size:7.8pt;letter-spacing:1.2px;font-weight:700}
+.tl{position:relative;height:28mm;margin:3.5mm 0 1mm}
+.tl .ln{position:absolute;left:4mm;right:4mm;top:10mm;height:1.1mm;background:linear-gradient(90deg,var(--red),var(--amber),var(--em));border-radius:2mm}
+.tl .pt{position:absolute;top:5.5mm;transform:translateX(-50%);text-align:center;width:22mm}
+.tl .pt i{display:block;width:6mm;height:6mm;border-radius:50%;margin:0 auto 1mm;border:.8mm solid #fff;box-shadow:0 0 0 .5mm currentColor;background:currentColor}
+.tl .pt b{display:block;font-size:8.4pt}.tl .pt span{font-size:7.2pt;color:var(--mute)}
+.flow{display:flex;align-items:stretch;gap:2mm;margin:3mm 0}
+.flow .s{flex:1;border-radius:3mm;padding:2.8mm;text-align:center;font-size:8.6pt;color:#fff;font-weight:700}
+.flow .a{align-self:center;color:var(--mute);font-weight:900}
+.cheat{border:.5mm solid var(--navy);border-radius:4mm;overflow:hidden;margin-top:3mm}
+.cheat .ch{background:var(--navy);color:#00ff88;font-weight:800;letter-spacing:2px;font-size:8.8pt;padding:2.4mm 4mm}
+.cheat .cb{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cheat .cb div{padding:1.7mm 3.8mm;border-bottom:1px solid var(--line);font-size:8.6pt}
+.cheat .cb div:nth-child(odd){border-right:1px solid var(--line)}
+.cheat .cb b{color:var(--em-d)}
+.tight td,.tight th{padding:1.1mm 2.3mm!important;font-size:8.1pt!important;line-height:1.25!important}
+.sts-page .pad{padding:11mm 16mm 16mm}
+.sts-page h1{font-size:19.5pt;margin:1mm 0 2mm}
+.sts-page h2{font-size:11pt;margin:2.4mm 0 1mm}
+.sts-page p{font-size:8.8pt;line-height:1.28;margin-bottom:1.3mm}
+</style></head>
+<body>
+
+<!-- ============ 1 · COVER ============ -->
+<section class="page cover">
+  <div class="top"><span>FIELD GUIDE</span><span>STS · RNGV12</span></div>
+  <svg class="gauge" width="500" height="500" viewBox="-130 -130 260 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="gd" cx="50%" cy="46%"><stop offset="0" stop-color="#00ff88" stop-opacity=".30"/><stop offset=".45" stop-color="#00ff88" stop-opacity=".12"/><stop offset="1" stop-color="#041008" stop-opacity=".95"/></radialGradient>
+      <linearGradient id="gs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#00ff88" stop-opacity=".85"/><stop offset="1" stop-color="#00ff88" stop-opacity=".1"/></linearGradient>
+      <clipPath id="gc"><circle r="94"/></clipPath>
+    </defs>
+    <circle r="122" fill="none" stroke="#00ff88" stroke-opacity=".16" stroke-width="3"/>
+    <path d="M0 -122 A122 122 0 0 1 122 0" fill="none" stroke="#00ff88" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 -122 A122 122 0 0 0 -86 -86" fill="none" stroke="#aaff00" stroke-width="4" stroke-linecap="round"/>
+    <circle r="112" fill="none" stroke="#00ff88" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="M-100 -52 A113 113 0 0 1 -30 -108" fill="none" stroke="#00ff88" stroke-width="5" stroke-linecap="round"/>
+    <circle r="94" fill="url(#gd)" stroke="#00ff88" stroke-opacity=".6" stroke-width="1.4"/>
+    <g clip-path="url(#gc)">
+      <path d="M0 0 L100 0 A100 100 0 0 0 70 -70 Z" transform="rotate(-70)" fill="url(#gs)" opacity=".55"/>
+    </g>
+    <circle r="66" fill="none" stroke="#00ff88" stroke-opacity=".40" stroke-width="2"/>
+    <path d="M-62 40 A74 74 0 0 0 62 40" fill="none" stroke="#b3ffcc" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="-80" r="5" fill="#e8ffe8"/><circle cx="62" cy="52" r="3.4" fill="#aaff00"/>
+    <text x="0" y="10" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-weight="900" font-size="32" fill="#e8ffe8">12.40x</text>
+    <text x="0" y="29" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-weight="700" font-size="9" letter-spacing="2" fill="#b3ffcc">ARMED</text>
+    <text x="0" y="47" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-weight="800" font-size="11" fill="#00ff88">88%</text>
+  </svg>
+  <div class="title">
+    <h1>PREDICTOR</h1>
+    <div class="sub">READING &amp; USING THE GAUGE</div>
+    <p class="tag">A complete colour field guide to the Home screen, STS · RNGV12 engines, Signal % strength, Recovery Hold, Blue Train, Full-App Portrait PiP, Sound System, History Notes and JSON Auto-Backup.</p>
+  </div>
+  <div class="badges"><span>HOME</span><span>SIGNAL %</span><span>ENGINE 02</span><span>RECOVERY</span><span>PORTRAIT PiP</span><span>BACKUP</span></div>
+  <div class="bar"><i style="background:#00b868"></i><i style="background:#2f8bca"></i><i style="background:#f59e0b"></i><i style="background:#dc3c45"></i><i style="background:#7c4dff"></i></div>
+</section>
+
+<!-- ============ 2 · READ FIRST ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>01 · READ THIS FIRST</span></div>
+  <div class="pad">
+    <div class="kicker">Before anything else</div>
+    <h1>What this app is, and is not</h1>
+    <div class="box b-bl"><div class="t">Read this guide aloud in the app</div><p>Open the Guide tab inside the app and tap <b>READ THIS SECTION</b> at the top of any card. Android Text-to-Speech reads the page word-by-word using your chosen voice, pitch, speed and volume.</p></div>
+    <p class="lead">AVIATOR PREDICTION ENGINE V12RNG is a local timing and signal-display tool that works both Online and Offline. You enter a crash time and multiplier, and the app builds a timed chain of signals with an orbital gauge, live Signal % strength, countdown, sounds, haptics and history notes.</p>
+    <div class="box b-rd"><div class="t">The honest part</div><p>The app is not connected to the Aviator game server and cannot see future live rounds. Every target multiplier is deterministically seeded from your crash time and multiplier through a local PRNG. Aviator rounds are random — past crashes, pink multipliers, Blue Train minutes and recovery patterns do not alter future game odds.</p></div>
+    <div class="box b-em"><div class="t">How to get value from it</div><p>Use Predictor as a structured session companion: an accurate clock, timed alert queue, risk/strength guide, custom note log and budget reminder before you place any stake.</p></div>
+    <h2><span class="n">★</span>What is inside this 16-page guide</h2>
+    <table class="tight">
+      <tr><th>Pages</th><th>Topic</th><th>Highlights</th></tr>
+      <tr><td><span class="pill p-em">Page 3</span></td><td><b>Home Screen</b></td><td>Black-backed header icon, Wi-Fi/cell bars, gauge, NEXT &amp; PREVIOUS, inputs 1–3, SHA-256</td></tr>
+      <tr><td><span class="pill p-bl">Page 4</span></td><td><b>Reading the Gauge</b></td><td>Phases, Signal % (Green/Amber/Red), T-10s countdown &amp; spoken 10s–1s</td></tr>
+      <tr><td><span class="pill p-am">Page 5</span></td><td><b>Step by Step</b></td><td>Only +2, +4, +5, +7, +9, +10m (six fixed intervals)</td></tr>
+      <tr><td><span class="pill p-pu">Page 6</span></td><td><b>Target Tiers</b></td><td>Standard, Purple 2.00x–9.99x, Boost A/B, Tuning</td></tr>
+      <tr><td><span class="pill p-rd">Page 7</span></td><td><b>Hold &amp; Blue Train</b></td><td>Recovery patterns (~4x/.xx/.01/mirror) &amp; :01/:03/:06/:08</td></tr>
+      <tr><td><span class="pill p-nv">Pages 8–9</span></td><td><b>Settings &amp; Tools</b></td><td>Locks, Portrait PiP, Sound System, Notes &amp; JSON Backup</td></tr>
+      <tr><td><span class="pill p-em">Pages 10–14</span></td><td><b>Engines, Card &amp; Launch</b></td><td>Engine 02 formula, HMAC, cut-out card &amp; real-icon splash</td></tr>
+      <tr><td><span class="pill p-am">Page 15</span></td><td><b>Application-Wide Notes</b></td><td>Shared intervals, Power / Jackpot minutes, Recovery numbers &amp; seconds categories</td></tr>
+      <tr><td><span class="pill p-rd">Page 16</span></td><td><b>Last Patterns Strategy</b></td><td>Blue / Purple history watch &amp; warning levels</td></tr>
+    </table>
+    <div class="box b-bl"><div class="t">Quick vocabulary</div><p><b>Crash time / multiplier:</b> the ended round you enter. &nbsp; <b>Signal queue:</b> up to six scheduled signals. &nbsp; <b>Pink:</b> 10x or higher. &nbsp; <b>Signal %:</b> green/amber/red timing &amp; tier strength. &nbsp; <b>Hold:</b> pauses the chain.</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>2 / 16</span></div>
+</section>
+
+<!-- ============ 3 · HOME SCREEN ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>02 · THE HOME SCREEN</span></div>
+  <div class="pad">
+    <div class="kicker">Know your controls</div>
+    <h1>The Home screen at a glance</h1>
+    <ul>
+      <li><b>1 · Header Icon &amp; Network Status:</b> Shows the black-backed Aviator app icon badge beside Online/Offline status with live dynamic Wi-Fi arcs or 1–4 cellular bars and carrier name, verified by a real HTTPS probe. All features work offline too.</li>
+      <li><b>2 · Live Clock:</b> Signals fire against your device clock to the exact second, so keep phone time set to automatic.</li>
+      <li><b>3 · Orbital Gauge &amp; Signal %:</b> Displays the target multiplier, current phase, pulsating colored Signal % strength (Green / Amber / Red) and live MM:SS countdown inside the selected theme palette.</li>
+      <li><b>4 · Risk Tier Tag:</b> Automatically badges the pending signal inside the radar: 2x Safe (&lt;5x), 5x Medium (5x–9.99x), or 10x+ Risk (&ge;10x).</li>
+      <li><b>5 · Status Boxes:</b> SYSTEM (IDLE / SIGNAL ACQUIRED / HOLD), NEXT (clock time of the next signal), PREVIOUS (below NEXT — tracks recorded crash times and fired signal times), UPDATE (READY / STOP).</li>
+      <li><b>6 · History Chips &amp; Fingerprint:</b> Horizontally scrollable recent fired multipliers (tap any chip to inspect its time) above the full 64-character SHA-256 chain fingerprint.</li>
+      <li><b>7 · GET PREDICTION &amp; Inputs 1–3:</b> GET PREDICTION plays one quick standalone scan (2.00x–9.00x) and adds it to History Chips without modifying your inputs or chain. Enter 1 · Crash Time (HH:MM:SS), 2 · Multiplier (1.00x–999,999.99x), and optional 3 · Recovery value, then tap GENERATE SIGNAL to build the timed chain or ARM RECOVERY to enable Hold.</li>
+    </ul>
+    <div class="box b-em"><div class="t">STS_RNGV12 · SIX FIXED INTERVALS</div><p>The engine always uses the six fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. The original recorded seconds select category 01–20, 21–40 or 41–59; each selected interval receives a deterministic random second within that category. Seed: HH:MM:SS|multiplier|RNGV12; hash: FNV-1a 32-bit; PRNG: 32-bit LCG. Multiplier paths: Purple 2–9x, Boost A 30–70x, Boost B 78–151x, otherwise 10–20x.</p></div>
+    <div class="cols">
+      <div class="box b-am" style="margin:0"><div class="t">Blue Train banner</div><p>During caution minutes (:01, :03, :06, :08 series), a pulsing banner warns: <i>BLUE TRAIN · :MM · be careful</i>.</p></div>
+      <div class="box b-bl" style="margin:0"><div class="t">Edge-to-Edge &amp; Navigation</div><p>Transparent bottom bar switches between HOME, SETTINGS and GUIDE with tactile icon scale feedback.</p></div>
+    </div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>3 / 16</span></div>
+</section>
+
+<!-- ============ 4 · READING THE GAUGE ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>03 · READING THE GAUGE</span></div>
+  <div class="pad">
+    <div class="kicker">Phases &amp; Signal % Strength</div>
+    <h1>Phases, Signal % colours and timing rules</h1>
+    <h2><span class="n">1</span>Signal % Strength indicator (pulsing inside the radar)</h2>
+    <table>
+      <tr><th style="width:28mm">Colour Band</th><th style="width:24mm">Range</th><th>Meaning</th></tr>
+      <tr><td><span class="pill p-em">GREEN</span></td><td>70% – 99%</td><td>Fresh crash input (&lt;10m), strong multiplier tier (Purple/10x+/Boost) &amp; clear non-Blue-Train window.</td></tr>
+      <tr><td><span class="pill p-am">AMBER</span></td><td>40% – 69%</td><td>Moderate alignment, older input, low base multiplier, or Blue Train caution minute active.</td></tr>
+      <tr><td><span class="pill p-rd">RED</span></td><td>0% – 39%</td><td>Standby (0%), expired/stale timing, or Recovery Hold (STOP) active.</td></tr>
+    </table>
+    <h2><span class="n" style="background:var(--blue)">2</span>Gauge phase labels</h2>
+    <table>
+      <tr><th style="width:46mm">Phase</th><th>Meaning</th></tr>
+      <tr><td><span class="pill p-nv">STANDBY</span></td><td>Nothing armed yet. The gauge rings orbit at idle speed.</td></tr>
+      <tr><td><span class="pill p-am">ENTER TIME</span></td><td>Crash time field is empty. Enter HH:MM:SS in Input 1.</td></tr>
+      <tr><td><span class="pill p-em">ARMED / RESULT</span></td><td>Chain built and locked; live countdown running to the pending signal.</td></tr>
+      <tr><td><span class="pill p-pu">JACKPOT READY</span></td><td>Pending target is 20x or higher. Plays 6-note fanfare when triggered.</td></tr>
+      <tr><td><span class="pill p-rd">WAIT · PATTERN AHEAD</span></td><td>Recovery Hold active. Center shows STOP until a new chain is generated.</td></tr>
+      <tr><td><span class="pill p-rd">EXPIRED</span></td><td>First target timestamp already passed. Enter a fresher crash time.</td></tr>
+    </table>
+    <h2><span class="n" style="background:var(--amber)">3</span>T-10s countdown &amp; fire window</h2>
+    <div class="cols">
+      <div class="box b-am" style="margin:0"><div class="t">T-10s Warning &amp; Spoken 10s–1s</div><p>Ten seconds before a target fires, the app vibrates, logs <code>PRE_SIGNAL_T-10s</code>, plays countdown pings every second (10s–1s), and speaks each second from 10 down to 1.</p></div>
+      <div class="box b-em" style="margin:0"><div class="t">10s Trigger Window</div><p>Signals trigger within 10s of their scheduled timestamp and log to History &amp; PREVIOUS. Older missed slots are skipped cleanly.</p></div>
+    </div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>4 / 16</span></div>
+</section>
+
+<!-- ============ 5 · STEP BY STEP ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>04 · USING IT STEP BY STEP</span></div>
+  <div class="pad">
+    <div class="kicker">A clean session</div>
+    <h1>From crash to countdown in six steps</h1>
+    <table>
+      <tr><th style="width:12mm">#</th><th style="width:36mm">Step</th><th>What to do</th></tr>
+      <tr><td><span class="pill p-em">1</span></td><td><b>Set limits</b></td><td>Decide your budget and stop-time before opening the game. STS RNGV12 is the permanent engine. Choose the number of signals (1–6) in Settings.</td></tr>
+      <tr><td><span class="pill p-bl">2</span></td><td><b>Note a crash</b></td><td>Record the exact clock time (HH:MM:SS) and final crash multiplier of a completed round.</td></tr>
+      <tr><td><span class="pill p-am">3</span></td><td><b>Enter quickly</b></td><td>Type time into Input 1 and multiplier into Input 2 soon after the round ends.</td></tr>
+      <tr><td><span class="pill p-pu">4</span></td><td><b>Recovery (opt.)</b></td><td>If you spotted a ~4x, .xx, .01/.10 or mirror crash, enter it in Input 3.</td></tr>
+      <tr><td><span class="pill p-em">5</span></td><td><b>Generate</b></td><td>Tap GENERATE SIGNAL to lock the selected STS RNGV12 intervals to absolute clock timestamps (separate from GET PREDICTION).</td></tr>
+      <tr><td><span class="pill p-rd">6</span></td><td><b>Track &amp; Note</b></td><td>Follow NEXT, PREVIOUS, Signal % and T-10s alerts. Attach custom notes in Settings &rarr; Signal History Log.</td></tr>
+    </table>
+    <h2><span class="n" style="background:var(--blue)">★</span>STS RNGV12 · SIX FIXED INTERVALS</h2>
+    <div class="box b-bl"><div class="t">Seeded seconds within the original category</div><p>The engine generates up to six signals at the fixed offsets +2, +4, +5, +7, +9 and +10 minutes. Number of signals (Settings): 1–6, the first N of these offsets. Each signal receives a seeded random second within the category selected by the original recorded seconds.</p></div>
+    <div class="tl">
+      <div class="ln"></div>
+      <div class="pt" style="left:4%;color:var(--navy)"><i></i><b style="color:var(--navy)">Crash</b><span>input</span></div>
+      <div class="pt" style="left:28%;color:var(--blue)"><i></i><b style="color:var(--blue)">+2m, +4m</b><span>sig 1–2</span></div>
+      <div class="pt" style="left:56%;color:var(--amber)"><i></i><b style="color:#b36b00">+5m, +7m</b><span>sig 3–4</span></div>
+      <div class="pt" style="left:84%;color:var(--em)"><i></i><b style="color:var(--em-d)">+9m, +10m</b><span>sig 5–6</span></div>
+    </div>
+    <div class="box b-rd"><div class="t">Avoid stale crash times</div><p>If you enter a crash time whose first target is already in the past, the run expires cleanly instead of rolling into tomorrow. Only crashes slightly ahead of midnight (&gt;2m ahead) are treated as yesterday.</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>5 / 16</span></div>
+</section>
+
+<!-- ============ 6 · TARGET TIERS ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>05 · TARGET TIERS</span></div>
+  <div class="pad">
+    <div class="kicker">What multiplier goes where</div>
+    <h1>Target tiers, Boost A/B &amp; sensitivity</h1>
+    <p>The multiplier you enter in Input 2 selects which numeric band the local PRNG draws each signal target from:</p>
+    <table>
+      <tr><th style="width:32mm">Tier</th><th style="width:58mm">Your multiplier</th><th style="width:36mm">Applies to</th><th>Target range</th></tr>
+      <tr><td><span class="pill p-em">STANDARD</span></td><td>Other values (&lt;2.00x or &gt;9.99x non-boost)</td><td>All signals</td><td><b>10x – 20x</b></td></tr>
+      <tr><td><span class="pill p-pu">PURPLE PATH</span></td><td>2.00x to below 10.00x</td><td>All signals</td><td><b>2x – 9x</b></td></tr>
+      <tr><td><span class="pill p-bl">BOOST A</span></td><td>Within &lt;0.4 of 10, 14, or 16</td><td>+5, +7, +9, +10m</td><td><b>30x – 70x</b></td></tr>
+      <tr><td><span class="pill p-am">BOOST B</span></td><td>Within &lt;0.4 of 11, 17, or 23</td><td>+7, +9, +10m</td><td><b>78x – 151x</b></td></tr>
+    </table>
+    <div class="box b-bl"><div class="t">Live Signal Refresh Tuning</div><p>In Settings &rarr; Live Signal Refresh Tuning, pick your live polling speed (50ms, 100ms, 150ms, 300ms, 500ms). Boost A and Boost B match multipliers strictly within &lt;0.4 tolerance.</p></div>
+    <h2><span class="n" style="background:var(--pur)">★</span>Jackpot signals (20x or higher)</h2>
+    <div class="cols">
+      <div class="box b-pu" style="margin:0"><div class="t">Jackpot visual &amp; audio cues</div><p>Any target &ge; 20.00x lights the gauge halo, displays 10x+ Risk, and plays the 6-note Jackpot Fanfare + triple haptic pulse.</p></div>
+      <div class="box b-em" style="margin:0"><div class="t">Worked Boost A example</div><p>Crash multiplier near 14x → intervals +5, +7, +9 and +10m use Boost A (30x–70x).</p></div>
+    </div>
+    <div class="box b-rd"><div class="t">Reading high targets responsibly</div><p>Targets like 35x or 110x are synthetic numbers drawn from the tier range above. Decide your personal cash-out point before the round begins.</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>6 / 16</span></div>
+</section>
+
+<!-- ============ 7 · RECOVERY HOLD & BLUE TRAIN ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>06 · RECOVERY HOLD &amp; BLUE TRAIN</span></div>
+  <div class="pad">
+    <div class="kicker">Caution features</div>
+    <h1>Recovery Hold and Blue Train minutes</h1>
+    <h2><span class="n" style="background:var(--red)">R</span>Recovery Hold (WAIT · PATTERN AHEAD)</h2>
+    <p>Enter any recovery multiplier (1.00x+) in Input 3 and tap <b>ARM RECOVERY</b>. The active chain clears immediately, the center shows <b>STOP</b>, Signal % drops to Red (18%), and the hold persists across app restarts until you generate a new chain.</p>
+    <table>
+      <tr><th>Recognised Recovery Pattern</th><th>Examples</th><th>Log Tag</th></tr>
+      <tr><td>About 4x (within &plusmn;0.15)</td><td><code>3.85 · 4.00 · 4.15</code></td><td><span class="pill p-rd">RECOVERY_CONFIRMED</span></td></tr>
+      <tr><td>Repeated decimal digits (.xx)</td><td><code>1.11 · 2.22 · 5.77</code></td><td><span class="pill p-rd">RECOVERY_CONFIRMED</span></td></tr>
+      <tr><td>Decimals ending .01 or .10</td><td><code>3.01 · 7.10</code></td><td><span class="pill p-rd">RECOVERY_CONFIRMED</span></td></tr>
+      <tr><td>Mirror digits</td><td><code>1.21 · 2.12 · 101.50</code></td><td><span class="pill p-rd">RECOVERY_CONFIRMED</span></td></tr>
+      <tr><td>Any other manual hold value</td><td><code>1.50 · 6.40</code></td><td><span class="pill p-am">RECOVERY_SET</span></td></tr>
+    </table>
+    <div class="box b-rd"><div class="t">To resume after hold</div><p>Enter a new crash time and multiplier and tap <b>GENERATE SIGNAL</b>. Generating a fresh chain automatically clears Recovery Hold.</p></div>
+    <h2><span class="n" style="background:var(--blue)">B</span>Blue Train caution minutes</h2>
+    <table>
+      <tr><th style="width:36mm">Series</th><th>Clock Minutes (repeat every 10 minutes)</th></tr>
+      <tr><td><span class="pill p-bl">:01 series</span></td><td>01 · 11 · 21 · 31 · 41 · 51</td></tr>
+      <tr><td><span class="pill p-bl">:03 series</span></td><td>03 · 13 · 23 · 33 · 43 · 53</td></tr>
+      <tr><td><span class="pill p-bl">:06 series</span></td><td>06 · 16 · 26 · 36 · 46 · 56</td></tr>
+      <tr><td><span class="pill p-bl">:08 series</span></td><td>08 · 18 · 28 · 38 · 48 · 58</td></tr>
+    </table>
+    <div class="box b-bl"><div class="t">Blue Train alert behaviour</div><p>When the clock hits any series minute above, a pulsing banner appears and (if enabled) plays a chime, vibration, voice warning and notification once per minute number per session.</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>7 / 16</span></div>
+</section>
+
+<!-- ============ 8 · LOCKS, PORTRAIT PiP & 10 THEMES ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>07 · LOCKS, PiP &amp; THEMES</span></div>
+  <div class="pad">
+    <div class="kicker">Make it yours</div>
+    <h1>Two independent locks, Portrait PiP &amp; 10 themes</h1>
+    <h2><span class="n" style="background:var(--navy)">1</span>Two separate security gates</h2>
+    <table>
+      <tr><th style="width:36mm">Setup</th><th>Behaviour on launch / background return</th></tr>
+      <tr><td><span class="pill p-bl">ID ONLY</span></td><td>Enter your device-bound Predictor ID (or Master ID <code>STSRNG</code>).</td></tr>
+      <tr><td><span class="pill p-pu">PHONE ONLY</span></td><td>Unlocks directly via Android PIN, pattern, password or biometrics.</td></tr>
+      <tr><td><span class="pill p-em">BOTH</span></td><td>Step 1: ID Number lock, followed by Step 2: Android screen lock.</td></tr>
+      <tr><td><span class="pill p-nv">NEITHER</span></td><td>Opens directly without a lock gate.</td></tr>
+    </table>
+    <div class="cols">
+      <div class="box b-bl" style="margin:0"><div class="t">Full-App Portrait PiP</div><p>Tap <b>ENTER PICTURE-IN-PICTURE</b> (or enable Auto-Enter PiP on leave) to float the complete 9:16 portrait UI — live gauge, Signal %, NEXT/PREVIOUS, countdown and controls — steady and flicker-free inside the PiP window.</p></div>
+      <div class="box b-am" style="margin:0"><div class="t">Auto-Lock &amp; Double Exit</div><p>Choose Immediate, 1m, 5m, 15m or 30m background lock delay. PiP floating mode stays unlocked until closed; Double Exit prevents accidental back-button closes.</p></div>
+    </div>
+    <h2><span class="n" style="background:var(--pur)">2</span>Edge-to-Edge Cyber-Samurai Backdrop &amp; 10 Palettes</h2>
+    <p>All 10 palettes (Crimson, Neon, Emerald*, Gold, Amethyst, Cobalt, Light, Graphite, Slate, Sunset) render edge-to-edge over the darkened cyber-samurai photo for high UI text contrast, dynamically re-tinting the orbital gauge, cards, bottom nav pill and launch screen.</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:2mm">
+      <div class="card"><span class="dot" style="background:#FF1744"></span> <b>Crimson</b></div>
+      <div class="card"><span class="dot" style="background:#00E5FF"></span> <b>Neon</b></div>
+      <div class="card"><span class="dot" style="background:#00FF88"></span> <b>Emerald*</b></div>
+      <div class="card"><span class="dot" style="background:#FFC107"></span> <b>Gold</b></div>
+      <div class="card"><span class="dot" style="background:#B347FF"></span> <b>Amethyst</b></div>
+      <div class="card"><span class="dot" style="background:#29B6F6"></span> <b>Cobalt</b></div>
+      <div class="card"><span class="dot" style="background:#35A9FF"></span> <b>Light</b></div>
+      <div class="card"><span class="dot" style="background:#64748B"></span> <b>Graphite</b></div>
+      <div class="card"><span class="dot" style="background:#80CBC4"></span> <b>Slate</b></div>
+      <div class="card"><span class="dot" style="background:#FF7A1A"></span> <b>Sunset</b></div>
+    </div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>8 / 16</span></div>
+</section>
+
+<!-- ============ 9 · SOUND SYSTEM, NOTES & BACKUP ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>08 · SOUND SYSTEM, NOTES &amp; BACKUP</span></div>
+  <div class="pad">
+    <div class="kicker">Audio, haptics &amp; records</div>
+    <h1>Voice, Sound System, Notes &amp; Auto-Backup</h1>
+    <table>
+      <tr><th style="width:44mm">Feature</th><th>Details</th></tr>
+      <tr><td><span class="pill p-em">SOUND SYSTEM</span></td><td>Independent switches for Gauge Chimes, Countdown Pings (10s–1s), and Jackpot Fanfare (20x+), backed by TEST SOUND.</td></tr>
+      <tr><td><span class="pill p-am">Haptic Intensity Slider</span></td><td>Adjust vibration strength &amp; pulse duration from 10% to 100% with live preview.</td></tr>
+      <tr><td><span class="pill p-bl">Robotic Voice TTS</span></td><td>Speaks armed chains, T-10s warnings, spoken countdown (10s–1s), fired targets, jackpots &amp; holds. Pick voices, engines, presets (Classic Robot, Deep Bot, Alien…), pitch, speed &amp; volume.</td></tr>
+      <tr><td><span class="pill p-em">History Notes &amp; Search</span></td><td>Tap Note on any entry to attach a custom note (up to 140 chars), search entries by note or multiplier, or swipe left/right to clear an entry.</td></tr>
+      <tr><td><span class="pill p-nv">Auto-Clear &amp; JSON Backup</span></td><td>Optional auto-clear past 50 entries. Auto-Backup saves <code>signal_history_backup.json</code> every 30s and on changes/pause, with Restore &amp; Save JSON.</td></tr>
+      <tr><td><span class="pill p-bl">Export Signal History</span></td><td>Saves a readable <code>.txt</code> file via Android's system file picker including all attached custom notes alongside timestamps and multipliers.</td></tr>
+    </table>
+    <div class="box b-em"><div class="t">Permissions &amp; Languages</div><p>On first launch Android asks for location and notification permissions once; file imports/exports use Android's secure document picker without storage permissions. Interface languages include English, , Afrikaans, isiZulu, isiXhosa, Kiswahili, French, Spanish, Portuguese &amp; German.</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>9 / 16</span></div>
+</section>
+
+<!-- ============ 10 · UNDER THE HOOD ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>09 · UNDER THE HOOD &amp; RESPONSIBLE PLAY</span></div>
+  <div class="pad">
+    <div class="kicker">The engine, explained</div>
+    <h1>How signals are generated &amp; good habits</h1>
+    <div class="flow">
+      <div class="s" style="background:var(--blue)">Crash time<br>+ multiplier</div><div class="a">▶</div>
+      <div class="s" style="background:var(--pur)">FNV-1a seed<br>hash</div><div class="a">▶</div>
+      <div class="s" style="background:var(--amber)">Local PRNG<br>sequence</div><div class="a">▶</div>
+      <div class="s" style="background:var(--em)">6 timed<br>signals</div>
+    </div>
+    <ul>
+      <li><b>Deterministic seed:</b> Your crash time + multiplier always produce the exact same targets and SHA-256 fingerprint.</li>
+      <li><b>One timing engine:</b> STS RNGV12 uses six fixed intervals (+2, +4, +5, +7, +9 and +10 minutes) with 1–6 signals (Page 11).</li>
+      <li><b>Zero external game feed:</b> No Aviator round outcomes are fetched from any server.</li>
+    </ul>
+    <div class="box b-rd"><div class="t">Why patterns never predict future rounds</div><p>Each real Aviator round is cryptographically independent. A pink streak, a low run, a 4x recovery or a Blue Train minute does not increase the probability of the next round.</p></div>
+    <h2><span class="n">✓</span>Good-habit checklist</h2>
+    <div class="cols">
+      <div class="box b-em" style="margin:0"><div class="t">Before &amp; during play</div><p>• Set strict budget &amp; session time limits.<br>• Never raise stakes to chase losses.<br>• Take a break every 30–45 minutes.</p></div>
+      <div class="box b-bl" style="margin:0"><div class="t">Protect your wellbeing</div><p>• Never stake bill, rent or family money.<br>• Never borrow to play.<br>• Stop at once if it stops being fun (begambleaware.org).</p></div>
+    </div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>10 / 16</span></div>
+</section>
+
+<!-- ============ 11 · STS RNGV12 ENGINE & SECURITY ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>10 · STS RNGV12 ENGINE &amp; SECURITY</span></div>
+  <div class="pad">
+    <div class="kicker">STS · RNGV12 · STS_RNGV12</div>
+    <h1>One permanent engine · six fixed intervals</h1>
+    <p>STS_RNGV12 is the sole active engine. It schedules the six fixed offsets +2, +4, +5, +7, +9 and +10 minutes; the number of signals (1–6) is chosen in Settings.</p>
+    <h2><span class="n" style="background:var(--blue)">1</span>Fixed intervals</h2>
+    <table class="tight"><tr><th>Signals 1–6</th><td>+2m · +4m · +5m · +7m · +9m · +10m (fixed)</td></tr></table>
+    <h2><span class="n" style="background:var(--pur)">2</span>Seed and PRNG</h2>
+    <p>Seed text: <code>HH:MM:SS|multiplier|RNGV12</code>. Hash: FNV-1a 32-bit, initial value <code>2166136261</code>, prime <code>16777619</code>. PRNG state: <code>(state × 1664525 + 1013904223) mod 2^32</code>; output = state / 4294967296.</p>
+    <h2><span class="n" style="background:var(--em)">3</span>Seconds categories</h2>
+    <table class="tight"><tr><th>Category</th><th>Original seconds</th><th>Generated seconds</th></tr>
+      <tr><td>1</td><td>01–20</td><td>Random 01–20</td></tr><tr><td>2</td><td>21–40</td><td>Random 21–40</td></tr><tr><td>3</td><td>41–59</td><td>Random 41–59</td></tr>
+    </table>
+    <p>The category is selected once from the original recorded crash seconds. Each selected interval receives its own deterministic random second within that category.</p>
+    <h2><span class="n" style="background:var(--am)">4</span>Multiplier paths</h2>
+    <table class="tight"><tr><th>Path</th><th>Condition</th><th>Generated range</th></tr>
+      <tr><td>Purple</td><td>Crash multiplier ≥5 and &lt;10</td><td>2–9x</td></tr>
+      <tr><td>Boost A</td><td>Near 10/14/16; intervals +5, +7, +9, +10</td><td>30–70x</td></tr>
+      <tr><td>Boost B</td><td>Near 11/17/23; intervals +7, +9, +10</td><td>78–151x</td></tr>
+      <tr><td>Default</td><td>No configured path matches</td><td>10–20x</td></tr>
+    </table>
+    <p class="small">Near means an absolute difference strictly below 0.4. The random roll is rounded down to two decimal places.</p>
+    <h2><span class="n" style="background:var(--pur)">5</span>SHA-256 &amp; Android Keystore HMAC</h2>
+    <p>The fingerprint identifies STS_RNGV12, its inputs and the generated schedule. HMAC-SHA-256 is produced through Android Keystore where supported. These are integrity features, not prediction guarantees.</p>
+    <div class="box b-am"><div class="t">Responsible use</div><p>STS RNGV12 is deterministic local software. It does not access Aviator's private server or guarantee future crash outcomes.</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>11 / 16</span></div>
+</section>
+
+<!-- ============ 12 · SUPPORTING MULTIPLIER ANALYSIS ============ -->
+<section class="page sts-page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>11 · SUPPORTING MULTIPLIER ANALYSIS</span></div>
+  <div class="pad">
+    <div class="kicker">STS supporting analysis utilities</div>
+    <h1>Understanding the analysis tools</h1>
+    <p>These functions summarize supplied inputs, generated schedules or recorded sample data. They are descriptive calculation tools, not forecasts of the next Aviator round.</p>
+    <h2><span class="n" style="background:var(--blue)">1</span>Multiplier pattern features</h2>
+    <p>For an entered multiplier, supporting analysis utilities report whole-number and decimal digits, whole-number digit sum, adjacent repeated digits, whole-number palindrome, matching first/last digits, and distance to the nearest configured anchor (default: 10, 14, 16, 11, 17, 23).</p>
+    <h2><span class="n" style="background:var(--amber)">2</span>Descriptive statistics</h2>
+    <p>For recorded multiplier values: sample size, mean, median, minimum, maximum, population standard deviation, and the implemented 25th/75th percentile positions. Default minimum sample is 30. A smaller sample is <b>INSUFFICIENT_SAMPLE</b>; an available sample is descriptive only, not predictive.</p>
+    <h2><span class="n" style="background:var(--pur)">3</span>Time confluence</h2>
+    <p>Supplied target timestamps are clustered within the default 10-second tolerance. The result reports cluster members, spread and agreement fraction. At least two-thirds agreement is <b>CALCULATION_CLUSTER</b>; otherwise <b>DISAGREEMENT</b>. This measures agreement between calculation paths only.</p>
+    <h2><span class="n">4</span>Calculation Quality Index (CQI)</h2>
+    <table class="tight">
+      <tr><th>Component</th><th style="width:28mm">Weight</th></tr>
+      <tr><td>Input validity</td><td>25</td></tr>
+      <tr><td>Timestamp freshness</td><td>20</td></tr>
+      <tr><td>Engine agreement</td><td>20</td></tr>
+      <tr><td>Data completeness</td><td>20</td></tr>
+      <tr><td>Schedule integrity</td><td>15</td></tr>
+    </table>
+    <p>Missing components are omitted and remaining weights renormalized. HIGH = 80–100; MODERATE = 55–79; LOW = below 55. CQI is a calculation/data-quality score, not a probability of winning or of any multiplier.</p>
+    <h2><span class="n" style="background:var(--red)">5</span>Target status</h2>
+    <ul>
+      <li><b>PENDING:</b> Current time is before the target timestamp.</li>
+      <li><b>FIRED:</b> Target time has arrived and is within the default 10-second late window.</li>
+      <li><b>MISSED:</b> Target time is more than the late-window threshold in the past.</li>
+    </ul>
+    <div class="box b-rd"><div class="t">Important limitation</div><p>A pattern label, high CQI, matching time cluster, deterministic seed or FIRED status does not mean a game outcome is due or more likely. Aviator outcomes are generated independently. Never use these outputs to increase stakes, chase losses or treat a signal as guaranteed.</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>12 / 16</span></div>
+</section>
+
+<!-- ============ 13 · TROUBLESHOOTING & QUICK CUT-OUT CARD ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>12 · TROUBLESHOOTING &amp; QUICK REFERENCE</span></div>
+  <div class="pad">
+    <div class="kicker">When something looks wrong</div>
+    <h1>Troubleshooting &amp; Quick Reference Card</h1>
+    <table class="tight">
+      <tr><th style="width:46mm">Problem</th><th>Try this</th></tr>
+      <tr><td>ENTER TIME / EXPIRED</td><td>Fill Input 1 (HH:MM:SS) with a recent crash whose first signal hasn't already passed.</td></tr>
+      <tr><td>Stuck on STOP / HOLD</td><td>Enter a new crash time and multiplier and tap GENERATE SIGNAL to clear Recovery Hold.</td></tr>
+      <tr><td>No sound or voice</td><td>Enable Sound System toggles (Chimes/Pings/Fanfare) or Robotic Voice + check media volume.</td></tr>
+      <tr><td>Screen-lock turns off</td><td>Set an Android PIN, pattern or biometric first in system settings, then re-enable.</td></tr>
+      <tr><td>Restore cleared history</td><td>Open Settings &rarr; Signal History Management and tap RESTORE JSON from local auto-backup.</td></tr>
+    </table>
+    <div class="cheat">
+      <div class="ch">QUICK REFERENCE · CUT-OUT CARD</div>
+      <div class="cb">
+        <div><b>STS RNGV12 offsets</b><br>+2, +4, +5, +7, +9, +10 min</div>
+        <div><b>Seconds</b><br>Seeded random second within the original seconds category</div>
+        <div><b>Standard targets</b><br>10x – 20x (all signals)</div>
+        <div><b>Purple path</b><br>2.00x to &lt;10.00x &rarr; 2x – 9x</div>
+        <div><b>Boost A</b><br>10 / 14 / 16x (&lt;0.4) &rarr; +5, +7, +9, +10m &rarr; 30–70x</div>
+        <div><b>Boost B</b><br>11 / 17 / 23x (&lt;0.4) &rarr; +7, +9, +10m &rarr; 78–151x</div>
+        <div><b>Signal % strength</b><br>Green &ge;70% · Amber 40–69% · Red &lt;40%</div>
+        <div><b>Recovery hold</b><br>~4x · .xx · .01/.10 · mirror (Master ID: STSRNG)</div>
+        <div><b>Blue Train</b><br>:01 :03 :06 :08 (+10 min each series)</div>
+        <div><b>T-10s &amp; Audio</b><br>T-10s warning · Spoken 10s–1s · Pings · Fanfare</div>
+        <div><b>Portrait PiP</b><br>Flicker-free 9:16 overlay + NEXT/PREVIOUS</div>
+        <div><b>History &amp; Backup</b><br>Notes · Search · Swipe clear · Auto-clear &gt;50 · JSON backup</div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>13 / 16</span></div>
+</section>
+
+<!-- ============ 14 · LAUNCH GAUGE & CLEAN INTERFACE ============ -->
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>13 · LAUNCH GAUGE &amp; INTERFACE</span></div>
+  <div class="pad">
+    <div class="kicker">APP PRESENTATION</div>
+    <h1>Launch screen &amp; clean interface</h1>
+    <p>The system pre-splash cold launch displays the black-backed real Aviator app icon before handing off smoothly to the in-app launch screen, which uses the same orbital gauge structure as the Home screen: matching circular radar, rotating orbital tracks, sweep animation, centred multiplier, phase, Signal % and countdown positions. The launch percentage is only a loading-progress indicator; it is not a live prediction or a probability.</p>
+    <h2><span class="n">1</span>Real app icon pre-splash &amp; consistent radar layout</h2>
+    <ul>
+      <li><b>Black-backed app icon launch:</b> The Android launcher icon, app header badge and pre-splash window all display the black-backed real Aviator app icon inside the safe circular launch frame before opening the theme-tinted orbital gauge.</li>
+      <li><b>Same geometry:</b> The splash and Home gauges use the same responsive circular dimensions and concentric orbital layers.</li>
+      <li><b>Responsive sizing:</b> The gauge scales to the available screen width and reduces on short displays while remaining centred.</li>
+      <li><b>Safe-area alignment:</b> The launch overlay accounts for Android status and navigation insets so its centre does not drift or clip.</li>
+    </ul>
+    <h2><span class="n" style="background:var(--blue)">2</span>Compact Settings and navigation</h2>
+    <ul>
+      <li><b>Settings controls:</b> Settings shows concise control names and switches. Detailed engine explanations and operating instructions are kept in this Field Guide.</li>
+      <li><b>Bottom navigation:</b> The Home, Settings and Guide navigation capsule is centred with balanced icon and label spacing.</li>
+      <li><b>Engine labels:</b> Use <b>STS RNGV12</b> as the sole engine reference throughout the app and guide.</li>
+    </ul>
+    <div class="box b-am"><div class="t">If launch display looks misaligned</div><p>Close and reopen the app. If the problem persists, update the app build and check Android display-size or font-size overrides. The app's launch progress does not confirm a live game connection or future result.</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>14 / 16</span></div>
+</section>
+
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>14 · APPLICATION-WIDE STRATEGY NOTES</span></div>
+  <div class="pad">
+    <div class="kicker">A · SHARED REFERENCES</div>
+    <h1>Application-wide strategy notes</h1>
+    <p>STS RNGV12 is the sole active engine. The six fixed intervals, seeded seconds, multiplier paths and PRNG are documented in the engine section.</p>
+    <table class="tight">
+      <tr><th style="width:38mm">Reference</th><th>Values</th></tr>
+      <tr><td><span class="pill p-bl">Permitted intervals</span></td><td><code>[2, 4, 5, 7, 9, 10]</code> minutes (fixed). Number of signals (Settings): 1–6, the first N of these offsets.</td></tr>
+      <tr><td><span class="pill p-am">Power minutes</span></td><td>Power minute numbers are <code>3</code> and <code>8</code>: the minute of the occurred crash time ends in 3 or 8, or its tens digit is 3 (the last or second-last digit of the minutes). Power minutes bring <b>Jackpots</b> and <b>Recovery</b>.</td></tr>
+      <tr><td><span class="pill p-em">Jackpot minutes</span></td><td>Jackpot minute numbers are <code>4</code>, <code>7</code> and <code>9</code>: the last or second-last digit of the minutes in the occurred crash time. A generated multiplier of <code>20x</code> or higher is classified as a jackpot signal.</td></tr>
+      <tr><td><span class="pill p-pu">Recovery numbers</span></td><td>Multipliers with the same digits after the decimal point, or the same digits on both sides of it: <code>3.44</code> · <code>1.66</code> · <code>2.00</code> · <code>8.08</code> · <code>9.09</code> and so forth. These are the ones that result in the <b>Blue Train</b>.</td></tr>
+    </table>
+    <h2><span class="n" style="background:var(--blue)">1</span>Seconds categories</h2>
+    <table class="tight">
+      <tr><th>Category</th><th>Seconds range</th><th>Generated second range</th></tr>
+      <tr><td>Category 1</td><td>01–20</td><td><b>Random 01–20</b></td></tr>
+      <tr><td>Category 2</td><td>21–40</td><td><b>Random 21–40</b></td></tr>
+      <tr><td>Category 3</td><td>41–59</td><td><b>Random 41–59</b></td></tr>
+    </table>
+    <ol>
+      <li>Read the original recorded crash time and take its seconds.</li>
+      <li>Find the category containing those seconds, <b>once</b>.</li>
+      <li>Select the category once, then draw a seeded random second from that category for each signal.</li>
+    </ol>
+    <p class="small">Do not use the last digit of the seconds or change the selected category between signals.</p>
+    <div class="box b-em"><div class="t">Example · 08:21:23</div><p>Seconds 23 select Category 2 (21–40). Each selected interval receives an individual seeded random second from 21–40.</p></div>
+    <h2><span class="n" style="background:var(--pur)">2</span>How this guide is organised</h2>
+    <ul>
+      <li><b>A · Application-wide notes</b> (this page): Power minutes, Recovery numbers, seconds categories and the six fixed STS RNGV12 intervals.</li>
+      <li><b>B · Engine-specific calculations</b> (pages 10–11): input processing, interval formula, multiplier calculation, signal times, sequence and validation for STS RNGV12.</li>
+      <li><b>C · Application features</b>: Radar, Blue Train, countdown, history, Settings, Picture-in-Picture.</li>
+    </ul>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>15 / 16</span></div>
+</section>
+
+<section class="page">
+  <div class="hd"><span><b>PREDICTOR</b> · FIELD GUIDE</span><span>15 · LAST PATTERNS STRATEGY</span></div>
+  <div class="pad">
+    <div class="kicker">C · HISTORY WATCH MODULE</div>
+    <h1>STS Last Patterns Strategy (v1.0.1)</h1>
+    <p>Reads the recent round history (last <b>40</b> rounds, oldest to newest), groups consecutive rounds of the same colour and looks for one specific sequence. It is a <b>history watch</b> and never changes the STS RNGV12 prediction calculations. Historical patterns are observations, not reliable predictions of future crash outcomes.</p>
+    <table class="tight">
+      <tr><th style="width:38mm">Colour</th><th>Multiplier</th></tr>
+      <tr><td><span class="pill p-bl">BLUE</span></td><td><code>1.00x – 1.99x</code></td></tr>
+      <tr><td><span class="pill p-pu">PURPLE</span></td><td><code>2.00x – 9.99x</code></td></tr>
+      <tr><td><span class="pill p-rd">PINK</span></td><td><code>10.00x and above</code> (breaks any Blue run)</td></tr>
+    </table>
+    <h2><span class="n" style="background:var(--blue)">1</span>Target sequence</h2>
+    <table class="tight">
+      <tr><th>Step</th><th>Group</th><th>Count rule</th></tr>
+      <tr><td>1</td><td>BLUE</td><td>exactly 2</td></tr>
+      <tr><td>2</td><td>PURPLE</td><td>exactly 1</td></tr>
+      <tr><td>3</td><td>BLUE</td><td>exactly 3</td></tr>
+      <tr><td>4</td><td>PURPLE</td><td>exactly 2</td></tr>
+      <tr><td>5</td><td>BLUE</td><td>3 or more</td></tr>
+    </table>
+    <div class="box b-em"><div class="t">Follow-up: 4 consecutive Blue</div><p>The four follow-up Blue results continue the same Blue run as step 5, so the final run must reach <b>7 Blue</b> (3 + 4).</p></div>
+    <h2><span class="n" style="background:var(--amber)">2</span>Status levels</h2>
+    <table class="tight">
+      <tr><th>Status</th><th>Code</th><th>When it appears</th></tr>
+      <tr><td><span class="pill p-rd">HIGH_CAUTION</span></td><td><code>STS_PATTERN_04</code></td><td>Sequence found and its final Blue run has reached 7.</td></tr>
+      <tr><td><span class="pill p-am">PATTERN_WATCH</span></td><td><code>STS_PATTERN_01</code></td><td>Sequence found. Keep monitoring.</td></tr>
+      <tr><td><span class="pill p-bl">BLUE_STREAK_WATCH</span></td><td><code>STS_BLUE_04</code></td><td>No sequence, current Blue streak of 4 or more.</td></tr>
+      <tr><td><span class="pill p-em">NORMAL</span></td><td><code>STS_NORMAL</code></td><td>No warning pattern in the history.</td></tr>
+    </table>
+    <div class="box b-am"><div class="t">Worked example</div><p><code>1.45 1.82 · 2.45 · 1.32 1.76 1.91 · 2.15 3.40 · 1.21 1.55 1.88 1.40 1.62 1.73 1.95</code> &rarr; groups 2 Blue · 1 Purple · 3 Blue · 2 Purple · <b>7 Blue</b> &rarr; <b>HIGH_CAUTION</b> (<code>STS_PATTERN_04</code>).</p></div>
+    <div class="box b-rd"><div class="t">Remember</div><p>A warning means &ldquo;look closely&rdquo;, not &ldquo;this will happen&rdquo;. Invalid values are ignored. Module file: <code>STS_LAST_PATTERNS_STRATEGY.js</code> (<code>docs/last-patterns</code>).</p></div>
+  </div>
+  <div class="ft"><span>STS AVIATOR PREDICTOR · RNGV12 Field Guide</span><span>16 / 16</span></div>
+</section>
+
+</body></html>
