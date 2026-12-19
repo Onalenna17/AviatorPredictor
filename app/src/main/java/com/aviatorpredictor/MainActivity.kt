@@ -1572,7 +1572,14 @@ class MainActivity : ComponentActivity() {
         // Keep externalUi false so onUserLeaveHint() is allowed to float Predictor over the betting app.
         setExternalUi(false)
         pendingPipOnSiteLaunch = canPip
-        if (canPip) updatePipParams()
+        if (canPip) {
+            updatePipParams()
+            try {
+                tryEnterPipWithFallback()
+            } catch (e: Exception) {
+                android.util.Log.w("PredictorPiP", "launchUrlWithPip enterPip failed: ${e.message}")
+            }
+        }
 
         val launched = openUrlInBrowser(url, markExternal = false)
         if (!launched) {
@@ -1954,12 +1961,11 @@ class MainActivity : ComponentActivity() {
         val rw = root.width
         val rh = root.height
         if (rw <= 0 || rh <= 0 || pipFrozenW <= 0 || pipFrozenH <= 0) return
-        val contentH = if (pipFrozenContentH > 0) pipFrozenContentH else pipFrozenH
-        // FIT scale (min), centered inside the PiP window, clipping only form cards below Get Prediction.
-        val s = kotlin.math.min(rw / pipFrozenW.toFloat(), rh / contentH.toFloat())
+        // FIT scale (min) for the ENTIRE app UI (pipFrozenW x pipFrozenH), centered inside the PiP window with zero clipping.
+        val s = kotlin.math.min(rw / pipFrozenW.toFloat(), rh / pipFrozenH.toFloat())
         val scaledW = pipFrozenW * s
-        val scaledH = contentH * s
-        webView.clipBounds = android.graphics.Rect(0, 0, pipFrozenW, contentH)
+        val scaledH = pipFrozenH * s
+        webView.clipBounds = null
         webView.scaleX = s
         webView.scaleY = s
         webView.translationX = (rw - scaledW) * 0.5f
