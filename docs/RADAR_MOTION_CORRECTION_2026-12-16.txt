@@ -1,0 +1,16 @@
+STS AVIATOR PREDICTOR — RADAR MOTION CORRECTION
+Date: 2026-12-16
+
+- Outer scanning perimeter: clockwise, continuous.
+- Inner segmented ring: anticlockwise, continuous.
+- Main radar wedge: clockwise, continuous.
+- Aircraft and detection markers: fixed.
+- Removed the orbiting decorative dot.
+- Replaced fixed radar purple/pink/gold colours with active palette variables.
+- Added explicit SVG transform-box/origin rules and dedicated WebView-safe keyframes.
+- Motion remains enabled under Android reduced-motion preferences.
+
+Validation:
+- Six inline JavaScript blocks passed Node syntax checks.
+- ZIP archive integrity checked after packaging.
+- Android Gradle compilation not run; build status is unverified.

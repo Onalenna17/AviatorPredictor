@@ -1,0 +1,6 @@
+{
+  "name": "Predictor",
+  "description": "ABK Aviator Predictor application with AI support assistant",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

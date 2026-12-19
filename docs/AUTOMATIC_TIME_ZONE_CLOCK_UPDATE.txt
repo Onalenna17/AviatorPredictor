@@ -1,0 +1,7 @@
+STS AUTOMATIC TIME-ZONE CLOCK UPDATE
+
+The LIVE CLOCK now shows an automatically detected time-zone label on its right side. Example: GMT+2 GABORONE.
+
+Implementation uses Intl.DateTimeFormat().resolvedOptions().timeZone to detect the device IANA time zone, and timeZoneName: shortOffset to display the current GMT offset. The label refreshes with the live clock, so offset changes (including daylight-saving changes) are reflected. It does not hard-code Gaborone; another device time zone displays its own offset and location label.
+
+The date above the clock remains device-local.

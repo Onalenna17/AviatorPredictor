@@ -1,0 +1,20 @@
+STS AVIATOR PREDICTOR — PiP STABILITY & RADAR WEDGE FIX
+Date: 2026-12-16
+
+Issue 1: The radar wedge could appear stationary in PiP.
+Fix: Added a dedicated PiP-only clockwise wedge animation, forced visible/running state and explicit transform origin.
+
+Issue 2: PiP flicker/blinking.
+Fix:
+- Removed ResizeObserver feedback on the scaled app root.
+- Removed visualViewport scroll-triggered rescaling.
+- Use stable layout viewport dimensions, quantized to 8px.
+- Ignore minor viewport changes under 16px.
+- Guard duplicate native PiP state callbacks.
+- Keep PiP app/screen visible and disable layout transitions.
+
+Validation:
+- Six inline JavaScript blocks passed Node syntax checks.
+- Archive integrity checked after packaging.
+- Android Gradle build not run.
+- Final on-device PiP confirmation still required.
