@@ -1989,37 +1989,12 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
         </div>
         <label class="switch"><input type="checkbox" data-setting="fullscreenModeEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
-      <div class="pip-control-box">
-        <div class="pip-control-head">
-          <div class="t-title" data-i18n="set_auto_pip">Picture-in-Picture HUD</div>
-          <span class="pip-status-badge" id="pipStatusBadge" style="display:none">CHECKING</span>
+      <div class="toggle-row" data-key="pipAutoEnterEnabled">
+        <div class="t-left">
+          <span class="t-ico"><svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg></span>
+          <div><div class="t-title" data-i18n="set_auto_pip">Picture-in-Picture Mode</div></div>
         </div>
-        <div class="pip-status-hint" id="pipStatusHint" style="display:none">Keep your live radar floating over Aviator or Bet267.</div>
-        <div class="tuning-sub-lbl" style="display:none"><span>PiP Window Shape</span><strong id="pipAspectLabel">9:16 Portrait</strong></div>
-        <div class="chip-row pip-aspect-chips" id="pipAspectChips" style="margin-bottom:10px;display:none">
-          <button type="button" class="tune-chip active" data-pip-aspect="9:16" onclick="setPipAspect('9:16')">9:16</button>
-          <button type="button" class="tune-chip" data-pip-aspect="3:4" onclick="setPipAspect('3:4')">3:4</button>
-          <button type="button" class="tune-chip" data-pip-aspect="1:1" onclick="setPipAspect('1:1')">1:1</button>
-          <button type="button" class="tune-chip" data-pip-aspect="16:9" onclick="setPipAspect('16:9')">16:9</button>
-        </div>
-        <div class="toggle-row" style="padding:4px 0;border-bottom:0;">
-          <div class="t-left">
-            <div><div class="t-title" style="font-size:12px;">Auto-Enter PiP on Home / Switch</div></div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" data-setting="pipAutoEnterEnabled" onchange="toggleSetting(this)">
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="btn-row" style="display:none">
-          <button type="button" class="btn-filled" onclick="triggerEnterPip()">
-            <svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg>
-            <span data-i18n="btn_float_pip">FLOAT IN PIP</span>
-          </button>
-          <button type="button" class="btn-outline" id="pipSettingsBtn" onclick="openPipSettings()" style="flex:0 0 auto;padding:12px;">
-            <span>PiP Settings</span>
-          </button>
-        </div>
+        <label class="switch"><input type="checkbox" data-setting="pipAutoEnterEnabled" onchange="toggleSetting(this)"><span class="slider"></span></label>
       </div>
       <div class="toggle-row" data-key="deviceAuthEnabled">
         <div class="t-left">
@@ -3044,7 +3019,7 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
     roboticVoiceEnabled:false, voiceCountdownEnabled:true, voicePreset:"classic", voicePitch:0.6, voiceRate:0.85, voiceVolume:100, voiceName:"", voiceLang:"all", voiceEngine:"",
     notificationsEnabled:false,
     preSignalAlertEnabled:true, blueTrainAlertEnabled:true, jackpotAlarmEnabled:true,
-    fullscreenModeEnabled:false, pipAutoEnterEnabled:false, pipAspect:"9:16", deviceAuthEnabled:false,
+    fullscreenModeEnabled:false, pipAutoEnterEnabled:true, pipAutoDefaultV3:true, pipAspect:"9:16", deviceAuthEnabled:false,
     appLanguage:"en", signalRefreshTuningEnabled:false, signalRefreshRateMs:150,
     autoClearHistoryEnabled:false, autoBackupEnabled:true, alwaysOnDisplayEnabled:false,
     continuous24hEnabled:false, roundCadenceMode:"balanced", cashoutRatioMode:"50",
@@ -3054,7 +3029,14 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
     var s = Object.assign({}, DEFAULT_SETTINGS);
     try {
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      if(saved && typeof saved === "object") Object.assign(s, saved);
+      if(saved && typeof saved === "object") {
+        Object.assign(s, saved);
+        if (!saved.pipAutoDefaultV3) {
+          s.pipAutoEnterEnabled = true;
+          s.pipAutoDefaultV3 = true;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch(_e) {}
+        }
+      }
     } catch(e) {}
     return s;
   })();
@@ -3985,14 +3967,16 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
     alert(tr("al_pip_android"));
   };
 
-  function setPipAuto(enabled) {
+  function setPipAuto(enabled, silent) {
     try {
-      if (nativeHas("setPipAutoEnter")) {
+      if (silent && nativeHas("setPipAutoEnterSilent")) {
+        AndroidApp.setPipAutoEnterSilent(!!enabled);
+      } else if (nativeHas("setPipAutoEnter")) {
         AndroidApp.setPipAutoEnter(!!enabled);
       }
     } catch(e) {}
 
-    if (enabled && nativeHas("isPipSupported") && !AndroidApp.isPipSupported()) {
+    if (!silent && enabled && nativeHas("isPipSupported") && !AndroidApp.isPipSupported()) {
       addLog("PIP NOT SUPPORTED ON THIS DEVICE", "warn");
     }
     window.refreshPipStatusUI();
@@ -4095,9 +4079,36 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
   var lastSafeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
   var lastPushedSafeKey = "";
 
-  /* PiP v2: no JS layout work. Android scales the frozen full-size WebView natively, so the only job
-     here is to flip a class (hides FABs / nav / popups) and show the home screen while floating. */
-  window.syncPipLayout = function() {};
+  /* Reconstructed PiP: Android freezes the WebView at its crisp phone width and FIT-scales/centers
+     only the live dashboard slice (header through Get Prediction). JS measures & reports that exact
+     height while full-screen and flips .pipmode on enter/exit (zero relayout while floating). */
+  var lastReportedPipH = 0;
+  window.reportPipContentHeight = function(force) {
+    if (document.body.classList.contains("pipmode")) return;
+    if (!nativeHas("reportPipContentHeight")) return;
+    var appEl = document.getElementById("app");
+    var home = document.getElementById("screen-home");
+    var anchor = document.getElementById("btn") || document.getElementById("nextLine");
+    if (!appEl || !home || !home.classList.contains("active") || !anchor || !anchor.offsetHeight) return;
+    var y = 0, node = anchor, guard = 0;
+    while (node && node !== appEl && guard < 12) {
+      y += node.offsetTop || 0;
+      node = node.offsetParent;
+      guard++;
+    }
+    var h = Math.ceil(y + anchor.offsetHeight + 14);
+    if (h > 280 && (force || Math.abs(h - lastReportedPipH) > 8)) {
+      lastReportedPipH = h;
+      try { AndroidApp.reportPipContentHeight(h); } catch(e) {}
+    }
+  };
+  window.addEventListener("resize", function() {
+    if (!document.body.classList.contains("pipmode")) window.reportPipContentHeight(false);
+  }, { passive: true });
+
+  window.syncPipLayout = function() {
+    window.reportPipContentHeight(false);
+  };
 
   window.onPipChanged = function(inPip) {
     var isPip = !!inPip;
@@ -4120,6 +4131,8 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
       var pipHomeEl = document.getElementById("screen-home");
       if (pipHomeEl) pipHomeEl.scrollTop = 0;
       try { scrollPageTop(); } catch(e) {}
+    } else {
+      setTimeout(function() { window.reportPipContentHeight(true); }, 180);
     }
     if (typeof window.refreshPipStatusUI === "function") window.refreshPipStatusUI();
   };
@@ -7225,9 +7238,10 @@ var lg=s&&s.appLanguage;if(typeof lg==="string"&&/^[a-z]{2,3}$/.test(lg)){docume
   if(settings.notificationsEnabled && !hasNotificationPermission) { settings.notificationsEnabled = false; saveSettings(); }
   // push the saved display options to Android so they apply right after launch
   setFullscreen(!!settings.fullscreenModeEnabled);
-  setPipAuto(!!settings.pipAutoEnterEnabled);
+  setPipAuto(!!settings.pipAutoEnterEnabled, true);
   setPipAspect(settings.pipAspect || "9:16", true);
   window.refreshPipStatusUI();
+  setTimeout(function() { window.reportPipContentHeight(true); }, 350);
   document.addEventListener("visibilitychange", function(){
     if(document.hidden) { performAutoBackup("background"); }
     else { refreshNotifPermission(); pollNetworkStatus(); }

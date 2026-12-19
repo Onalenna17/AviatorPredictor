@@ -94,20 +94,22 @@ class MainActivity : ComponentActivity() {
     private fun currentLang(): String = ui.getString("appLanguage", "en") ?: "en"
     private fun ns(): NativeLocaleStrings = NativeStrings.forLang(currentLang())
     private var fullscreenOn = false
-    private var pipAuto = false
+    private var pipAuto = true
     private var pipAspect = "9:16"
     private var pipRequested = false
     private var pipTransition = false
     private var pendingPipOnSiteLaunch = false
-    // PiP v2: the WebView keeps its full-screen pixel size and is scaled natively while in PiP,
-    // so the page never re-lays-out during the transition (no black halves, no clipped text).
+    // Reconstructed PiP engine: WebView stays frozen at its full-phone size and is FIT-scaled
+    // and centered natively using pure translation/scale + clipBounds (zero relayout, zero crop,
+    // zero tile tearing on pinch/drag).
     private var pipFrozen = false
     private var pipExiting = false
     private var pipFrozenW = 0
     private var pipFrozenH = 0
+    private var pipFrozenContentH = 0
+    private var pipContentHpx = 0
     private var lastFullW = 0
     private var lastFullH = 0
-    private var pendingSiteUrl: String? = null
     private var externalUiAt = 0L
     private var themeTop = Color.parseColor("#021a08")
     private var themeMid = Color.parseColor("#041004")
@@ -157,25 +159,20 @@ class MainActivity : ComponentActivity() {
     private val pipTransitionTimeoutRunnable = Runnable {
         pipTransition = false
         if (!isInPip()) {
-            // The system never confirmed PiP: restore the normal full-screen layout.
             pipRequested = false
-            pendingSiteUrl = null
             if (pipFrozen && !pipExiting) unfreezeFromPip()
             js("window.onPipChanged && window.onPipChanged(false)")
         }
     }
     private val unfreezeRunnable = Runnable { if (!isInPip()) unfreezeFromPip() }
-    private val launchPendingSiteRunnable = Runnable {
-        val u = pendingSiteUrl
-        pendingSiteUrl = null
-        if (u != null && !isFinishing && !isDestroyed) openUrlInBrowser(u, markExternal = false)
-    }
     private val pipSyncRunnable = Runnable {
         syncPipUiState()
     }
     private fun syncPipUiState() {
         if (isFinishing || isDestroyed) return
         if (isInPip()) {
+            if (!pipFrozen) freezeForPip()
+            applyPipTransform()
             js("if(!document.body.classList.contains('pipmode')){window.onPipChanged&&window.onPipChanged(true);}")
         } else {
             js("window.onPipChanged && window.onPipChanged(false); window.refreshPipStatusUI && window.refreshPipStatusUI();")
@@ -374,18 +371,10 @@ class MainActivity : ComponentActivity() {
         @JavascriptInterface fun enterPip() { runOnUiThread { enterPipNow() } }
         @JavascriptInterface fun openPipSettings() { runOnUiThread { openAppPipSettings() } }
         @JavascriptInterface fun setPipAutoEnter(enabled: Boolean) {
-            runOnUiThread {
-                val changed = pipAuto != enabled
-                pipAuto = enabled
-                ui.edit().putBoolean("pipAuto", enabled).apply()
-                // Re-arm Android's auto-enter immediately: no need to toggle off/on or press FLOAT IN PIP.
-                updatePipParams()
-                if (enabled && changed && pipSupported() && !pipAllowedByUser()) {
-                    Toast.makeText(this@MainActivity, ns().pipEnableSettings, Toast.LENGTH_LONG).show()
-                    openAppPipSettings()
-                }
-                js("window.refreshPipStatusUI && window.refreshPipStatusUI()")
-            }
+            setPipAutoEnterInternal(enabled, silent = false)
+        }
+        @JavascriptInterface fun setPipAutoEnterSilent(enabled: Boolean) {
+            setPipAutoEnterInternal(enabled, silent = true)
         }
         @JavascriptInterface fun setPipAspectRatio(mode: String) {
             runOnUiThread {
@@ -395,6 +384,22 @@ class MainActivity : ComponentActivity() {
                 lastPipSourceBoundsKey = ""
                 updatePipParams()
                 js("window.refreshPipStatusUI && window.refreshPipStatusUI()")
+            }
+        }
+        @JavascriptInterface fun reportPipContentHeight(cssHeight: Double) {
+            runOnUiThread {
+                if (isInPip() || pipFrozen) return@runOnUiThread
+                val density = resources.displayMetrics.density.coerceAtLeast(1f)
+                val px = (cssHeight * density).toInt()
+                val maxH = if (lastFullH > 0) lastFullH else if (::root.isInitialized) root.height else 0
+                if (px > 200 && maxH > 0) {
+                    val clamped = px.coerceIn((maxH * 0.45f).toInt(), maxH)
+                    if (kotlin.math.abs(clamped - pipContentHpx) > 12) {
+                        pipContentHpx = clamped
+                        lastPipSourceBoundsKey = ""
+                        updatePipParams()
+                    }
+                }
             }
         }
 
@@ -565,7 +570,7 @@ class MainActivity : ComponentActivity() {
         windowLockTimeout = getSharedPreferences("protection", MODE_PRIVATE).getInt("lockTimeout", 1)
         fullscreenOn = ui.getBoolean("fullscreen", false)
         if (ui.getBoolean("alwaysOnDisplay", false)) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        pipAuto = ui.getBoolean("pipAuto", false)
+        pipAuto = if (ui.contains("pipAuto")) ui.getBoolean("pipAuto", true) else true
         pipAspect = normalizePipAspect(ui.getString("pipAspect", "9:16"))
         themeTop = ui.getInt("themeTop", themeTop)
         themeMid = ui.getInt("themeMid", themeMid)
@@ -636,11 +641,11 @@ class MainActivity : ComponentActivity() {
             val rw = right - left
             val rh = bottom - top
             if (pipFrozen) {
-                if (pipExiting && !isInPip() && rw >= pipFrozenW * 0.9f && rh >= pipFrozenH * 0.9f) {
+                if (pipExiting && !isInPip() && rw >= pipFrozenW * 0.85f && rh >= pipFrozenH * 0.85f) {
                     handler.removeCallbacks(unfreezeRunnable)
                     unfreezeFromPip()
                 } else {
-                    applyPipScale()
+                    applyPipTransform()
                 }
                 return@addOnLayoutChangeListener
             }
@@ -1537,33 +1542,47 @@ class MainActivity : ComponentActivity() {
      */
     private fun enterPipNowSilently(): Boolean = beginPip(fromUserGesture = false)
 
+    /**
+     * Launches the betting app/site FIRST synchronously inside the active user gesture so
+     * Android 10-16 Background Activity Launch (BAL) restrictions never block or drop the Intent.
+     * As MainActivity leaves the foreground for Betway/Bet267, onUserLeaveHint() smoothly enters PiP.
+     */
     private fun launchUrlWithPip(url: String) {
         if (isFinishing || isDestroyed) return
-        handler.removeCallbacks(launchPendingSiteRunnable)
-        pendingSiteUrl = null
+        handler.removeCallbacks(pendingPipSiteTimeoutRunnable)
 
         if (isInPip()) {
-            openUrlInBrowser(url, markExternal = false)
-            return
-        }
-        if (!pipSupported()) {
-            openUrlInBrowser(url, markExternal = false)
-            return
-        }
-        if (!pipAllowedByUser()) {
-            Toast.makeText(this, ns().pipEnableSettings, Toast.LENGTH_SHORT).show()
+            pendingPipOnSiteLaunch = false
             openUrlInBrowser(url, markExternal = false)
             return
         }
 
+        val canPip = pipSupported() && pipAllowedByUser()
+        if (!canPip && pipSupported() && !pipAllowedByUser()) {
+            Toast.makeText(this, ns().pipEnableSettings, Toast.LENGTH_SHORT).show()
+        }
+
+        pdfDialog?.dismiss()
+        hideSoftKeyboard()
+        if (lastKeyboardCssPx != 0) {
+            lastKeyboardCssPx = 0
+            js("window.onNativeKeyboard && window.onNativeKeyboard(0)")
+        }
+
+        // Keep externalUi false so onUserLeaveHint() is allowed to float Predictor over the betting app.
         setExternalUi(false)
-        if (beginPip(fromUserGesture = true)) {
-            // Open the site once the PiP window is up (see onPictureInPictureModeChanged). The timed
-            // fallback guarantees the tap is never swallowed if the callback is late.
-            pendingSiteUrl = url
-            handler.postDelayed(launchPendingSiteRunnable, 1100)
-        } else {
-            openUrlInBrowser(url, markExternal = false)
+        pendingPipOnSiteLaunch = canPip
+        if (canPip) updatePipParams()
+
+        val launched = openUrlInBrowser(url, markExternal = false)
+        if (!launched) {
+            pendingPipOnSiteLaunch = false
+            updatePipParams()
+            return
+        }
+
+        if (canPip) {
+            handler.postDelayed(pendingPipSiteTimeoutRunnable, 3000)
         }
     }
 
@@ -1798,22 +1817,50 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun setPipAutoEnterInternal(enabled: Boolean, silent: Boolean) {
+        runOnUiThread {
+            val changed = pipAuto != enabled
+            pipAuto = enabled
+            ui.edit().putBoolean("pipAuto", enabled).apply()
+            lastPipSourceBoundsKey = ""
+            updatePipParams()
+            if (!silent && enabled && changed && pipSupported() && !pipAllowedByUser()) {
+                Toast.makeText(this@MainActivity, ns().pipEnableSettings, Toast.LENGTH_LONG).show()
+                openAppPipSettings()
+            }
+            js("window.refreshPipStatusUI && window.refreshPipStatusUI()")
+        }
+    }
+
+    /** Returns the visible Home content height (header down through Get Prediction) inside full-screen px. */
+    private fun resolvePipContentHeight(fw: Int, fh: Int): Int {
+        if (fh <= 0 || fw <= 0) return fh
+        if (pipContentHpx > 0) return pipContentHpx.coerceIn((fh * 0.45f).toInt(), fh)
+        // Clean 9:16 top slice fallback before JS reports the exact measured height.
+        return (fw / 0.5625f).toInt().coerceIn((fh * 0.55f).toInt(), fh)
+    }
+
     @RequiresApi(26)
     private fun pipSourceRect(r: Rational): android.graphics.Rect? {
         if (!::root.isInitialized) return null
         val fw = if (pipFrozen) pipFrozenW else if (lastFullW > 0) lastFullW else root.width
         val fh = if (pipFrozen) pipFrozenH else if (lastFullH > 0) lastFullH else root.height
         if (fw <= 0 || fh <= 0) return null
-        val a = r.toFloat()
-        if (a <= 0f) return null
+        val contentH = if (pipFrozen && pipFrozenContentH > 0) pipFrozenContentH else resolvePipContentHeight(fw, fh)
+        val a = r.toFloat().coerceIn(0.42f, 2.38f)
         var rw = fw.toFloat()
         var rh = fw / a
-        if (rh > fh) { rh = fh.toFloat(); rw = fh * a }
+        if (rh > contentH) {
+            rh = contentH.toFloat()
+            rw = contentH * a
+        }
         val loc = IntArray(2)
         root.getLocationInWindow(loc)
+        val left = loc[0] + ((fw - rw) * 0.5f).toInt()
+        val top = loc[1]
         val w = rw.toInt().coerceAtLeast(2)
         val h = rh.toInt().coerceAtLeast(2)
-        return android.graphics.Rect(loc[0], loc[1], loc[0] + w, loc[1] + h)
+        return android.graphics.Rect(left, top, left + w, top + h)
     }
 
     @RequiresApi(26)
@@ -1827,9 +1874,9 @@ class MainActivity : ComponentActivity() {
             try { pipSourceRect(aspectRatio)?.let { builder.setSourceRectHint(it) } } catch (_: Exception) { }
         }
         if (Build.VERSION.SDK_INT >= 31) {
-            builder.setAutoEnterEnabled(pipAuto && !pipBlocked() && !isInPip())
-            // The page is scaled natively (never re-laid-out), so no cross-fade is needed.
-            builder.setSeamlessResizeEnabled(true)
+            builder.setAutoEnterEnabled((pipAuto || pendingPipOnSiteLaunch) && !pipBlocked() && !isInPip())
+            // Keep false for WebView so One UI scales the window smoothly without black half-screen tile tearing.
+            builder.setSeamlessResizeEnabled(false)
         }
         if (Build.VERSION.SDK_INT >= 33) {
             builder.setTitle("Predictor")
@@ -1840,16 +1887,34 @@ class MainActivity : ComponentActivity() {
 
     @RequiresApi(26)
     private fun tryEnterPipWithFallback(): Boolean {
-        val attempts = ArrayList<Pair<String, Boolean>>()
-        attempts.add(Pair(pipAspect, true))
-        attempts.add(Pair(pipAspect, false))
-        for (m in listOf("9:16", "3:4", "1:1", "16:9")) if (m != pipAspect) attempts.add(Pair(m, false))
-        for ((mode, rect) in attempts) {
+        val order = listOf(pipAspect, "9:16", "3:4", "1:1", "16:9").distinct()
+        for (mode in order) {
             try {
-                if (enterPictureInPictureMode(buildPipParams(resolvePipRational(mode), rect))) return true
-            } catch (_: Exception) { }
+                if (enterPictureInPictureMode(buildPipParams(resolvePipRational(mode), withRect = false))) return true
+            } catch (e: Exception) {
+                android.util.Log.w("PredictorPiP", "buildPipParams($mode) failed: ${e.message}")
+            }
         }
-        return false
+        // Minimal builder fallback without API 31/33 optional flags for strict ROMs/emulators.
+        for (mode in listOf("9:16", "16:9")) {
+            try {
+                val minimal = PictureInPictureParams.Builder()
+                    .setAspectRatio(resolvePipRational(mode))
+                    .build()
+                if (enterPictureInPictureMode(minimal)) return true
+            } catch (e: Exception) {
+                android.util.Log.w("PredictorPiP", "minimal PiP($mode) failed: ${e.message}")
+            }
+        }
+        // Final fallback using platform default aspect ratio.
+        return try {
+            @Suppress("DEPRECATION")
+            enterPictureInPictureMode()
+            true
+        } catch (e: Exception) {
+            android.util.Log.w("PredictorPiP", "default enterPictureInPictureMode() failed: ${e.message}")
+            false
+        }
     }
 
     /** True while a system dialog / picker / auth is in front, where entering PiP would be wrong. */
@@ -1859,7 +1924,7 @@ class MainActivity : ComponentActivity() {
         return externalUi && System.currentTimeMillis() - externalUiAt < 90_000L
     }
 
-    // ---- PiP v2 core: freeze the WebView at full size and scale it natively ----
+    // ---- Reconstructed PiP core: freeze WebView at phone width, FIT-scale & center content box ----
     private fun freezeForPip(): Boolean {
         if (pipFrozen) return true
         if (!::root.isInitialized || !::webView.isInitialized) return false
@@ -1868,35 +1933,49 @@ class MainActivity : ComponentActivity() {
         if (w <= 0 || h <= 0) return false
         pipFrozenW = w
         pipFrozenH = h
+        pipFrozenContentH = resolvePipContentHeight(w, h)
         pipExiting = false
         handler.removeCallbacks(unfreezeRunnable)
-        webView.layoutParams = FrameLayout.LayoutParams(
-            w, h, android.view.Gravity.TOP or android.view.Gravity.START
-        )
+        val lp = webView.layoutParams as? FrameLayout.LayoutParams
+        if (lp == null || lp.width != w || lp.height != h || lp.gravity != (android.view.Gravity.TOP or android.view.Gravity.START)) {
+            webView.layoutParams = FrameLayout.LayoutParams(
+                w, h, android.view.Gravity.TOP or android.view.Gravity.START
+            )
+        }
         webView.pivotX = 0f
         webView.pivotY = 0f
         pipFrozen = true
-        applyPipScale()
+        applyPipTransform()
         return true
     }
 
-    private fun applyPipScale() {
+    private fun applyPipTransform() {
         if (!pipFrozen || !::root.isInitialized || !::webView.isInitialized) return
         val rw = root.width
         val rh = root.height
         if (rw <= 0 || rh <= 0 || pipFrozenW <= 0 || pipFrozenH <= 0) return
-        // "Cover" scale, anchored top-left: the PiP window shows the top of the app, cropped to its ratio.
-        val s = kotlin.math.max(rw / pipFrozenW.toFloat(), rh / pipFrozenH.toFloat())
+        val contentH = if (pipFrozenContentH > 0) pipFrozenContentH else pipFrozenH
+        // FIT scale (min), centered inside the PiP window, clipping only form cards below Get Prediction.
+        val s = kotlin.math.min(rw / pipFrozenW.toFloat(), rh / contentH.toFloat())
+        val scaledW = pipFrozenW * s
+        val scaledH = contentH * s
+        webView.clipBounds = android.graphics.Rect(0, 0, pipFrozenW, contentH)
         webView.scaleX = s
         webView.scaleY = s
+        webView.translationX = (rw - scaledW) * 0.5f
+        webView.translationY = (rh - scaledH) * 0.5f
     }
 
     private fun unfreezeFromPip() {
         if (!pipFrozen) return
         pipFrozen = false
         pipExiting = false
+        pipFrozenContentH = 0
         handler.removeCallbacks(unfreezeRunnable)
         if (!::webView.isInitialized) return
+        webView.clipBounds = null
+        webView.translationX = 0f
+        webView.translationY = 0f
         webView.scaleX = 1f
         webView.scaleY = 1f
         webView.layoutParams = FrameLayout.LayoutParams(
@@ -1908,8 +1987,9 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Single entry point for every way into PiP (button, home / recents, betting-site tap).
-     * Freezes the page layout first, then asks Android to float the window.
+     * Single entry point for every way into PiP (Home / Recents, betting-site tap, direct call).
+     * Never mutates WebView layout/clipBounds until onPictureInPictureModeChanged(true) confirms
+     * entry, so rejected attempts never freeze or clip the full-screen UI.
      */
     private fun beginPip(fromUserGesture: Boolean): Boolean {
         if (Build.VERSION.SDK_INT < 26 || isFinishing || isDestroyed) return false
@@ -1923,28 +2003,22 @@ class MainActivity : ComponentActivity() {
                 lastKeyboardCssPx = 0
                 js("window.onNativeKeyboard && window.onNativeKeyboard(0)")
             }
-            if (!freezeForPip()) return false
             pipRequested = true
             pipTransition = true
             handler.removeCallbacks(pipTransitionTimeoutRunnable)
-            handler.postDelayed(pipTransitionTimeoutRunnable, 1800)
-            // PiP chrome (hide FABs / nav, jump to home) is applied before the window shrinks.
-            js("window.onPipChanged && window.onPipChanged(true)")
+            handler.postDelayed(pipTransitionTimeoutRunnable, 1200)
             val entered = tryEnterPipWithFallback()
             if (!entered) {
                 handler.removeCallbacks(pipTransitionTimeoutRunnable)
                 pipRequested = false
                 pipTransition = false
-                unfreezeFromPip()
-                js("window.onPipChanged && window.onPipChanged(false)")
             }
             entered
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            android.util.Log.w("PredictorPiP", "beginPip exception: ${e.message}")
             handler.removeCallbacks(pipTransitionTimeoutRunnable)
             pipRequested = false
             pipTransition = false
-            unfreezeFromPip()
-            js("window.onPipChanged && window.onPipChanged(false)")
             false
         }
     }
@@ -2032,17 +2106,29 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPictureInPictureRequested(): Boolean {
-        if (pipAuto && !pipBlocked() && !isInPip() && pipSupported() && pipAllowedByUser()) {
+        if ((pipAuto || pendingPipOnSiteLaunch) && !pipBlocked() && !isInPip() && pipSupported() && pipAllowedByUser()) {
+            pendingPipOnSiteLaunch = false
+            handler.removeCallbacks(pendingPipSiteTimeoutRunnable)
             beginPip(fromUserGesture = true)
             return true
         }
         return super.onPictureInPictureRequested()
     }
 
-    /** Home / Recents / app switch: float the predictor automatically when Auto PiP is on. */
+    /**
+     * Handles automatic PiP when leaving the app:
+     * - For Bet267/Betway launches (pendingPipOnSiteLaunch), always enter PiP across API 26-36.
+     * - For Home/Recents on API 26-30, enter PiP here. (API 31+ uses native setAutoEnterEnabled(true)
+     *   so there is zero double-enter race or stutter.)
+     */
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (pipAuto && !pipBlocked() && !isInPip() && !isFinishing && !isDestroyed) {
+        if (isInPip() || pipBlocked() || isFinishing || isDestroyed) return
+        if (pendingPipOnSiteLaunch) {
+            pendingPipOnSiteLaunch = false
+            handler.removeCallbacks(pendingPipSiteTimeoutRunnable)
+            beginPip(fromUserGesture = false)
+        } else if (pipAuto && Build.VERSION.SDK_INT < 31) {
             beginPip(fromUserGesture = false)
         }
     }
@@ -2050,7 +2136,7 @@ class MainActivity : ComponentActivity() {
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
         if (isInPip() || pipFrozen) {
-            applyPipScale()
+            applyPipTransform()
             return
         }
         applySystemBars()
@@ -2075,28 +2161,21 @@ class MainActivity : ComponentActivity() {
         pipRequested = isInPictureInPictureMode
 
         if (isInPictureInPictureMode) {
-            // Also covers the system's own auto-enter, which may not go through beginPip().
             pausedAt = 0L
+            pendingPipOnSiteLaunch = false
+            handler.removeCallbacks(pendingPipSiteTimeoutRunnable)
             pdfDialog?.dismiss()
             hideSoftKeyboard()
             if (!pipFrozen) freezeForPip()
             pipExiting = false
-            applyPipScale()
-            root.post { applyPipScale() }
+            applyPipTransform()
+            root.post { applyPipTransform() }
             js("window.onPipChanged && window.onPipChanged(true); window.refreshPipStatusUI && window.refreshPipStatusUI();")
-            if (pendingSiteUrl != null) {
-                handler.removeCallbacks(launchPendingSiteRunnable)
-                handler.postDelayed(launchPendingSiteRunnable, 350)
-            }
         } else {
-            // Leaving PiP (expanded or closed): hand the page back its normal layout once the window is
-            // full size again, so there is no intermediate relayout.
-            pendingSiteUrl = null
-            handler.removeCallbacks(launchPendingSiteRunnable)
             if (pipFrozen) {
                 pipExiting = true
                 handler.removeCallbacks(unfreezeRunnable)
-                handler.postDelayed(unfreezeRunnable, 700)
+                handler.postDelayed(unfreezeRunnable, 320)
             }
             applySystemBars()
             updatePipParams()
